@@ -1,4 +1,4 @@
-// Aryush Foods — Mega Alto Lucky Draw & Live Digital Passbook Worker (v29.0 Pro Final)
+// Aryush Foods — Mega Alto Lucky Draw & Live Digital Passbook Worker (v30.0 Clean Khata ERP)
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
@@ -56,12 +56,19 @@ async function ensureTables(db) {
   if (TABLES_ENSURED) return;
   await db.batch([
     db.prepare(`CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, val TEXT)`),
-    db.prepare(`CREATE TABLE IF NOT EXISTS retailers (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL UNIQUE, area TEXT DEFAULT '', phone TEXT DEFAULT '', created_at TEXT DEFAULT CURRENT_TIMESTAMP)`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS retailers (id INTEGER PRIMARY KEY AUTOINCREMENT, acc_no INTEGER DEFAULT 0, name TEXT NOT NULL UNIQUE, area TEXT DEFAULT '', phone TEXT DEFAULT '', created_at TEXT DEFAULT CURRENT_TIMESTAMP)`),
     db.prepare(`CREATE TABLE IF NOT EXISTS deliveries (id INTEGER PRIMARY KEY AUTOINCREMENT, dl_code TEXT DEFAULT '', entry_date TEXT NOT NULL, retailer_id INTEGER NOT NULL, bags REAL DEFAULT 0, loose_kg REAL DEFAULT 0, total_kg REAL NOT NULL, remarks TEXT DEFAULT '', created_at TEXT DEFAULT CURRENT_TIMESTAMP)`),
     db.prepare(`CREATE TABLE IF NOT EXISTS coupons (id INTEGER PRIMARY KEY AUTOINCREMENT, coupon_num INTEGER NOT NULL UNIQUE, coupon_code TEXT NOT NULL, retailer_id INTEGER NOT NULL, issue_date TEXT NOT NULL, prize_rank INTEGER DEFAULT 999, prize_title TEXT DEFAULT '', prize_status TEXT DEFAULT 'NONE', draw_date TEXT DEFAULT '', handover_proof TEXT DEFAULT '', handover_note TEXT DEFAULT '')`),
     db.prepare(`CREATE TABLE IF NOT EXISTS segments (id INTEGER PRIMARY KEY AUTOINCREMENT, rank INTEGER NOT NULL, title TEXT NOT NULL, target_qty INTEGER NOT NULL DEFAULT 1, icon TEXT DEFAULT '🎁')`),
     db.prepare(`CREATE TABLE IF NOT EXISTS media_chunks (media_key TEXT NOT NULL, chunk_idx INTEGER NOT NULL, mime_type TEXT DEFAULT 'video/mp4', data_b64 TEXT NOT NULL, PRIMARY KEY (media_key, chunk_idx))`)
   ]);
+  try {
+    const info = await db.prepare(`PRAGMA table_info(retailers)`).all();
+    const cols = (info.results || []).map(c => c.name);
+    if (!cols.includes('acc_no')) {
+      await db.prepare(`ALTER TABLE retailers ADD COLUMN acc_no INTEGER DEFAULT 0`).run();
+    }
+  } catch (e) {}
   await seedOfficialSegmentsIfEmpty(db, false);
   TABLES_ENSURED = true;
 }
@@ -288,7 +295,7 @@ async function handleApiRequest(request, env, url) {
   if (path === '/api/bootstrap' && method === 'GET') {
     const settings = await loadAllSettings(db, false);
     const [retRes, delRes, cupRes, segRes] = await Promise.all([
-      db.prepare(`SELECT * FROM retailers ORDER BY name ASC`).all(),
+      db.prepare(`SELECT * FROM retailers ORDER BY CASE WHEN COALESCE(acc_no,0) > 0 THEN 0 ELSE 1 END ASC, acc_no ASC, name ASC`).all(),
       db.prepare(`SELECT * FROM deliveries ORDER BY id DESC`).all(),
       db.prepare(`SELECT id, coupon_num, coupon_code, retailer_id, issue_date, prize_rank, prize_title, prize_status, draw_date, handover_note, CASE WHEN handover_proof != '' THEN 1 ELSE 0 END AS has_proof FROM coupons ORDER BY coupon_num ASC`).all(),
       db.prepare(`SELECT * FROM segments ORDER BY rank ASC, id ASC`).all()
@@ -363,7 +370,7 @@ async function handleApiRequest(request, env, url) {
       const needKg = Math.round((cupKg - remKg) * 100) / 100;
 
       matches.push({
-        id: r.id, name: r.name, area: r.area, total_kg: totalKg,
+        id: r.id, acc_no: r.acc_no || 0, name: r.name, area: r.area, total_kg: totalKg,
         bags_eq: Math.round((totalKg / bagKg) * 10) / 10,
         base_earned: baseEarned, bonus_earned: bonusEarned, earned: totalEarned,
         rem_kg: remKg, need_kg: needKg, pct: Math.min(100, Math.round((remKg / cupKg) * 100)),
@@ -441,16 +448,35 @@ async function handleApiRequest(request, env, url) {
     const name = String(body.name || '').trim().toUpperCase();
     const area = String(body.area || '').trim().toUpperCase();
     const phone = String(body.phone || '').trim();
+    const hasAccField = body.acc_no !== undefined && body.acc_no !== null && String(body.acc_no).trim() !== '';
+    let accNo = hasAccField ? Math.max(0, parseInt(body.acc_no, 10) || 0) : null;
     if (!name) return jsonRes({ error: 'Party name is required.' }, 400);
 
     if (body.id) {
       const dup = await db.prepare(`SELECT id FROM retailers WHERE name = ? AND id != ?`).bind(name, Number(body.id)).first();
       if (dup) return jsonRes({ error: `"${name}" नाम की पार्टी पहले से मौजूद है। कृपया Merge Duplicates का उपयोग करें।` }, 400);
-      await db.prepare(`UPDATE retailers SET name = ?, area = ?, phone = ? WHERE id = ?`).bind(name, area, phone, Number(body.id)).run();
+      if (accNo === null) {
+        await db.prepare(`UPDATE retailers SET name = ?, area = ?, phone = ? WHERE id = ?`).bind(name, area, phone, Number(body.id)).run();
+      } else {
+        await db.prepare(`UPDATE retailers SET acc_no = ?, name = ?, area = ?, phone = ? WHERE id = ?`).bind(accNo, name, area, phone, Number(body.id)).run();
+      }
     } else {
-      await db.prepare(`INSERT OR IGNORE INTO retailers (name, area, phone) VALUES (?, ?, ?)`).bind(name, area, phone).run();
+      if (!accNo || accNo <= 0) {
+        const mx = await db.prepare(`SELECT COALESCE(MAX(acc_no), 0) AS m FROM retailers`).first();
+        accNo = (Number(mx?.m) || 0) + 1;
+      }
+      await db.prepare(`INSERT OR IGNORE INTO retailers (acc_no, name, area, phone) VALUES (?, ?, ?, ?)`).bind(accNo, name, area, phone).run();
     }
-    return jsonRes({ ok: true });
+    return jsonRes({ ok: true, acc_no: accNo });
+  }
+
+  if (path === '/api/retailers/bulk-acc-no' && method === 'POST') {
+    const body = await request.json();
+    const stmts = (body.updates || []).map(u =>
+      db.prepare(`UPDATE retailers SET acc_no = ? WHERE id = ?`).bind(Math.max(0, parseInt(u.acc_no, 10) || 0), Number(u.id))
+    );
+    if (stmts.length) await db.batch(stmts);
+    return jsonRes({ ok: true, updated: stmts.length });
   }
 
   if (path === '/api/retailers/merge' && method === 'POST') {
@@ -505,7 +531,9 @@ async function handleApiRequest(request, env, url) {
     const area = String(body.area || '').trim().toUpperCase();
     let ret = await db.prepare(`SELECT * FROM retailers WHERE name = ?`).bind(name).first();
     if (!ret) {
-      await db.prepare(`INSERT INTO retailers (name, area) VALUES (?, ?)`).bind(name, area).run();
+      const mx = await db.prepare(`SELECT COALESCE(MAX(acc_no), 0) AS m FROM retailers`).first();
+      const nextAcc = (Number(mx?.m) || 0) + 1;
+      await db.prepare(`INSERT INTO retailers (acc_no, name, area) VALUES (?, ?, ?)`).bind(nextAcc, name, area).run();
       ret = await db.prepare(`SELECT * FROM retailers WHERE name = ?`).bind(name).first();
     } else if (area && !ret.area) {
       await db.prepare(`UPDATE retailers SET area = ? WHERE id = ?`).bind(area, ret.id).run();
@@ -731,7 +759,7 @@ async function handleApiRequest(request, env, url) {
       } else await seedOfficialSegmentsIfEmpty(db, true);
 
       for (let i = 0; i < (body.retailers || []).length; i += 50) {
-        await db.batch(body.retailers.slice(i, i + 50).map(r => db.prepare(`INSERT INTO retailers (id, name, area, phone) VALUES (?, ?, ?, ?)`).bind(r.id, String(r.name).toUpperCase(), String(r.area || '').toUpperCase(), r.phone || '')));
+        await db.batch(body.retailers.slice(i, i + 50).map(r => db.prepare(`INSERT INTO retailers (id, acc_no, name, area, phone) VALUES (?, ?, ?, ?, ?)`).bind(r.id, Number(r.acc_no) || 0, String(r.name).toUpperCase(), String(r.area || '').toUpperCase(), r.phone || '')));
       }
       for (let i = 0; i < (body.deliveries || []).length; i += 50) {
         await db.batch(body.deliveries.slice(i, i + 50).map(d => db.prepare(`INSERT INTO deliveries (id, dl_code, entry_date, retailer_id, bags, loose_kg, total_kg, remarks) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`).bind(d.id, d.dl_code || '', d.entry_date, d.retailer_id, d.bags || 0, d.loose_kg || 0, d.total_kg, d.remarks || '')));

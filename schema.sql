@@ -5,6 +5,7 @@ CREATE TABLE IF NOT EXISTS settings (
 
 CREATE TABLE IF NOT EXISTS retailers (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
+  acc_no INTEGER DEFAULT 0,
   name TEXT NOT NULL UNIQUE,
   area TEXT DEFAULT '',
   phone TEXT DEFAULT '',
@@ -57,3 +58,5 @@ CREATE INDEX IF NOT EXISTS idx_deliveries_retailer ON deliveries(retailer_id);
 CREATE INDEX IF NOT EXISTS idx_deliveries_date ON deliveries(entry_date);
 CREATE INDEX IF NOT EXISTS idx_coupons_retailer ON coupons(retailer_id);
 CREATE INDEX IF NOT EXISTS idx_coupons_prize_status ON coupons(prize_status);
+
+CREATE INDEX IF NOT EXISTS idx_retailers_acc_no ON retailers(acc_no);

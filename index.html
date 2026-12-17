@@ -2665,7 +2665,7 @@
         <div style="min-width:0;">
           <div class="brand-h1">
             <span id="hdrCompany">ARYUSH FOODS — MEGA ALTO LUCKY DRAW</span>
-            <span class="ver-tag" style="background:#fde047;color:#450a0a;">v29.0 Pro Event Ready</span>
+            <span class="ver-tag" style="background:#fde047;color:#450a0a;">v30.0 Clean Khata</span>
           </div>
           <div class="brand-sub" id="hdrSub">Aryush Rasoi Dhan • 1 Coupon / 210 kg (7 Bags) • 301 Prizes</div>
         </div>
@@ -2680,14 +2680,14 @@
     </div>
   </header>
 
-  <!-- Desktop Navigation -->
+  <!-- Desktop Step-by-Step Navigation -->
   <nav class="desk-nav">
     <div class="desk-nav-inner">
-      <button class="dtab active" data-tab="overview" onclick="switchTab('overview')">📒 Party Ledger</button>
-      <button class="dtab" data-tab="deliveries" onclick="switchTab('deliveries')">🚚 Dispatch Entry</button>
-      <button class="dtab" data-tab="allot" onclick="switchTab('allot')">🎟️ Coupon Allotment <span class="cnt-pill" id="dBadgePending" style="display:none">0</span></button>
-      <button class="dtab" data-tab="prizes" onclick="switchTab('prizes')">🏆 Prize Declaration</button>
-      <button class="dtab" data-tab="reports" onclick="switchTab('reports')">📄 Reports & Settings</button>
+      <button class="dtab active" data-tab="overview" onclick="switchTab('overview')"><span class="step-num">1</span> खाता बुक (Ledger)</button>
+      <button class="dtab" data-tab="deliveries" onclick="switchTab('deliveries')"><span class="step-num">2</span> माल एंट्री (Dispatch)</button>
+      <button class="dtab" data-tab="allot" onclick="switchTab('allot')"><span class="step-num">3</span> कूपन जारी (Coupons) <span class="cnt-pill" id="dBadgePending" style="display:none">0</span></button>
+      <button class="dtab" data-tab="prizes" onclick="switchTab('prizes')"><span class="step-num">4</span> इनाम ड्रॉ (Prizes)</button>
+      <button class="dtab" data-tab="reports" onclick="switchTab('reports')"><span class="step-num">5</span> रिपोर्ट्स व सेटिंग्स</button>
     </div>
   </nav>
 
@@ -2696,54 +2696,53 @@
     <!-- ==================== TAB 1: CLEAN CORPORATE OVERVIEW & PARTY KHATA DIRECTORY ==================== -->
     <section id="screen-overview" class="screen active">
 
-<!-- 1. COMPACT EXECUTIVE SUMMARY HERO CARD (All Key Metrics in One Glance — Zero Mobile Clutter!) -->
-      <div class="exec-hero-summary">
-        <div class="exec-hero-top">
-          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-            <div class="logo-crest" id="homeBannerLogo" onclick="openProductStudioModal()" style="width:42px;height:42px;flex-shrink:0;" title="Manage Brand & Products">
+      <!-- 1. CLEAN LIGHT DASHBOARD SUMMARY (Easy to read at one glance!) -->
+      <div class="clean-dash-panel">
+        <div class="clean-dash-head">
+          <div style="display:flex;align-items:center;gap:11px;min-width:0;">
+            <div class="logo-crest" id="homeBannerLogo" onclick="openProductStudioModal()" style="width:44px;height:44px;flex-shrink:0;" title="Brand & Products">
               <img src="/logo.png" alt="Aryush" />
             </div>
             <div style="min-width:0;">
-              <div style="font-size:14px;font-weight:800;color:#ffffff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="homeBrandHeadline">
-                ARYUSH FOODS — आर्युष रसोई धन
-              </div>
-              <div style="font-size:11px;color:#fcd34d;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="homeBrandTagline">
-                1 Coupon / 210 kg • 7 पर +1 FREE • 301 पक्के इनाम
-              </div>
+              <div class="clean-dash-title" id="homeBrandHeadline">ARYUSH FOODS — आर्युष रसोई धन</div>
+              <div class="clean-dash-rule" id="homeBrandTagline">210 kg (7 बैग) = 1 कूपन • 7 कूपन पर +1 FREE • 301 पक्के इनाम</div>
             </div>
           </div>
           <div style="display:flex;gap:6px;flex-shrink:0;">
-            <button type="button" class="btn btn-brand btn-xs" style="padding:7px 11px;font-weight:800;" onclick="openMobileLiveRemoteModal()">📡 Live Remote</button>
-            <button type="button" class="btn btn-outline btn-xs" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.2);padding:7px 10px;" onclick="openStageProjector()">📺 TV</button>
+            <button type="button" class="btn btn-outline btn-xs" onclick="openMobileLiveRemoteModal()">📡 Live Remote</button>
+            <button type="button" class="btn btn-navy btn-xs" onclick="openStageProjector()">📺 Stage TV</button>
           </div>
         </div>
 
-        <!-- 4 Core Metrics Grid (Fits 100% on One Mobile Row!) -->
-        <div class="exec-metrics-4">
-          <div class="exec-m-item" onclick="openOverviewDetail('ACTIVE_RETAILERS')">
-            <div class="exec-m-val" id="kActiveRet">0</div>
-            <div class="exec-m-lbl" id="kActiveRetSub">Parties</div>
+        <!-- 4 Crisp White Stat Boxes -->
+        <div class="clean-kpi-4">
+          <div class="ckpi-box" onclick="openOverviewDetail('ACTIVE_RETAILERS')">
+            <div class="ckpi-lbl">सक्रिय खाते (Parties)</div>
+            <div class="ckpi-val" id="kActiveRet">0</div>
+            <div class="ckpi-sub" id="kActiveRetSub">0 कुल पार्टियाँ</div>
           </div>
-          <div class="exec-m-item" onclick="openOverviewDetail('TOTAL_KG')">
-            <div class="exec-m-val gold" id="kTotalKg">0</div>
-            <div class="exec-m-lbl" id="kTotalBags">0 Bags</div>
+          <div class="ckpi-box" onclick="openOverviewDetail('TOTAL_KG')">
+            <div class="ckpi-lbl">कुल माल (Total Supply)</div>
+            <div class="ckpi-val blue" id="kTotalKg">0 kg</div>
+            <div class="ckpi-sub" id="kTotalBags">0 बैग</div>
           </div>
-          <div class="exec-m-item" onclick="openOverviewDetail('ALLOTTED')">
-            <div class="exec-m-val green"><span id="kAllotted">0</span><span style="font-size:11.5px;color:#94a3b8;font-weight:600;">/<span id="kEarned">0</span></span></div>
-            <div class="exec-m-lbl" id="kEarnedSub">Issued/Earned</div>
+          <div class="ckpi-box" onclick="openOverviewDetail('ALLOTTED')">
+            <div class="ckpi-lbl">जारी / अर्जित कूपन</div>
+            <div class="ckpi-val green"><span id="kAllotted">0</span><span style="font-size:13px;color:#64748b;font-weight:700;"> / <span id="kEarned">0</span></span></div>
+            <div class="ckpi-sub" id="kEarnedSub">210 kg / कूपन</div>
           </div>
-          <div class="exec-m-item" onclick="openOverviewDetail('PRIZES_WON')">
-            <div class="exec-m-val amber" id="kPrizes">0</div>
-            <div class="exec-m-lbl" id="kPrizeSub">Winners</div>
+          <div class="ckpi-box" onclick="openOverviewDetail('PRIZES_WON')">
+            <div class="ckpi-lbl">घोषित विजेता (Prizes)</div>
+            <div class="ckpi-val amber" id="kPrizes">0</div>
+            <div class="ckpi-sub" id="kPrizeSub">301 इनाम पूल</div>
           </div>
         </div>
 
-        <!-- Secondary Status Pills Row (Scrollable 1-Line Strip) -->
-        <div class="exec-sub-pills">
-          <span class="exec-mini-pill" onclick="openOverviewDetail('PENDING_ALLOT')">⏳ Pending Allot: <b style="color:#fde047;" id="kPending">0</b></span>
-          <span class="exec-mini-pill" onclick="openOverviewDetail('POOL_LEFT')">🎟️ Pool Left: <b style="color:#4ade80;" id="kPoolLeftVal">301</b></span>
-          <span class="exec-mini-pill" onclick="openOverviewDetail('HANDED_OVER')">✅ Delivered: <b id="kDelivered">0</b></span>
-          <!-- Hidden legacy sub-elements kept so JS updates never fail -->
+        <!-- Clean Status Strip -->
+        <div class="clean-status-row">
+          <span class="cstat-chip warn" onclick="openOverviewDetail('PENDING_ALLOT')">⏳ कूपन देना बाकी: <b id="kPending">0</b></span>
+          <span class="cstat-chip ok" onclick="openOverviewDetail('POOL_LEFT')">🎟️ बचे हुए कूपन: <b id="kPoolLeftVal">301</b></span>
+          <span class="cstat-chip" onclick="openOverviewDetail('HANDED_OVER')">✅ इनाम वितरित: <b id="kDelivered">0</b></span>
           <span id="kAllottedSub" style="display:none;"></span>
           <span id="kPoolLeftSub" style="display:none;"></span>
           <span id="kDeliveredSub" style="display:none;"></span>
@@ -2751,61 +2750,73 @@
         </div>
       </div>
 
-      <!-- 2. SINGLE-LINE HORIZONTAL QUICK ACTION BAR (Clean & Scannable on Mobile!) -->
-      <div class="quick-tools-bar">
-        <button type="button" class="qtool-btn primary" onclick="switchTab('deliveries')">➕ Dispatch Entry</button>
-        <button type="button" class="qtool-btn wa" onclick="openAiTargetCoachModal()">📲 Send Statement <span id="nearCountBadge"></span></button>
-        <button type="button" class="qtool-btn" onclick="openBeatBulkModal()">🚚 Beat Sheet</button>
-        <button type="button" class="qtool-btn" onclick="openAreaManagerModal()">📍 Areas</button>
-        <button type="button" class="qtool-btn" onclick="openProductStudioModal()">📸 Brand & Products</button>
-        <button type="button" class="qtool-btn" style="border-color:#fde68a;background:#fffbeb;color:#92400e;" onclick="openPassbookAdStudioModal()">📢 Passbook Ad & पट्टी</button>
-        <button type="button" class="qtool-btn" onclick="openWelcomePattiModal()">🎊 Welcome Ticker</button>
-        <button type="button" class="qtool-btn" onclick="openWaTemplateModal()">✏️ Message Format</button>
-        <button type="button" class="qtool-btn" onclick="openSheetImportModal()">📥 Excel/Sheet</button>
-        <button type="button" class="qtool-btn" onclick="openDuplicateGuardModal()">🔍 Merge Duplicates</button>
+      <!-- 2. SIMPLE 4-BUTTON MAIN ACTION BAR + COLLAPSIBLE 'MORE TOOLS' MENU (Zero Clutter!) -->
+      <div class="clean-primary-actions">
+        <button type="button" class="cact-btn main" onclick="switchTab('deliveries')">➕ नई माल एंट्री</button>
+        <button type="button" class="cact-btn" onclick="openBeatBulkModal()">🚚 एरिया / बीट शीट</button>
+        <button type="button" class="cact-btn wa" onclick="openAiTargetCoachModal()">📲 WhatsApp हिसाब <span id="nearCountBadge"></span></button>
+        <button type="button" class="cact-btn" onclick="openAccNoManagerModal()">🔢 खाता नंबर सेट करें</button>
+        <button type="button" class="cact-btn subtle" onclick="toggleMoreToolsDrawer()" id="btnMoreToolsToggle">⚙️ अन्य टूल्स ▾</button>
       </div>
 
-      <!-- 3. COMPACT COLLAPSIBLE PRODUCT SHOWCASE STRIP -->
-      <div class="compact-prod-bar" id="homeProdBarWrap">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span style="font-size:11.5px;font-weight:800;color:#475569;">🌶️ OUR PRODUCTS • ARYUSH RASOI DHAN</span>
-          <div style="display:flex;gap:6px;">
-            <button type="button" class="btn btn-outline btn-xs" style="padding:3px 8px;font-size:10.5px;" onclick="openProductStudioModal()">+ Edit Pics</button>
-            <button type="button" class="btn btn-outline btn-xs" style="padding:3px 8px;font-size:10.5px;" onclick="toggleHomeProductsRibbon()" id="btnToggleProdRibbon">Show ▾</button>
-          </div>
+      <!-- Collapsible Secondary Tools Drawer (Hidden by default so screen stays super clean!) -->
+      <div id="moreToolsDrawer" class="more-tools-drawer" style="display:none;">
+        <div style="font-size:11px;font-weight:800;color:#64748b;margin-bottom:8px;text-transform:uppercase;">अतिरिक्त सेटिंग्स एवं टूल्स (Extra Tools):</div>
+        <div class="quick-tools-bar">
+          <button type="button" class="qtool-btn" onclick="openAreaManagerModal()">📍 एरिया / गाँव लिस्ट</button>
+          <button type="button" class="qtool-btn" onclick="openSheetImportModal()">📥 Excel / Sheet इम्पोर्ट</button>
+          <button type="button" class="qtool-btn" onclick="openDuplicateGuardModal()">🔍 डुप्लीकेट खाते जोड़ें</button>
+          <button type="button" class="qtool-btn" onclick="openWaTemplateModal()">✏️ WhatsApp मैसेज फॉर्मेट</button>
+          <button type="button" class="qtool-btn" onclick="openProductStudioModal()">📸 ब्रांड व प्रोडक्ट फोटो</button>
+          <button type="button" class="qtool-btn" onclick="openPassbookAdStudioModal()">📢 पासबुक वीडियो व पट्टी</button>
+          <button type="button" class="qtool-btn" onclick="openWelcomePattiModal()">🎊 स्टेज स्वागत पट्टी</button>
         </div>
-        <div class="prod-ribbon" id="homeProdRibbon" style="display:none;padding-top:8px;"></div>
       </div>
 
-      <!-- Live Last Entry Compact Strip -->
+      <!-- Hidden/Compact Product Ribbon kept intact for JS compatibility -->
+      <div class="compact-prod-bar" id="homeProdBarWrap" style="display:none;">
+        <div class="prod-ribbon" id="homeProdRibbon" style="display:none;"></div>
+        <button type="button" id="btnToggleProdRibbon" style="display:none;"></button>
+      </div>
+
+      <!-- Last Saved Entry Compact Strip -->
       <div id="homeLastEntryStrip" style="display:none;" class="last-entry-banner"></div>
 
-      <!-- 4. KHATABOOK-STYLE INDIVIDUAL PARTY DIRECTORY -->
-      <div class="card" style="padding:14px;">
-        <div class="card-hd" style="margin-bottom:10px;">
+      <!-- 3. CLEAN ACCOUNT-NUMBERED PARTY LEDGER -->
+      <div class="card clean-ledger-card">
+        <div class="card-hd" style="margin-bottom:12px;">
           <div>
-            <div class="card-title">📒 Registered Party Ledger</div>
-            <div class="card-sub">Select any party to view account passbook, allotted coupons, and official PDF statement.</div>
+            <div class="card-title" style="font-size:17px;">📒 पार्टी खाता बुक (Party Ledger)</div>
+            <div class="card-sub">किसी भी पार्टी पर टैप करके उसका खाता खोलें और <b>वहीं से लगातार एंट्री</b> करें।</div>
           </div>
-          <button class="btn btn-navy btn-sm" onclick="openRetailerModal()">+ Party</button>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="openAccNoManagerModal()" title="Set Account Numbers for all parties">🔢 खाता नं. क्रम</button>
+            <button class="btn btn-navy btn-sm" onclick="openRetailerModal()">+ नया खाता जोड़ें</button>
+          </div>
         </div>
 
-        <div style="display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:12px;">
-          <input type="text" id="homeSearch" placeholder="🔍 Search party name, area or coupon #..." oninput="renderHome()" style="padding:10px 12px;font-size:14px;" />
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-            <select id="homeAreaFilter" onchange="renderHome()" style="padding:8px 10px;font-size:12.5px;font-weight:700;">
-              <option value="ALL">📍 All Areas</option>
+        <!-- Clean Search + Sort by Account Number + Area + Filter Row -->
+        <div class="ledger-filter-bar">
+          <input type="text" id="homeSearch" placeholder="🔍 खाता नं. (जैसे 1, 15), पार्टी का नाम, एरिया या कूपन खोजें..." oninput="renderHome()" class="ledger-search-inp" />
+          <div class="ledger-selects-3">
+            <select id="homeSortOrder" onchange="onHomeSortChanged(this.value)" title="किस क्रम में लिस्ट खुले">
+              <option value="ACC_NO">🔢 खाता नं. अनुसार (1, 2, 3...)</option>
+              <option value="NAME_AZ">🔤 नाम अनुसार (A से Z)</option>
+              <option value="KG_DESC">⚖️ कुल माल (ज़्यादा से कम)</option>
             </select>
-            <select id="homeStatusFilter" onchange="renderHome()" style="padding:8px 10px;font-size:12.5px;font-weight:700;">
-              <option value="ALL">All Parties</option>
-              <option value="ACTIVE">Active (> 0 kg)</option>
-              <option value="PENDING_ALLOT">Pending Allot</option>
-              <option value="EARNED">Earned Coupons</option>
-              <option value="BONUS_EARNED">7+1 Bonus 🎁</option>
-              <option value="NEAR">Near Coupon 🎯</option>
-              <option value="WINNERS">Winners 🏆</option>
-              <option value="INACTIVE">0 kg Parties</option>
-              <option value="NO_AREA">No Area Set</option>
+            <select id="homeAreaFilter" onchange="renderHome()">
+              <option value="ALL">📍 सभी एरिया</option>
+            </select>
+            <select id="homeStatusFilter" onchange="renderHome()">
+              <option value="ALL">सभी खाते (All)</option>
+              <option value="ACTIVE">चालू खाते (> 0 kg)</option>
+              <option value="PENDING_ALLOT">कूपन बाकी (Pending)</option>
+              <option value="EARNED">कूपन वाले खाते</option>
+              <option value="BONUS_EARNED">7+1 बोनस खाते 🎁</option>
+              <option value="NEAR">कूपन के करीब 🎯</option>
+              <option value="WINNERS">विजेता खाते 🏆</option>
+              <option value="INACTIVE">0 kg खाते</option>
+              <option value="NO_AREA">बिना एरिया वाले</option>
             </select>
           </div>
         </div>
@@ -2916,9 +2927,15 @@
               <label>Bill No. / Remark (Optional)</label>
               <input type="text" id="delRemInp" placeholder="Optional bill no. or note" />
             </div>
-            <div style="display:flex;gap:8px;">
-              <button class="btn btn-brand" style="flex:1;padding:12px;font-size:14.5px;" id="btnSaveDel" onclick="saveDeliveryEntry()">✓ Save Dispatch Entry</button>
-              <button class="btn btn-outline" id="btnCancelDelEdit" style="display:none;" onclick="resetDelForm()">Cancel</button>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#0f172a;cursor:pointer;user-select:none;">
+                <input type="checkbox" id="chkKeepSameParty" checked style="width:16px;height:16px;accent-color:#0f766e;" />
+                🔒 सेव के बाद यही पार्टी खुली रखें (लगातार दूसरी एंट्री हेतु)
+              </label>
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-brand" style="flex:1;padding:12px;font-size:14.5px;" id="btnSaveDel" onclick="saveDeliveryEntry()">✓ एंट्री सेव करें (Save)</button>
+                <button class="btn btn-outline" id="btnCancelDelEdit" style="display:none;" onclick="resetDelForm()">Cancel</button>
+              </div>
             </div>
           </div>
         </div>
@@ -3280,20 +3297,20 @@
   <nav class="bnav">
     <div class="bnav-inner">
       <button class="bbtn active" data-tab="overview" onclick="switchTab('overview')">
-        <span class="ico-pill">📒</span><span>Ledger</span>
+        <span class="ico-pill">📒</span><span>1. खाता बुक</span>
       </button>
       <button class="bbtn" data-tab="deliveries" onclick="switchTab('deliveries')">
-        <span class="ico-pill">🚚</span><span>Dispatch</span>
+        <span class="ico-pill">🚚</span><span>2. एंट्री</span>
       </button>
       <button class="bbtn" data-tab="allot" onclick="switchTab('allot')">
-        <span class="ico-pill">🎟️</span><span>Coupons</span>
+        <span class="ico-pill">🎟️</span><span>3. कूपन</span>
         <span class="bbtn-badge" id="mBadgePending" style="display:none">0</span>
       </button>
       <button class="bbtn" data-tab="prizes" onclick="switchTab('prizes')">
-        <span class="ico-pill">🏆</span><span>Prizes</span>
+        <span class="ico-pill">🏆</span><span>4. इनाम</span>
       </button>
       <button class="bbtn" data-tab="reports" onclick="switchTab('reports')">
-        <span class="ico-pill">📄</span><span>Reports</span>
+        <span class="ico-pill">📄</span><span>5. रिपोर्ट</span>
       </button>
     </div>
   </nav>
@@ -3349,18 +3366,24 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL 2: ADD / EDIT RETAILER (+ AI DUPLICATE WARNING) ==================== -->
+  <!-- ==================== MODAL 2: ADD / EDIT RETAILER (+ ACCOUNT NO & DUPLICATE WARNING) ==================== -->
   <div class="modal-bg" id="retailerModal">
-    <div class="modal" style="max-width:460px;">
+    <div class="modal" style="max-width:480px;">
       <div class="modal-hd">
-        <h3 style="font-size:16px;font-weight:900;" id="retModalTitle">🏪 Add / Edit Party</h3>
+        <h3 style="font-size:16px;font-weight:900;" id="retModalTitle">🏪 नया खाता जोड़ें / सुधारें</h3>
         <button class="btn btn-outline btn-xs" onclick="closeModal('retailerModal')">✕</button>
       </div>
       <input type="hidden" id="modRetId" value="" />
       <div class="form-grid" style="gap:10px;">
-        <div class="field">
-          <label>Shop / Party Name *</label>
-          <input type="text" id="modRetName" placeholder="e.g. POOJA KIRANA BAZAR FARAK" oninput="autoFillModalArea();checkLiveDuplicateParty();" />
+        <div style="display:grid;grid-template-columns:125px 1fr;gap:8px;">
+          <div class="field">
+            <label>🔢 खाता नं. (A/c #)</label>
+            <input type="number" id="modRetAccNo" min="1" step="1" placeholder="Auto" style="font-weight:900;font-size:15px;text-align:center;background:#f0fdf4;border-color:#86efac;" />
+          </div>
+          <div class="field">
+            <label>दुकान / पार्टी का नाम *</label>
+            <input type="text" id="modRetName" placeholder="e.g. POOJA KIRANA BAZAR" oninput="autoFillModalArea();checkLiveDuplicateParty();" />
+          </div>
         </div>
         <div id="liveDupWarning" style="display:none;padding:9px 11px;border-radius:10px;background:#fffbeb;border:1px solid #f59e0b;font-size:12px;color:#92400e;"></div>
         <div class="field">
@@ -3379,6 +3402,33 @@
           <button class="btn btn-danger" id="btnDelRetModal" style="display:none;" onclick="deleteRetailerFromModal()">🗑️</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2B: BULK ACCOUNT NUMBER (खाता नंबर) MANAGER ==================== -->
+  <div class="modal-bg" id="accNoManagerModal">
+    <div class="modal" style="max-width:680px;">
+      <div class="modal-hd">
+        <div>
+          <h3 style="font-size:16.5px;font-weight:900;color:var(--primary);">🔢 पार्टी खाता नंबर (Account No.) सेट करें</h3>
+          <div style="font-size:12px;color:var(--muted);">हर खाते को अपना नंबर (1, 2, 3...) दें — खाता बुक उसी क्रम में खुलेगी।</div>
+        </div>
+        <button class="btn btn-outline btn-xs" onclick="closeModal('accNoManagerModal')">✕</button>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;background:#f8fafc;padding:10px;border-radius:12px;border:1px solid #e2e8f0;">
+        <input type="text" id="accMgrSearchInp" placeholder="🔍 पार्टी या एरिया खोजें..." oninput="renderAccNoManagerRows()" style="flex:1;min-width:170px;padding:8px 11px;font-size:13px;" />
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-xs" onclick="autoFillSequentialAccNos('NAME')">✨ A–Z से 1,2,3.. भरें</button>
+          <button type="button" class="btn btn-outline btn-xs" onclick="autoFillSequentialAccNos('AREA')">📍 एरिया अनुसार 1,2,3.. भरें</button>
+        </div>
+      </div>
+
+      <div id="accNoManagerList" style="max-height:50vh;overflow-y:auto;display:flex;flex-direction:column;gap:7px;margin-bottom:12px;"></div>
+
+      <button type="button" class="btn btn-green" style="width:100%;padding:12px;font-size:14.5px;" id="btnSaveBulkAccNos" onclick="saveAllBulkAccNos()">
+        💾 सभी खाता नंबर सेव करें (Save Account Order)
+      </button>
     </div>
   </div>
 
@@ -3596,23 +3646,27 @@
     </div>
   </div>
 
-  <!-- ==================== FULL-SCREEN INDIVIDUAL PARTY KHATA PASSBOOK ==================== -->
+  <!-- ==================== FULL-SCREEN INDIVIDUAL PARTY KHATA PASSBOOK (WITH INLINE CONTINUOUS ENTRY!) ==================== -->
   <div class="khata-sheet" id="retailerKhataModal">
     <div class="khata-topbar">
       <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-        <button class="khata-back" onclick="closePartyKhata()">←</button>
+        <button class="khata-back" onclick="closePartyKhata()" title="वापस खाता बुक पर जाएँ">←</button>
         <div style="min-width:0;">
-          <div style="font-size:15px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="khataShopName">Party Khata</div>
-          <div style="font-size:11.5px;color:#c7d2fe;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="khataShopMeta"></div>
+          <div style="display:flex;align-items:center;gap:7px;">
+            <span class="khata-acc-pill" id="khataAccBadge">#1</span>
+            <div style="font-size:15.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="khataShopName">Party Khata</div>
+          </div>
+          <div style="font-size:11.5px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px;" id="khataShopMeta"></div>
         </div>
       </div>
       <div style="display:flex;gap:6px;align-items:center;">
-        <select id="khataQuickSwitch" onchange="if(this.value) openRetailerKhata(Number(this.value))" style="max-width:130px;padding:5px 7px;font-size:11.5px;font-weight:800;border-radius:8px;background:rgba(255,255,255,0.14);color:#fff;border:1px solid rgba(255,255,255,0.25);"></select>
-        <button class="btn btn-outline btn-xs" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.25);" id="btnKhataEditParty">✏️</button>
+        <select id="khataQuickSwitch" onchange="if(this.value) openRetailerKhata(Number(this.value))" style="max-width:145px;padding:6px 8px;font-size:12px;font-weight:800;border-radius:9px;background:#ffffff;color:#0f172a;border:1px solid #cbd5e1;"></select>
+        <button class="btn btn-outline btn-xs" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.28);" id="btnKhataEditParty" title="खाता नं. / नाम सुधारें">✏️</button>
       </div>
     </div>
 
     <div class="khata-container">
+      <!-- 1. Party Balance & Progress Card -->
       <div class="khata-bal-card">
         <div class="khata-stats-3" id="khataSummaryBoxes"></div>
         <div style="margin-top:12px;padding-top:10px;border-top:1px solid #f1f5f9;">
@@ -3620,15 +3674,61 @@
             <span id="khataNextLbl">Next Coupon Progress</span>
             <span id="khataNeedLbl"></span>
           </div>
-          <div class="prog-bar" style="height:6px;margin-top:5px;"><div class="prog-fill" id="khataProgFill" style="width:0%"></div></div>
+          <div class="prog-bar" style="height:7px;margin-top:5px;"><div class="prog-fill" id="khataProgFill" style="width:0%"></div></div>
         </div>
 
-        <div style="display:grid;grid-template-columns:1fr 1.15fr 1fr auto auto;gap:6px;margin-top:14px;">
-          <button class="btn btn-brand btn-sm" id="btnKhataNewEntry">+ Entry</button>
-          <button class="btn btn-wa btn-sm" id="btnKhataTargetWa" title="Send Official Supply & Target Statement on WhatsApp">📲 Statement</button>
+        <div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap;">
+          <button class="btn btn-brand btn-sm" id="btnKhataNewEntry" style="flex:1.1;">➕ यहीं एंट्री जोड़ें</button>
+          <button class="btn btn-wa btn-sm" id="btnKhataTargetWa" style="flex:1.1;">📲 WhatsApp हिसाब</button>
           <button class="btn btn-navy btn-sm" id="btnKhataSharePdf">📄 PDF</button>
           <button class="btn btn-outline btn-sm" id="btnKhataDownloadPdf" title="Download PDF">⬇️</button>
-          <button class="btn btn-outline btn-sm" id="btnKhataWaMsg" title="Coupon Summary WhatsApp">💬</button>
+          <button class="btn btn-outline btn-sm" id="btnKhataWaMsg" title="Text Msg" style="display:none;">💬</button>
+        </div>
+      </div>
+
+      <!-- 2. INLINE FAST CONTINUOUS ENTRY BOX (Add 1st, 2nd, 3rd entries non-stop without leaving this Khata!) -->
+      <div class="khata-inline-entry-card" id="khataInlineEntryBox">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <div style="font-size:13.5px;font-weight:900;color:#0f766e;" id="khInlineFormTitle">⚡ तेज़ माल एंट्री (सेव के बाद अगली एंट्री यहीं से डालें)</div>
+          <button type="button" class="btn btn-outline btn-xs" id="btnKhCancelEdit" style="display:none;" onclick="resetInlineKhataEntryForm()">✕ Cancel Edit</button>
+        </div>
+        <input type="hidden" id="khEditDelId" value="" />
+
+        <!-- 1-Tap Quick Bag Pills -->
+        <div class="kh-quick-bags">
+          <button type="button" onclick="setInlineKhataBags(1)">1 बैग<span>30kg</span></button>
+          <button type="button" onclick="setInlineKhataBags(2)">2 बैग<span>60kg</span></button>
+          <button type="button" onclick="setInlineKhataBags(3)">3 बैग<span>90kg</span></button>
+          <button type="button" onclick="setInlineKhataBags(5)">5 बैग<span>150kg</span></button>
+          <button type="button" class="star" onclick="setInlineKhataBags(7)">7 बैग ⭐<span>210kg</span></button>
+          <button type="button" onclick="setInlineKhataBags(10)">10 बैग<span>300kg</span></button>
+          <button type="button" class="star" onclick="setInlineKhataBags(14)">14 बैग ⭐<span>420kg</span></button>
+        </div>
+
+        <div class="kh-inline-grid">
+          <div class="field">
+            <label>बैग (30kg)</label>
+            <input type="number" id="khInBags" min="0" step="1" placeholder="0" oninput="recalcInlineKhataFromBags()" onkeydown="if(event.key==='Enter') saveInlineKhataEntry()" style="font-weight:900;font-size:15.5px;text-align:center;" />
+          </div>
+          <div class="field">
+            <label>खुला (KG)</label>
+            <input type="number" id="khInLoose" min="0" step="0.5" placeholder="0" oninput="recalcInlineKhataFromBags()" onkeydown="if(event.key==='Enter') saveInlineKhataEntry()" />
+          </div>
+          <div class="field">
+            <label>कुल वजन (KG)*</label>
+            <input type="number" id="khInTotal" min="0.5" step="0.5" placeholder="KG" oninput="recalcInlineKhataFromTotal()" onkeydown="if(event.key==='Enter') saveInlineKhataEntry()" style="font-weight:900;font-size:15.5px;background:#fffbeb;border-color:#f59e0b;" />
+          </div>
+          <div class="field">
+            <label>तारीख (Date)</label>
+            <input type="date" id="khInDate" />
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap;">
+          <input type="text" id="khInRem" placeholder="बिल नं. / नोट (Optional)" onkeydown="if(event.key==='Enter') saveInlineKhataEntry()" style="flex:1;min-width:150px;padding:10px 12px;" />
+          <button type="button" class="btn btn-green" id="btnKhInlineSave" onclick="saveInlineKhataEntry()" style="padding:11px 18px;font-size:14px;font-weight:900;white-space:nowrap;">
+            ✓ सेव करें व अगली डालें
+          </button>
         </div>
       </div>
 
@@ -4728,13 +4828,31 @@
     if (path === '/api/bootstrap') return { ...db, ai_ready: Boolean(db.settings?.gemini_api_key) };
     if (path === '/api/settings') { db.settings = { ...db.settings, ...body }; setLocalDB(db); return { ok: true, settings: db.settings }; }
     if (path === '/api/retailers' && method === 'POST') {
+      const parsedAcc = (body.acc_no !== undefined && body.acc_no !== null && String(body.acc_no).trim() !== '') ? Math.max(0, parseInt(body.acc_no, 10) || 0) : null;
       if (body.id) {
         const r = db.retailers.find(x => x.id === Number(body.id));
-        if (r) { r.name = body.name.toUpperCase(); r.area = (body.area||'').toUpperCase(); r.phone = body.phone||''; }
+        if (r) {
+          if (parsedAcc !== null) r.acc_no = parsedAcc;
+          r.name = body.name.toUpperCase();
+          r.area = (body.area||'').toUpperCase();
+          r.phone = body.phone||'';
+        }
       } else {
         const nm = body.name.trim().toUpperCase();
         let r = db.retailers.find(x => x.name === nm);
-        if (!r) { r = { id: db.seq.r++, name: nm, area: (body.area || guessAreaClient(nm)).toUpperCase(), phone: body.phone||'' }; db.retailers.push(r); }
+        if (!r) {
+          const maxAcc = db.retailers.reduce((m, x) => Math.max(m, Number(x.acc_no) || 0), 0);
+          const nextAcc = (parsedAcc && parsedAcc > 0) ? parsedAcc : (maxAcc + 1);
+          r = { id: db.seq.r++, acc_no: nextAcc, name: nm, area: (body.area || guessAreaClient(nm)).toUpperCase(), phone: body.phone||'' };
+          db.retailers.push(r);
+        }
+      }
+      setLocalDB(db); return { ok: true };
+    }
+    if (path === '/api/retailers/bulk-acc-no' && method === 'POST') {
+      for (const u of (body.updates || [])) {
+        const r = db.retailers.find(x => x.id === Number(u.id));
+        if (r) r.acc_no = Math.max(0, parseInt(u.acc_no, 10) || 0);
       }
       setLocalDB(db); return { ok: true };
     }
@@ -5017,6 +5135,38 @@
   }
 
   // ==================== DERIVED COMPUTATIONS ====================
+
+  const HOME_SORT_PREF_KEY = 'aryush_ledger_sort_pref';
+  function getActiveLedgerSortMode() {
+    const sel = document.getElementById('homeSortOrder');
+    if (sel && sel.value) return sel.value;
+    try { return localStorage.getItem(HOME_SORT_PREF_KEY) || 'ACC_NO'; } catch (e) { return 'ACC_NO'; }
+  }
+  function onHomeSortChanged(val) {
+    try { localStorage.setItem(HOME_SORT_PREF_KEY, val); } catch (e) {}
+    renderHome();
+  }
+  function comparePartiesByAccountOrder(a, b) {
+    const aNo = Number(a.acc_no) || 0;
+    const bNo = Number(b.acc_no) || 0;
+    if (aNo > 0 && bNo > 0 && aNo !== bNo) return aNo - bNo;
+    if (aNo > 0 && bNo <= 0) return -1;
+    if (bNo > 0 && aNo <= 0) return 1;
+    return String(a.name || '').localeCompare(String(b.name || ''));
+  }
+  function formatPartyAccBadge(r) {
+    const n = Number(r?.acc_no) || 0;
+    return n > 0 ? `#${n}` : `#—`;
+  }
+  function toggleMoreToolsDrawer() {
+    const d = document.getElementById('moreToolsDrawer');
+    const b = document.getElementById('btnMoreToolsToggle');
+    if (!d) return;
+    const show = d.style.display === 'none';
+    d.style.display = show ? 'block' : 'none';
+    if (b) b.textContent = show ? '⚙️ अन्य टूल्स ▴' : '⚙️ अन्य टूल्स ▾';
+  }
+
   function computeState() {
     const kgPerCup = Math.max(1, Number(STATE.settings.kg_per_coupon) || 210);
     const kgPerBag = Math.max(1, Number(STATE.settings.kg_per_bag) || 30);
@@ -5081,7 +5231,8 @@
       r.next_gives_bonus = cb.nextMilestoneGivesBonus;
       rows.push(r);
     }
-    rows.sort((a, b) => b.total_kg - a.total_kg || a.name.localeCompare(b.name));
+    rows.forEach(r => { r.acc_no = Number(r.acc_no) || 0; });
+    rows.sort(comparePartiesByAccountOrder);
     const hiddenSet = getHiddenMasterAreasSet();
     for (const savedArea of getSavedMasterAreas()) {
       if (savedArea && !hiddenSet.has(savedArea)) areaSet.add(savedArea);
@@ -6195,45 +6346,62 @@
       if (statF === 'NO_AREA' && r.area) return false;
 
       if (q) {
+        const qCleanNum = q.replace(/^#/, '');
+        const accMatch = r.acc_no > 0 && (String(r.acc_no) === qCleanNum || (`#${r.acc_no}`) === q);
         const cupMatch = r.coupons.some(c => c.coupon_code.toLowerCase().includes(q));
-        if (!r.name.toLowerCase().includes(q) && !r.area.toLowerCase().includes(q) && !(r.phone||'').includes(q) && !cupMatch) return false;
+        if (!accMatch && !r.name.toLowerCase().includes(q) && !r.area.toLowerCase().includes(q) && !(r.phone||'').includes(q) && !cupMatch) return false;
       }
       return true;
     });
 
+    const sortMode = getActiveLedgerSortMode();
+    const sortSel = document.getElementById('homeSortOrder');
+    if (sortSel && sortSel.value !== sortMode) sortSel.value = sortMode;
+
+    if (sortMode === 'NAME_AZ') {
+      list.sort((a, b) => a.name.localeCompare(b.name));
+    } else if (sortMode === 'KG_DESC') {
+      list.sort((a, b) => b.total_kg - a.total_kg || comparePartiesByAccountOrder(a, b));
+    } else {
+      list.sort(comparePartiesByAccountOrder);
+    }
+
     const box = document.getElementById('homeRetailerList');
     if (list.length === 0) {
-      box.innerHTML = `<div style="text-align:center;padding:32px 16px;color:var(--muted);font-size:13px;background:#fff;border-radius:14px;">
-        Koi party nahi mili. Upar <b>📥 Sheet</b> ya <b>+ New Party</b> se shuru karein.
+      box.innerHTML = `<div style="text-align:center;padding:32px 16px;color:var(--muted);font-size:13.5px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:14px;">
+        कोई पार्टी खाता नहीं मिला। ऊपर <b>+ नया खाता जोड़ें</b> बटन से शुरुआत करें।
       </div>`;
       return;
     }
 
     box.innerHTML = list.map(r => {
-      const avCls = r.prizes.length > 0 ? 'party-avatar winner-shop' : (r.total_kg > 0 ? 'party-avatar active-shop' : 'party-avatar');
-      const lastInfo = r.last_entry ? `Last: ${r.last_entry.total_kg}kg (${fmtDate(r.last_entry.entry_date)})` : 'No entry yet';
+      const hasAcc = Number(r.acc_no) > 0;
+      const avCls = r.prizes.length > 0 ? 'party-avatar winner-shop' : (hasAcc ? 'party-avatar acc-numbered' : 'party-avatar');
+      const lastInfo = r.last_entry ? `पिछली एंट्री: ${r.last_entry.total_kg} kg (${fmtDate(r.last_entry.entry_date)})` : 'अभी कोई एंट्री नहीं';
       return `<div class="party-row" onclick="openRetailerKhata(${r.id})">
         <div class="party-left">
-          <div class="${avCls}">${esc(shopInitials(r.name))}</div>
+          <div class="${avCls}" title="खाता नंबर बदलें" onclick="event.stopPropagation();openEditRetailer(${r.id});">
+            ${hasAcc ? `<span style="font-size:10px;opacity:0.75;line-height:1;">खाता</span><span style="font-size:14px;font-weight:900;line-height:1.1;">#${r.acc_no}</span>` : esc(shopInitials(r.name))}
+          </div>
           <div class="party-info">
             <div class="party-title">${esc(r.name)}</div>
             <div class="party-sub">
               ${r.area ? `<span class="badge b-area">📍 ${esc(r.area)}</span>` : ''}
               <span>${esc(lastInfo)}</span>
-              ${r.issued > 0 ? `<span class="badge b-navy">🎟️ ${r.issued} Cup</span>` : ''}
-              ${r.bonus_earned > 0 ? `<span class="badge b-green">🎁 +${r.bonus_earned} Bonus Free</span>` : ''}
-              ${r.pending > 0 ? `<span class="badge b-amber">${r.pending} Pending</span>` : ''}
-              ${r.prizes.length > 0 ? `<span class="badge b-green">🏆 ${r.prizes.length} Won</span>` : ''}
+              ${r.issued > 0 ? `<span class="badge b-navy">🎟️ ${r.issued} कूपन</span>` : (r.earned > 0 ? `<span class="badge b-teal">🎯 ${r.earned} अर्जित</span>` : '')}
+              ${r.bonus_earned > 0 ? `<span class="badge b-green">🎁 +${r.bonus_earned} फ्री</span>` : ''}
+              ${r.pending > 0 ? `<span class="badge b-amber">⏳ ${r.pending} बाकी</span>` : ''}
+              ${r.prizes.length > 0 ? `<span class="badge b-green">🏆 ${r.prizes.length} इनाम</span>` : ''}
             </div>
           </div>
         </div>
         <div class="party-right">
           <div>
             <div class="party-kg">${r.total_kg} kg</div>
-            <div class="party-bags">${r.bags_eq} Bags • ${r.entry_count} Bill</div>
+            <div class="party-bags">${r.bags_eq} बैग • ${r.entry_count} बिल</div>
           </div>
-          <button type="button" class="wa-quick-pill" title="Send Official Supply & Target Statement on WhatsApp" onclick="event.stopPropagation();sendAiTargetWhatsApp(${r.id})">📲 WTS</button>
-          <span class="khata-pill-btn">Khata ›</span>
+          <button type="button" class="wa-quick-pill" title="WhatsApp पर हिसाब भेजें" onclick="event.stopPropagation();sendAiTargetWhatsApp(${r.id})">📲</button>
+          <span class="khata-pill-btn">+ एंट्री / खाता ›</span>
         </div>
       </div>`;
     }).join('');
@@ -6252,13 +6420,23 @@
 
     const sw = document.getElementById('khataQuickSwitch');
     sw.innerHTML = [...STATE.summaryRows]
-      .sort((a, b) => a.name.localeCompare(b.name))
-      .map(x => `<option value="${x.id}" ${x.id === retailerId ? 'selected' : ''}>${esc(x.name)}</option>`)
+      .sort(comparePartiesByAccountOrder)
+      .map(x => `<option value="${x.id}" ${x.id === retailerId ? 'selected' : ''}>${x.acc_no > 0 ? '#' + x.acc_no + ' - ' : ''}${esc(x.name)}</option>`)
       .join('');
 
+    const accBadge = document.getElementById('khataAccBadge');
+    if (accBadge) {
+      accBadge.textContent = r.acc_no > 0 ? `खाता #${r.acc_no}` : `ID #${r.id}`;
+      accBadge.onclick = () => openEditRetailer(r.id);
+    }
     document.getElementById('khataShopName').textContent = r.name;
     document.getElementById('khataShopMeta').textContent =
-      [r.area ? `📍 ${r.area}` : 'Area not set', r.phone ? `📞 ${r.phone}` : '', `Khata ID #${r.id}`].filter(Boolean).join('  •  ');
+      [r.area ? `📍 ${r.area}` : 'एरिया सेट नहीं', r.phone ? `📞 ${r.phone}` : ''].filter(Boolean).join('  •  ');
+    if (!preserveView) {
+      resetInlineKhataEntryForm();
+    } else if (!document.getElementById('khInDate').value) {
+      document.getElementById('khInDate').value = todayISO();
+    }
 
     const cupKg = Number(STATE.settings.kg_per_coupon) || 210;
     const needKg = Math.round((cupKg - r.rem_kg) * 10) / 10;
@@ -6287,8 +6465,10 @@
 
     document.getElementById('btnKhataEditParty').onclick = () => openEditRetailer(r.id);
     document.getElementById('btnKhataNewEntry').onclick = () => {
-      closePartyKhata();
-      jumpToDelivery(r.name);
+      const box = document.getElementById('khataInlineEntryBox');
+      if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const bInp = document.getElementById('khInBags');
+      if (bInp) bInp.focus();
     };
     const btnTargetWa = document.getElementById('btnKhataTargetWa');
     if (btnTargetWa) btnTargetWa.onclick = () => sendAiTargetWhatsApp(r.id);
@@ -6324,6 +6504,104 @@
   function closePartyKhata() {
     document.getElementById('retailerKhataModal').classList.remove('open');
     document.body.style.overflow = '';
+  }
+
+  function resetInlineKhataEntryForm(keepDate = null) {
+    const dtEl = document.getElementById('khInDate');
+    const savedDate = keepDate || (dtEl && dtEl.value) || todayISO();
+    document.getElementById('khEditDelId').value = '';
+    document.getElementById('khInBags').value = '';
+    document.getElementById('khInLoose').value = '';
+    document.getElementById('khInTotal').value = '';
+    document.getElementById('khInRem').value = '';
+    if (dtEl) dtEl.value = savedDate;
+    const titleEl = document.getElementById('khInlineFormTitle');
+    if (titleEl) titleEl.textContent = '⚡ तेज़ माल एंट्री (सेव के बाद अगली एंट्री यहीं से डालें)';
+    const saveBtn = document.getElementById('btnKhInlineSave');
+    if (saveBtn) saveBtn.textContent = '✓ सेव करें व अगली डालें';
+    const cancelBtn = document.getElementById('btnKhCancelEdit');
+    if (cancelBtn) cancelBtn.style.display = 'none';
+  }
+
+  function setInlineKhataBags(n) {
+    document.getElementById('khInBags').value = n;
+    document.getElementById('khInLoose').value = '';
+    recalcInlineKhataFromBags();
+  }
+
+  function recalcInlineKhataFromBags() {
+    const bagKg = Number(STATE.settings.kg_per_bag) || 30;
+    const b = Number(document.getElementById('khInBags').value) || 0;
+    const l = Number(document.getElementById('khInLoose').value) || 0;
+    const tot = Math.round(((b * bagKg) + l) * 100) / 100;
+    document.getElementById('khInTotal').value = tot > 0 ? tot : '';
+  }
+
+  function recalcInlineKhataFromTotal() {
+    const bagKg = Number(STATE.settings.kg_per_bag) || 30;
+    const tot = Number(document.getElementById('khInTotal').value) || 0;
+    const b = Math.floor(tot / bagKg);
+    const l = Math.round((tot - b * bagKg) * 100) / 100;
+    document.getElementById('khInBags').value = b > 0 ? b : '';
+    document.getElementById('khInLoose').value = l > 0 ? l : '';
+  }
+
+  function editEntryInlineInKhata(delId) {
+    const d = STATE.deliveries.find(x => x.id === delId);
+    if (!d) return;
+    document.getElementById('khEditDelId').value = d.id;
+    document.getElementById('khInBags').value = d.bags || '';
+    document.getElementById('khInLoose').value = d.loose_kg || '';
+    document.getElementById('khInTotal').value = d.total_kg || '';
+    document.getElementById('khInDate').value = d.entry_date || todayISO();
+    document.getElementById('khInRem').value = d.remarks || '';
+    document.getElementById('khInlineFormTitle').textContent = `✏️ एंट्री सुधारें (${fmtDate(d.entry_date)} • ${d.total_kg} kg)`;
+    document.getElementById('btnKhInlineSave').textContent = '✓ अपडेट सेव करें';
+    document.getElementById('btnKhCancelEdit').style.display = 'inline-flex';
+    const box = document.getElementById('khataInlineEntryBox');
+    if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    document.getElementById('khInBags').focus();
+  }
+
+  async function saveInlineKhataEntry() {
+    if (!CURRENT_KHATA_RET_ID) return;
+    const r = STATE.summaryRows.find(x => x.id === CURRENT_KHATA_RET_ID);
+    if (!r) return;
+    const bags = Number(document.getElementById('khInBags').value) || 0;
+    const loose_kg = Number(document.getElementById('khInLoose').value) || 0;
+    const total_kg = Number(document.getElementById('khInTotal').value) || 0;
+    const entry_date = document.getElementById('khInDate').value || todayISO();
+    const remarks = document.getElementById('khInRem').value.trim();
+    const editId = document.getElementById('khEditDelId').value;
+
+    if (total_kg <= 0) {
+      document.getElementById('khInBags').focus();
+      return toast('कृपया बैग चुनें या वजन (KG) लिखें!', true);
+    }
+
+    const btn = document.getElementById('btnKhInlineSave');
+    btn.disabled = true;
+    try {
+      const res = await api('/api/deliveries', 'POST', {
+        id: editId ? Number(editId) : null,
+        retailer_name: r.name,
+        area: r.area || '',
+        bags, loose_kg, total_kg, entry_date, remarks
+      });
+      resetInlineKhataEntryForm(entry_date);
+      await refreshAll(true);
+      openRetailerKhata(r.id, true);
+      const bInp = document.getElementById('khInBags');
+      if (bInp) bInp.focus();
+      toast(`✓ ${editId ? 'एंट्री अपडेट' : `+${total_kg} kg सेव`}! अब अगली एंट्री डालें`);
+      if (!editId && res.auto_codes && res.auto_codes.length > 0 && res.retailer_id) {
+        showAutoAllotCelebration(res.retailer_id, r.name, res.auto_codes);
+      }
+    } catch (e) {
+      toast(e.message, true);
+    } finally {
+      btn.disabled = false;
+    }
   }
 
   async function allotFromKhata(retailerId, count) {
@@ -6403,7 +6681,7 @@
         <div class="pb-bal">
           <div>${d.running_kg} kg</div>
           <div style="margin-top:3px;display:flex;gap:8px;justify-content:flex-end;">
-            <span onclick="closePartyKhata();switchTab('deliveries');editDelRow(${d.id});" style="font-size:11px;color:#2563eb;cursor:pointer;">Edit</span>
+            <span onclick="editEntryInlineInKhata(${d.id})" style="font-size:11.5px;font-weight:800;color:#2563eb;cursor:pointer;">Edit</span>
             <span onclick="deleteEntryFromKhata(${d.id})" style="font-size:11px;color:#dc2626;cursor:pointer;">Del</span>
           </div>
         </div>
@@ -6597,8 +6875,9 @@
 
   function renderRetailerDropdownList() {
     const q = (document.getElementById('retDdSearchInp')?.value || '').trim().toLowerCase();
-    const sorted = [...STATE.summaryRows].sort((a, b) => a.name.localeCompare(b.name));
-    const matches = sorted.filter(r => !q || r.name.toLowerCase().includes(q) || r.area.toLowerCase().includes(q));
+    const qNum = q.replace(/^#/, '');
+    const sorted = [...STATE.summaryRows].sort(comparePartiesByAccountOrder);
+    const matches = sorted.filter(r => !q || (r.acc_no > 0 && String(r.acc_no) === qNum) || r.name.toLowerCase().includes(q) || r.area.toLowerCase().includes(q));
 
     const listEl = document.getElementById('retDdList');
     if (!listEl) return;
@@ -6615,7 +6894,7 @@
     listEl.innerHTML = matches.map(r => `
       <div class="dd-item" onclick="selectRetailerFromDropdown('${esc(r.name)}', '${esc(r.area || '')}')">
         <div>
-          <div class="dd-item-name">🏪 ${esc(r.name)}</div>
+          <div class="dd-item-name">${r.acc_no > 0 ? `<span class="badge b-navy" style="margin-right:5px;">#${r.acc_no}</span>` : '🏪 '}${esc(r.name)}</div>
           <div class="dd-item-sub">${r.area ? `📍 ${esc(r.area)}` : 'Area not set'} • Coupons: ${r.issued}/${r.earned}</div>
         </div>
         <div class="dd-item-kg">${r.total_kg} kg<br/><span style="font-size:10px;color:#64748b;">${r.bags_eq} Bags</span></div>
@@ -6754,9 +7033,15 @@
         id: id ? Number(id) : null,
         retailer_name, area, bags, loose_kg, total_kg, entry_date, remarks
       });
-      toast(`✓ Recorded ${total_kg} kg dispatch for ${retailer_name}`);
-      resetDelForm(entry_date);
+      const keepSame = !id && document.getElementById('chkKeepSameParty')?.checked;
+      toast(`✓ ${retailer_name}: +${total_kg} kg सेव हो गया!${keepSame ? ' (अगली एंट्री डालें)' : ''}`);
+      resetDelForm(entry_date, keepSame ? { name: retailer_name, area } : null);
       await refreshAll();
+      if (keepSame) {
+        onShopInputChanged();
+        const bInp = document.getElementById('delBagsInp');
+        if (bInp) bInp.focus();
+      }
       if (res.auto_codes && res.auto_codes.length > 0 && res.retailer_id) {
         showAutoAllotCelebration(res.retailer_id, retailer_name, res.auto_codes);
       }
@@ -6767,24 +7052,34 @@
     }
   }
 
-  function resetDelForm(keepDate = null) {
+  function resetDelForm(keepDate = null, keepPartyObj = null) {
     document.getElementById('editDelId').value = '';
-    document.getElementById('delShopInp').value = '';
-    const lbl = document.getElementById('retDdLabel');
-    lbl.textContent = '-- Tap to Select Retailer from List --';
-    lbl.classList.add('placeholder');
-    document.getElementById('delAreaInp').value = '';
     document.getElementById('delBagsInp').value = '';
     document.getElementById('delLooseInp').value = '';
     document.getElementById('delTotalInp').value = '';
     document.getElementById('delRemInp').value = '';
     document.getElementById('delDateInp').value = keepDate || todayISO();
     document.getElementById('delCardTitle').textContent = '🚚 Stock Dispatch Entry';
-    document.getElementById('btnSaveDel').textContent = '✓ Save Dispatch Entry';
+    document.getElementById('btnSaveDel').textContent = '✓ एंट्री सेव करें (Save)';
     document.getElementById('btnCancelDelEdit').style.display = 'none';
-    document.getElementById('delLiveBanner').style.display = 'none';
-    document.getElementById('delSelectedPartyInfo').style.display = 'none';
     document.getElementById('voiceTranscriptBanner').style.display = 'none';
+
+    if (keepPartyObj && keepPartyObj.name) {
+      document.getElementById('delShopInp').value = keepPartyObj.name;
+      const lbl = document.getElementById('retDdLabel');
+      lbl.textContent = `🏪 ${keepPartyObj.name}`;
+      lbl.classList.remove('placeholder');
+      document.getElementById('delAreaInp').value = keepPartyObj.area || '';
+      updateDelLiveBanner();
+    } else {
+      document.getElementById('delShopInp').value = '';
+      const lbl = document.getElementById('retDdLabel');
+      lbl.textContent = '-- Tap to Select Retailer from List --';
+      lbl.classList.add('placeholder');
+      document.getElementById('delAreaInp').value = '';
+      document.getElementById('delLiveBanner').style.display = 'none';
+      document.getElementById('delSelectedPartyInfo').style.display = 'none';
+    }
   }
 
   function editDelRow(id) {
@@ -7725,13 +8020,19 @@
   }
 
   // ==================== RETAILER & SMART AREA MODALS ====================
+  function getNextSuggestedAccNo() {
+    const maxNo = STATE.retailers.reduce((m, r) => Math.max(m, Number(r.acc_no) || 0), 0);
+    return maxNo + 1;
+  }
+
   function openRetailerModal() {
     document.getElementById('modRetId').value = '';
+    document.getElementById('modRetAccNo').value = getNextSuggestedAccNo();
     document.getElementById('modRetName').value = '';
     document.getElementById('modRetArea').value = '';
     document.getElementById('modRetPhone').value = '';
     document.getElementById('liveDupWarning').style.display = 'none';
-    document.getElementById('retModalTitle').textContent = '🏪 Add New Party';
+    document.getElementById('retModalTitle').textContent = '🏪 नया पार्टी खाता जोड़ें';
     document.getElementById('btnDelRetModal').style.display = 'none';
     openModal('retailerModal');
   }
@@ -7740,11 +8041,12 @@
     const r = STATE.retailers.find(x => x.id === id);
     if (!r) return;
     document.getElementById('modRetId').value = r.id;
+    document.getElementById('modRetAccNo').value = (Number(r.acc_no) > 0) ? Number(r.acc_no) : '';
     document.getElementById('modRetName').value = r.name;
     document.getElementById('modRetArea').value = r.area || '';
     document.getElementById('modRetPhone').value = r.phone || '';
     document.getElementById('liveDupWarning').style.display = 'none';
-    document.getElementById('retModalTitle').textContent = '✏️ Edit Party & Area';
+    document.getElementById('retModalTitle').textContent = '✏️ खाता नंबर, नाम व एरिया सुधारें';
     document.getElementById('btnDelRetModal').style.display = 'inline-flex';
     openModal('retailerModal');
   }
@@ -7758,12 +8060,14 @@
 
   async function saveRetailerModal() {
     const id = document.getElementById('modRetId').value;
+    const accRaw = document.getElementById('modRetAccNo').value.trim();
+    const acc_no = accRaw === '' ? (id ? 0 : getNextSuggestedAccNo()) : Math.max(0, parseInt(accRaw, 10) || 0);
     const name = document.getElementById('modRetName').value.trim().toUpperCase();
     const area = document.getElementById('modRetArea').value.trim().toUpperCase();
     const phone = document.getElementById('modRetPhone').value.trim();
-    if (!name) return toast('Enter party name', true);
+    if (!name) return toast('कृपया पार्टी का नाम लिखें!', true);
     try {
-      await api('/api/retailers', 'POST', { id: id ? Number(id) : null, name, area, phone });
+      await api('/api/retailers', 'POST', { id: id ? Number(id) : null, acc_no, name, area, phone });
       closeModal('retailerModal');
       toast('Party saved!');
       await refreshAll();
@@ -7785,6 +8089,78 @@
       toast('Party deleted');
       await refreshAll();
     } catch (e) { toast(e.message, true); }
+  }
+
+  let ACC_NO_DRAFT_MAP = new Map();
+  function openAccNoManagerModal() {
+    ACC_NO_DRAFT_MAP = new Map(STATE.retailers.map(r => [r.id, Number(r.acc_no) || 0]));
+    const sInp = document.getElementById('accMgrSearchInp');
+    if (sInp) sInp.value = '';
+    renderAccNoManagerRows();
+    openModal('accNoManagerModal');
+  }
+
+  function renderAccNoManagerRows() {
+    const q = (document.getElementById('accMgrSearchInp')?.value || '').trim().toLowerCase();
+    const box = document.getElementById('accNoManagerList');
+    if (!box) return;
+    const list = [...STATE.summaryRows]
+      .sort((a, b) => {
+        const na = ACC_NO_DRAFT_MAP.get(a.id) || 0;
+        const nb = ACC_NO_DRAFT_MAP.get(b.id) || 0;
+        if (na > 0 && nb > 0 && na !== nb) return na - nb;
+        if (na > 0 && nb <= 0) return -1;
+        if (nb > 0 && na <= 0) return 1;
+        return a.name.localeCompare(b.name);
+      })
+      .filter(r => !q || r.name.toLowerCase().includes(q) || (r.area || '').toLowerCase().includes(q) || String(ACC_NO_DRAFT_MAP.get(r.id) || '').includes(q));
+
+    if (!list.length) {
+      box.innerHTML = `<div style="text-align:center;padding:22px;color:var(--muted);">कोई पार्टी नहीं मिली।</div>`;
+      return;
+    }
+
+    box.innerHTML = list.map(r => {
+      const val = ACC_NO_DRAFT_MAP.get(r.id) || '';
+      return `<div style="display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;background:#ffffff;padding:8px 11px;border-radius:11px;border:1px solid #e2e8f0;">
+        <input type="number" min="0" step="1" value="${val}" placeholder="नं."
+          oninput="ACC_NO_DRAFT_MAP.set(${r.id}, Math.max(0, parseInt(this.value,10)||0))"
+          style="font-weight:900;font-size:15px;text-align:center;padding:7px;background:#f0fdf4;border-color:#86efac;" />
+        <div style="min-width:0;">
+          <div style="font-size:13.5px;font-weight:800;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(r.name)}</div>
+          <div style="font-size:11px;color:#64748b;">${r.area ? `📍 ${esc(r.area)} • ` : ''}${r.total_kg} kg (${r.bags_eq} बैग)</div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function autoFillSequentialAccNos(byMode = 'NAME') {
+    const sorted = [...STATE.summaryRows];
+    if (byMode === 'AREA') {
+      sorted.sort((a, b) => (a.area || 'ZZZ').localeCompare(b.area || 'ZZZ') || a.name.localeCompare(b.name));
+    } else {
+      sorted.sort((a, b) => a.name.localeCompare(b.name));
+    }
+    sorted.forEach((r, idx) => ACC_NO_DRAFT_MAP.set(r.id, idx + 1));
+    renderAccNoManagerRows();
+    toast(`✨ सभी ${sorted.length} खातों पर 1 से ${sorted.length} नंबर भर दिए गए — नीचे सेव दबाएँ!`);
+  }
+
+  async function saveAllBulkAccNos() {
+    const updates = Array.from(ACC_NO_DRAFT_MAP.entries()).map(([id, acc_no]) => ({ id: Number(id), acc_no: Number(acc_no) || 0 }));
+    const btn = document.getElementById('btnSaveBulkAccNos');
+    btn.disabled = true;
+    try {
+      await api('/api/retailers/bulk-acc-no', 'POST', { updates });
+      onHomeSortChanged('ACC_NO');
+      closeModal('accNoManagerModal');
+      toast('🔢 सभी खाता नंबर सेव हो गए! लिस्ट अब खाता नंबर के क्रम में है।');
+      await refreshAll();
+    } catch (e) {
+      toast(e.message, true);
+    } finally {
+      btn.disabled = false;
+    }
   }
 
   const MASTER_AREAS_LOCAL_KEY = 'aryush_v11_master_areas';
@@ -8529,7 +8905,7 @@
     doc.setTextColor(15, 23, 42);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(12.5);
-    doc.text(cleanPdfStr(r.name), 16, 40);
+    doc.text(cleanPdfStr((r.acc_no > 0 ? `[A/c #${r.acc_no}]  ` : '') + r.name), 16, 40);
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(9.5);
     doc.text(cleanPdfStr(`Area / Beat: ${r.area || '-'}    |    Mobile: ${r.phone || '-'}`), 16, 47);
@@ -8744,15 +9120,15 @@
     const totKg = STATE.summaryRows.reduce((s, r) => s + r.total_kg, 0);
 
     addPdfBanner(doc, 'ALL PARTIES KHATA, COUPON & PRIZE SUMMARY', `Total Delivered: ${Math.round(totKg*10)/10} kg  |  Allotted: ${STATE.coupons.length}  |  Parties: ${STATE.summaryRows.length}`);
-    const body = STATE.summaryRows.map((r, i) => [
-      i + 1, cleanPdfStr(r.name), cleanPdfStr(r.area || '-'), r.bags_eq, `${r.total_kg} kg`, r.earned, r.issued,
+    const body = [...STATE.summaryRows].sort(comparePartiesByAccountOrder).map((r, i) => [
+      r.acc_no > 0 ? `#${r.acc_no}` : (i + 1), cleanPdfStr(r.name), cleanPdfStr(r.area || '-'), r.bags_eq, `${r.total_kg} kg`, r.earned, r.issued,
       cleanPdfStr(r.coupons.map(c => '#' + c.coupon_code).join(', ') || '-'),
       cleanPdfStr(r.prizes.map(p => `#${p.coupon_code}: ${p.prize_title}`).join('; ') || '-')
     ]);
 
     doc.autoTable({
       startY: 31,
-      head: [['#', 'Party Name', 'Area', 'Bags', 'Total KG', 'Earned', 'Allotted', 'Coupon Nos.', 'Prizes Won']],
+      head: [['A/c #', 'Party Name', 'Area', 'Bags', 'Total KG', 'Earned', 'Allotted', 'Coupon Nos.', 'Prizes Won']],
       body, theme: 'grid',
       headStyles: { fillColor: [30, 27, 75], textColor: [251, 191, 36], fontSize: 8.5 },
       bodyStyles: { fontSize: 8 },
@@ -13070,112 +13446,380 @@
 
 </script>
 
-  <!-- ==================== v28.0 EXECUTIVE ADMIN UI + BULLETPROOF LIVE EVENT + AI STUDIO UPGRADE ==================== -->
+  <!-- ==================== v30.0 ULTRA-CLEAN LIGHT KHATA & CONTINUOUS ENTRY UI ==================== -->
   <style>
-    /* 1. Refined Executive SaaS Admin Panel */
+    /* Clean, Airy, High-Contrast Light Accounting Theme */
     body:not(.public-mode):not(.live-led-receiver) {
-      background: linear-gradient(180deg, #e8eef6 0%, #f4f7fb 280px, #f8fafc 100%) !important;
+      background: #f1f5f9 !important;
+      color: #0f172a !important;
     }
+
+    /* Clean Slate-Teal Topbar */
     .topbar {
-      background: linear-gradient(90deg, #070b14 0%, #0f172a 55%, #1e293b 100%) !important;
-      border-bottom: 1.5px solid rgba(245, 158, 11, 0.5) !important;
-      box-shadow: 0 8px 28px rgba(9, 13, 22, 0.22) !important;
+      background: #0f172a !important;
+      border-bottom: 1px solid #1e293b !important;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08) !important;
+      padding: 10px 16px !important;
     }
+
+    /* Numbered Step-by-Step Navigation Tabs */
     .desk-nav {
-      background: rgba(255, 255, 255, 0.94) !important;
-      backdrop-filter: blur(14px) !important;
-      border-bottom: 1px solid #cbd5e1 !important;
+      background: #ffffff !important;
+      border-bottom: 1px solid #e2e8f0 !important;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03) !important;
     }
     .dtab {
-      border-radius: 11px !important;
-      padding: 9px 16px !important;
+      border-radius: 10px !important;
+      padding: 8px 14px !important;
+      font-size: 13px !important;
       font-weight: 800 !important;
+      color: #475569 !important;
+      border: 1px solid transparent !important;
+    }
+    .dtab .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 11px;
+      font-weight: 900;
     }
     .dtab.active {
-      background: linear-gradient(135deg, #0f172a, #1e293b) !important;
-      color: #fde047 !important;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22) !important;
+      background: #ecfdf5 !important;
+      color: #0f766e !important;
+      border-color: #99f6e4 !important;
+      box-shadow: none !important;
+    }
+    .dtab.active .step-num {
+      background: #0f766e;
+      color: #ffffff;
     }
 
-    /* Executive Command Center Hero Card */
-    .exec-hero-summary {
-      background: radial-gradient(circle at 92% 10%, rgba(245, 158, 11, 0.22), transparent 46%),
-                  radial-gradient(circle at 8% 90%, rgba(37, 99, 235, 0.16), transparent 45%),
-                  linear-gradient(135deg, #070b14 0%, #0f172a 55%, #1e293b 100%) !important;
-      border: 1.5px solid rgba(245, 158, 11, 0.45) !important;
-      border-radius: 22px !important;
-      padding: 18px !important;
-      box-shadow: 0 16px 38px rgba(15, 23, 42, 0.18) !important;
+    /* Clean Light Dashboard Summary Panel */
+    .clean-dash-panel {
+      background: #ffffff;
+      border: 1px solid #dbe3ee;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
-    .exec-m-item {
-      background: rgba(255, 255, 255, 0.06) !important;
-      border: 1px solid rgba(255, 255, 255, 0.12) !important;
-      border-radius: 14px !important;
-      padding: 10px 6px !important;
-      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease !important;
+    .clean-dash-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 13px;
+      border-bottom: 1px solid #f1f5f9;
+      flex-wrap: wrap;
     }
-    .exec-m-item:hover {
-      transform: translateY(-2px);
-      background: rgba(255, 255, 255, 0.1) !important;
-      border-color: rgba(253, 224, 71, 0.55) !important;
+    .clean-dash-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: #0f172a;
+      letter-spacing: -0.01em;
     }
-    .exec-m-val { font-size: 20px !important; }
+    .clean-dash-rule {
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f766e;
+      margin-top: 2px;
+    }
+    .clean-kpi-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 13px;
+    }
+    @media (min-width: 720px) {
+      .clean-kpi-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+    .ckpi-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .ckpi-box:hover {
+      background: #ffffff;
+      border-color: #94a3b8;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    .ckpi-lbl {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #64748b;
+    }
+    .ckpi-val {
+      font-size: 22px;
+      font-weight: 900;
+      color: #0f172a;
+      margin: 4px 0 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .ckpi-val.blue { color: #1d4ed8; }
+    .ckpi-val.green { color: #0f766e; }
+    .ckpi-val.amber { color: #b45309; }
+    .ckpi-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: #94a3b8;
+    }
 
-    /* Clean Bento Quick-Actions Grid (Replaces cramped horizontal strip) */
+    .clean-status-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding-top: 11px;
+      border-top: 1px dashed #e2e8f0;
+    }
+    .cstat-chip {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .cstat-chip.warn { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+    .cstat-chip.ok { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
+
+    /* Simple Primary Action Bar */
+    .clean-primary-actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 760px) {
+      .clean-primary-actions {
+        grid-template-columns: 1.2fr 1fr 1.1fr 1.05fr auto;
+      }
+    }
+    .cact-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      transition: all 0.14s ease;
+    }
+    .cact-btn:hover { border-color: #64748b; background: #f8fafc; }
+    .cact-btn.main {
+      background: #0f766e;
+      border-color: #0f766e;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.22);
+    }
+    .cact-btn.main:hover { background: #115e59; }
+    .cact-btn.wa {
+      background: #f0fdf4;
+      border-color: #86efac;
+      color: #15803d;
+    }
+    .cact-btn.subtle {
+      background: #f8fafc;
+      color: #475569;
+    }
+    @media (max-width: 759px) {
+      .cact-btn.subtle { grid-column: 1 / -1; padding: 8px; }
+    }
+
+    .more-tools-drawer {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 15px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
     .quick-tools-bar {
       display: grid !important;
       grid-template-columns: repeat(2, 1fr) !important;
       gap: 8px !important;
       overflow: visible !important;
-      padding: 4px 0 12px !important;
+      padding: 0 !important;
+      margin: 0 !important;
     }
-    @media (min-width: 640px) {
+    @media (min-width: 680px) {
       .quick-tools-bar { grid-template-columns: repeat(4, 1fr) !important; }
-    }
-    @media (min-width: 920px) {
-      .quick-tools-bar { grid-template-columns: repeat(6, 1fr) !important; }
     }
     .qtool-btn {
       justify-content: center !important;
-      padding: 10px 10px !important;
-      border-radius: 12px !important;
+      padding: 9px 10px !important;
+      border-radius: 10px !important;
       font-size: 12px !important;
       font-weight: 800 !important;
+      border: 1px solid #e2e8f0 !important;
+      background: #f8fafc !important;
+      color: #1e293b !important;
+    }
+    .qtool-btn:hover { background: #ffffff !important; border-color: #94a3b8 !important; }
+
+    /* Clean Ledger Card & Search/Sort Bar */
+    .clean-ledger-card {
+      padding: 16px !important;
+      border-radius: 18px !important;
       border: 1px solid #dbe3ee !important;
+    }
+    .ledger-filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+      background: #f8fafc;
+      padding: 11px;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+    }
+    .ledger-search-inp {
+      width: 100%;
+      padding: 11px 13px !important;
+      font-size: 14px !important;
+      font-weight: 700;
+      border: 1.5px solid #cbd5e1 !important;
+      border-radius: 11px !important;
       background: #ffffff !important;
-      color: #0f172a !important;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04) !important;
-      transition: all 0.15s ease !important;
     }
-    .qtool-btn:hover {
-      transform: translateY(-1px);
-      border-color: #94a3b8 !important;
-      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08) !important;
+    .ledger-selects-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
     }
-    .qtool-btn.primary {
-      background: linear-gradient(135deg, #f59e0b, #d97706) !important;
-      color: #ffffff !important;
-      border-color: #d97706 !important;
-      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.28) !important;
+    @media (min-width: 640px) {
+      .ledger-selects-3 { grid-template-columns: 1.15fr 1fr 1fr; }
     }
-    .qtool-btn.wa {
-      background: linear-gradient(135deg, #16a34a, #15803d) !important;
-      color: #ffffff !important;
-      border-color: #15803d !important;
-      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.24) !important;
+    .ledger-selects-3 select {
+      padding: 9px 10px !important;
+      font-size: 12.5px !important;
+      font-weight: 800 !important;
+      background: #ffffff !important;
     }
 
-    /* Elevated Party Ledger Rows */
+    /* Crisp Account-Numbered Party Ledger Rows */
     .party-row {
-      border-radius: 16px !important;
-      padding: 13px 15px !important;
+      border-radius: 14px !important;
+      padding: 12px 14px !important;
       border: 1px solid #e2e8f0 !important;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03) !important;
+      background: #ffffff !important;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.02) !important;
+      transition: all 0.14s ease !important;
     }
     .party-row:hover {
-      border-color: #f59e0b !important;
-      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.11) !important;
+      border-color: #0f766e !important;
+      background: #f0fdfa !important;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.08) !important;
     }
+    .party-avatar {
+      width: 48px !important;
+      height: 44px !important;
+      border-radius: 11px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    .party-avatar.acc-numbered {
+      background: #ecfdf5 !important;
+      color: #0f766e !important;
+      border: 1.5px solid #99f6e4 !important;
+    }
+    .khata-pill-btn {
+      background: #0f766e !important;
+      color: #ffffff !important;
+      border: none !important;
+      font-size: 11.5px !important;
+      font-weight: 800 !important;
+      padding: 7px 11px !important;
+      border-radius: 9px !important;
+    }
+
+    /* Full-Screen Party Khata Clean Header & Inline Fast Continuous Entry Card */
+    .khata-topbar {
+      background: #0f172a !important;
+      border-bottom: 1px solid #1e293b !important;
+    }
+    .khata-acc-pill {
+      background: #14b8a6;
+      color: #042f2e;
+      font-size: 11.5px;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 7px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .khata-inline-entry-card {
+      background: #ffffff;
+      border: 2px solid #0f766e;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.09);
+    }
+    .kh-quick-bags {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    @media (min-width: 620px) {
+      .kh-quick-bags { grid-template-columns: repeat(7, 1fr); }
+    }
+    .kh-quick-bags button {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      border-radius: 9px;
+      padding: 6px 4px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.2;
+    }
+    .kh-quick-bags button span {
+      font-size: 10px;
+      font-weight: 700;
+      color: #64748b;
+    }
+    .kh-quick-bags button.star {
+      background: #fffbeb;
+      border-color: #f59e0b;
+      color: #b45309;
+    }
+    .kh-quick-bags button:active {
+      background: #0f766e;
+      color: #ffffff;
+    }
+    .kh-inline-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    @media (min-width: 620px) {
+      .kh-inline-grid { grid-template-columns: 1fr 1fr 1.1fr 1.2fr; }
+    }
+
     .tv-conn-pill {
       display: inline-flex; align-items: center; gap: 5px;
       padding: 3px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 800;
@@ -13183,7 +13827,6 @@
     .tv-conn-pill.online { background: rgba(34,197,94,0.2); color: #86efac; border: 1px solid rgba(74,222,128,0.5); }
     .tv-conn-pill.idle { background: rgba(148,163,184,0.16); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.35); }
   </style>
-
   <script>
   (function() {
     // ==================== 1. VISIBLE PHOTO & VIDEO COMPRESSION PROOF ====================

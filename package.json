@@ -1,8 +1,8 @@
 {
   "name": "aryush-lucky-draw",
-  "version": "29.0.0",
+  "version": "30.0.0",
   "private": true,
-  "description": "Aryush Foods Mega Alto Lucky Draw & Digital Passbook ERP v29.0 Pro",
+  "description": "Aryush Foods Mega Alto Lucky Draw & Clean Khata ERP v30.0",
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy"

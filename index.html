@@ -2675,7 +2675,7 @@
         <div style="min-width:0;">
           <div class="brand-h1">
             <span id="hdrCompany">ARYUSH FOODS — MEGA ALTO LUCKY DRAW</span>
-            <span class="ver-tag" style="background:#fde047;color:#450a0a;">v33.1 मोबाइल PDF</span>
+            <span class="ver-tag" style="background:#fde047;color:#450a0a;">v34.0 प्रो क्लीन</span>
           </div>
           <div class="brand-sub" id="hdrSub">Aryush Rasoi Dhan • 1 Coupon / 210 kg (7 Bags) • 301 Prizes</div>
         </div>
@@ -3466,7 +3466,8 @@
         </div>
       </div>
 
-      <div id="accNoManagerList" style="max-height:50vh;overflow-y:auto;display:flex;flex-direction:column;gap:7px;margin-bottom:12px;"></div>
+      <div id="accNoAuditBanner" style="margin-bottom:10px;padding:10px 12px;border-radius:11px;font-size:12px;font-weight:800;line-height:1.45;"></div>
+      <div id="accNoManagerList" style="max-height:48vh;overflow-y:auto;display:flex;flex-direction:column;gap:7px;margin-bottom:12px;"></div>
 
       <button type="button" class="btn btn-green" style="width:100%;padding:12px;font-size:14.5px;" id="btnSaveBulkAccNos" onclick="saveAllBulkAccNos()">
         💾 सभी खाता नंबर सेव करें (Save Account Order)
@@ -4860,17 +4861,9 @@
     window._tt = setTimeout(() => { t.style.display = 'none'; }, 3400);
   }
 
-  function guessAreaClient(name) {
-    const generic = new Set([
-      "KIRANA","STORE","STORES","PROVIJAN","PROVISION","TRADERS","TRADER","BAZAR","BAZAAR",
-      "BHANDAR","GENERAL","MART","SHOP","AGENCY","AGENCIES","ENTERPRISES","BROTHERS","BROS",
-      "SONS","AND","CO","COMPANY","FOODS","SWEETS","DAIRY","MEDICAL","CENTRE","CENTER"
-    ]);
-    const parts = String(name || '').trim().toUpperCase().split(/\s+/).filter(Boolean);
-    if (parts.length >= 3) {
-      const last = parts[parts.length - 1].replace(/[^A-Z]/g, '');
-      if (last.length >= 3 && !generic.has(last)) return last;
-    }
+  // Disabled automatic last-word area guessing so shop names like "(GANGA DARSAN)" never get fake "Area: DARSAN"!
+  // Only returns an area if user explicitly selects/types it.
+  function guessAreaClient(_name) {
     return '';
   }
 
@@ -8250,10 +8243,58 @@
     openModal('accNoManagerModal');
   }
 
+  function updateAccNoAuditBanner() {
+    const banner = document.getElementById('accNoAuditBanner');
+    if (!banner) return;
+    const totalParties = STATE.summaryRows.length;
+    const freq = new Map();
+    let maxNo = 0, unnumbered = 0;
+    for (const r of STATE.summaryRows) {
+      const n = Number(ACC_NO_DRAFT_MAP.get(r.id)) || 0;
+      if (n <= 0) {
+        unnumbered++;
+      } else {
+        if (n > maxNo) maxNo = n;
+        freq.set(n, (freq.get(n) || 0) + 1);
+      }
+    }
+    const missing = [];
+    for (let i = 1; i <= maxNo; i++) {
+      if (!freq.has(i)) missing.push('#' + i);
+    }
+    const dups = [];
+    for (const [n, cnt] of freq.entries()) {
+      if (cnt > 1) dups.push(`#${n} (${cnt} खातों पर)`);
+    }
+
+    const lines = [`📊 कुल पंजीकृत खाते: <b>${totalParties}</b> ${maxNo > 0 ? `(अधिकतम खाता नं.: <b>#${maxNo}</b>)` : ''}`];
+    if (missing.length > 0) lines.push(`⚠️ बीच में खाली / छूटे हुए नंबर (${missing.length}): <b style="color:#b45309;">${missing.slice(0, 20).join(', ')}${missing.length > 20 ? '...' : ''}</b>`);
+    if (dups.length > 0) lines.push(`⛔ एक ही नंबर दो बार (Duplicate): <b style="color:#dc2626;">${dups.join(', ')}</b>`);
+    if (unnumbered > 0) lines.push(`ℹ️ बिना खाता नंबर वाले खाते: <b>${unnumbered}</b>`);
+
+    if (!missing.length && !dups.length && !unnumbered && totalParties > 0) {
+      banner.style.background = '#ecfdf5';
+      banner.style.border = '1px solid #86efac';
+      banner.style.color = '#065f46';
+      lines.push(`✅ 1 से #${maxNo} तक सभी खाता नंबर बिल्कुल सही और क्रमवार सेट हैं!`);
+    } else {
+      banner.style.background = '#fffbeb';
+      banner.style.border = '1px solid #fcd34d';
+      banner.style.color = '#78350f';
+    }
+    banner.innerHTML = lines.join('<br/>');
+  }
+
+  function onAccMgrInputChange(retId, rawVal) {
+    ACC_NO_DRAFT_MAP.set(retId, Math.max(0, parseInt(rawVal, 10) || 0));
+    updateAccNoAuditBanner();
+  }
+
   function renderAccNoManagerRows() {
     const q = (document.getElementById('accMgrSearchInp')?.value || '').trim().toLowerCase();
     const box = document.getElementById('accNoManagerList');
     if (!box) return;
+    updateAccNoAuditBanner();
     const list = [...STATE.summaryRows]
       .sort((a, b) => {
         const na = ACC_NO_DRAFT_MAP.get(a.id) || 0;
@@ -8274,7 +8315,7 @@
       const val = ACC_NO_DRAFT_MAP.get(r.id) || '';
       return `<div style="display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;background:#ffffff;padding:8px 11px;border-radius:11px;border:1px solid #e2e8f0;">
         <input type="number" min="0" step="1" value="${val}" placeholder="नं."
-          oninput="ACC_NO_DRAFT_MAP.set(${r.id}, Math.max(0, parseInt(this.value,10)||0))"
+          oninput="onAccMgrInputChange(${r.id}, this.value)"
           style="font-weight:900;font-size:15px;text-align:center;padding:7px;background:#f0fdf4;border-color:#86efac;" />
         <div style="min-width:0;">
           <div style="font-size:13.5px;font-weight:800;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(r.name)}</div>
@@ -8557,19 +8598,21 @@
   }
 
   function autoGuessBlankAreasInModal() {
+    const knownAreas = (STATE.areas || []).filter(a => a && a.length >= 3);
     let filled = 0;
     for (const r of STATE.retailers) {
       const cur = SHOP_AREA_DRAFT_MAP.get(r.id) || '';
-      if (!cur) {
-        const g = guessAreaClient(r.name || '');
-        if (g) {
-          SHOP_AREA_DRAFT_MAP.set(r.id, g.toUpperCase());
+      if (!cur && knownAreas.length) {
+        const words = String(r.name || '').toUpperCase().replace(/[^A-Z0-9\s]/g, ' ').split(/\s+/).filter(Boolean);
+        const matched = knownAreas.find(a => words.includes(a));
+        if (matched) {
+          SHOP_AREA_DRAFT_MAP.set(r.id, matched);
           filled++;
         }
       }
     }
     renderShopWiseAreaRows();
-    toast(filled > 0 ? `✨ Auto-filled ${filled} blank areas! Ab Save dabayein.` : 'Koi naya blank area guess nahi mila.');
+    toast(filled > 0 ? `✨ आपकी एरिया सूची से ${filled} खाली खातों का एरिया मिलान हुआ — अब सेव दबाएँ!` : 'केवल आपकी सेव की गई एरिया सूची से ही मिलान होता है — कृपया मैनुअल एरिया चुनें।');
   }
 
   async function saveAllEditedAreas() {
@@ -9076,6 +9119,7 @@
       head: [['#', 'Coupon No.', 'Issue Date', 'Lucky Draw Prize / Status', 'Handover']],
       body: cupBody,
       theme: 'grid',
+      rowPageBreak: 'avoid',
       headStyles: { fillColor: [30, 27, 75], textColor: [251, 191, 36], fontSize: 9.5 },
       bodyStyles: { fontSize: 9.5 },
       columnStyles: { 1: { fontStyle: 'bold', cellWidth: 28 }, 3: { fontStyle: 'bold', textColor: [21, 128, 61] } }
@@ -9195,6 +9239,7 @@
       startY: 31,
       head: [['#', 'Coupon', 'Party Name', 'Mobile / Area', 'Prize Won', 'Status']],
       body, theme: 'grid',
+      rowPageBreak: 'avoid',
       headStyles: { fillColor: [30, 27, 75], textColor: [251, 191, 36], fontSize: 8.8 },
       bodyStyles: { fontSize: 8.5 },
       columnStyles: { 0: { cellWidth: 11, halign: 'center' }, 1: { cellWidth: 21, fontStyle: 'bold' }, 4: { fontStyle: 'bold', textColor: [21, 128, 61] }, 5: { cellWidth: 22 } },
@@ -9225,6 +9270,7 @@
       startY: 31,
       head: [['Rank', 'Coupon', 'Winning Party Name', 'Area / Beat', 'Prize Won', 'Status']],
       body, theme: 'grid',
+      rowPageBreak: 'avoid',
       headStyles: { fillColor: [30, 27, 75], textColor: [251, 191, 36], fontSize: 8.8 },
       bodyStyles: { fontSize: 8.5 },
       columnStyles: { 0: { cellWidth: 13, halign: 'center', fontStyle: 'bold' }, 1: { cellWidth: 21, fontStyle: 'bold' }, 4: { fontStyle: 'bold', textColor: [21, 128, 61] } },
@@ -9254,6 +9300,7 @@
       startY: 31,
       head: [['Coupon No.', 'Party Name', 'Area / Village', 'Prize Won']],
       body: rows, theme: 'grid',
+      rowPageBreak: 'avoid',
       headStyles: { fillColor: [30, 27, 75], textColor: [251, 191, 36], fontSize: 9 },
       bodyStyles: { fontSize: 8.3 },
       columnStyles: { 0: { cellWidth: 24, fontStyle: 'bold' }, 3: { cellWidth: 48, fontStyle: 'bold' } },
@@ -9264,29 +9311,11 @@
   }
 
   function getFilteredLedgerRowsForExport() {
-    const q = (document.getElementById('homeSearch')?.value || '').trim().toLowerCase();
     const areaF = document.getElementById('homeAreaFilter')?.value || 'ALL';
-    const statF = document.getElementById('homeStatusFilter')?.value || 'ALL';
-    const nearKg = (Number(STATE.settings.kg_per_coupon) || 210) * 0.7;
-
     const list = STATE.summaryRows.filter(r => {
       if (areaF !== 'ALL') {
         if (areaF === 'UNASSIGNED' && r.area) return false;
         if (areaF !== 'UNASSIGNED' && r.area !== areaF) return false;
-      }
-      if (statF === 'ACTIVE' && r.total_kg <= 0) return false;
-      if (statF === 'INACTIVE' && r.total_kg > 0) return false;
-      if (statF === 'PENDING_ALLOT' && r.pending <= 0) return false;
-      if (statF === 'EARNED' && r.earned <= 0) return false;
-      if (statF === 'NEAR' && r.rem_kg < nearKg) return false;
-      if (statF === 'BONUS_EARNED' && (r.bonus_earned || 0) <= 0) return false;
-      if (statF === 'WINNERS' && r.prizes.length === 0) return false;
-      if (statF === 'NO_AREA' && r.area) return false;
-      if (q) {
-        const qCleanNum = q.replace(/^#/, '');
-        const accMatch = r.acc_no > 0 && (String(r.acc_no) === qCleanNum || (`#${r.acc_no}`) === q);
-        const cupMatch = r.coupons.some(c => c.coupon_code.toLowerCase().includes(q));
-        if (!accMatch && !r.name.toLowerCase().includes(q) && !r.area.toLowerCase().includes(q) && !(r.phone||'').includes(q) && !cupMatch) return false;
       }
       return true;
     });
@@ -9295,10 +9324,10 @@
     if (sortMode === 'NAME_AZ') list.sort((a, b) => a.name.localeCompare(b.name));
     else if (sortMode === 'KG_DESC') list.sort((a, b) => b.total_kg - a.total_kg || comparePartiesByAccountOrder(a, b));
     else list.sort(comparePartiesByAccountOrder);
-    return { list, areaF, statF, q };
+    return { list, areaF, statF: 'ALL', q: '' };
   }
 
-  // MOBILE-EASY PORTRAIT PDF: Large crisp font, zero horizontal zoom needed, shows exact Supply (KG & Bags) + Last Entry Date & Qty!
+  // MOBILE-EASY PORTRAIT PDF: True Mobile-Screen Width (118mm wide!), zero right-edge clipping, zero row-splitting across pages!
   async function downloadMobileEasyPartyPDF(share = false) {
     if (!window.jspdf) return toast('PDF इंजन लोड हो रहा है, 1 सेकंड बाद पुनः दबाएँ...', true);
     const { list, areaF, statF, q } = getFilteredLedgerRowsForExport();
@@ -9306,97 +9335,149 @@
     if (!rowsToPrint.length) return toast('कोई पार्टी खाता उपलब्ध नहीं है!', true);
 
     const { jsPDF } = window.jspdf;
-    const doc = new jsPDF('p', 'mm', 'a4'); // Portrait for natural thumb-scroll on mobile!
+    // Narrow 122mm x 220mm Mobile-Screen Portrait Page: fills 100% of phone width on WhatsApp/Android with ZERO right-side cut-off!
+    const pageW = 122;
+    const pageH = 220;
+    const doc = new jsPDF({ orientation: 'p', unit: 'mm', format: [pageW, pageH] });
 
-    const totKg = Math.round(rowsToPrint.reduce((s, r) => s + r.total_kg, 0) * 10) / 10;
-    const bagKg = Math.max(1, Number(STATE.settings.kg_per_bag) || 30);
+    const s = STATE.settings;
+    const totKg = Math.round(rowsToPrint.reduce((sum, r) => sum + r.total_kg, 0) * 10) / 10;
+    const bagKg = Math.max(1, Number(s.kg_per_bag) || 30);
     const totBags = Math.round((totKg / bagKg) * 10) / 10;
     const activeCnt = rowsToPrint.filter(r => r.total_kg > 0).length;
-    const totEarned = rowsToPrint.reduce((s, r) => s + r.earned, 0);
-    const totIssued = rowsToPrint.reduce((s, r) => s + r.issued, 0);
-    const filterLabel = (areaF !== 'ALL' ? `Area: ${cleanPdfStr(areaF)}  |  ` : '') + (statF !== 'ALL' ? `Filter: ${statF}  |  ` : '');
+    const totEarned = rowsToPrint.reduce((sum, r) => sum + r.earned, 0);
+    const totIssued = rowsToPrint.reduce((sum, r) => sum + r.issued, 0);
+    const filterNote = (areaF && areaF !== 'ALL') ? `Area: ${cleanPdfStr(areaF)} | ` : '';
 
-    addPdfBanner(
-      doc,
-      'PARTY SUPPLY & LAST ENTRY DATE REPORT (MOBILE VIEW)',
-      `${filterLabel}Parties: ${rowsToPrint.length} (Active: ${activeCnt})  |  Date: ${fmtDate(todayISO())}`
-    );
+    // Compact Mobile Header Banner (Fits 122mm cleanly without overflow!)
+    doc.setFillColor(15, 23, 42);
+    doc.rect(0, 0, pageW, 19, 'F');
+    doc.setFillColor(245, 158, 11);
+    doc.rect(0, 19, pageW, 3.8, 'F');
 
-    // Top Summary Strip Box (Readable at a glance on mobile!)
+    let leftX = 6;
+    const logoSrc = getEffectiveLogoUrl();
+    if (logoSrc && logoSrc.startsWith('data:image/')) {
+      try {
+        doc.setFillColor(255, 255, 255);
+        doc.circle(11.5, 9.5, 6.2, 'F');
+        const fmt = logoSrc.includes('image/png') ? 'PNG' : 'JPEG';
+        doc.addImage(logoSrc, fmt, 5.8, 3.8, 11.4, 11.4);
+        leftX = 20;
+      } catch (e) {}
+    }
+
+    doc.setTextColor(254, 240, 138);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9.5);
+    doc.text(cleanPdfStr(`${s.company_name || 'ARYUSH FOODS'} - PARTY LEDGER`).slice(0, 44), leftX, 7.6);
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(7.6);
+    doc.text(cleanPdfStr('ALL PARTIES SUPPLY & LAST ENTRY REPORT'), leftX, 12.6);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(6.8);
+    doc.setTextColor(203, 213, 225);
+    doc.text(cleanPdfStr(`${filterNote}Total Accounts: ${rowsToPrint.length} | Coupons: ${totIssued}/${totEarned} | Date: ${fmtDate(todayISO())}`), leftX, 16.9);
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(6.3);
+    doc.setTextColor(69, 10, 10);
+    doc.text('ARYUSH RASOI DHAN • 210 KG (7 BAGS) = 1 COUPON • 301 PRIZES', pageW / 2, 21.6, { align: 'center' });
+
+    // Top Summary Strip Box (112mm wide inside 5mm margins)
     doc.setFillColor(240, 253, 250);
     doc.setDrawColor(15, 118, 110);
-    doc.roundedRect(10, 32, 190, 15, 2.5, 2.5, 'FD');
+    doc.roundedRect(5, 25, pageW - 10, 11, 2, 2, 'FD');
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(10);
+    doc.setFontSize(7.6);
     doc.setTextColor(15, 23, 42);
     doc.text(
-      cleanPdfStr(`TOTAL PARTIES: ${rowsToPrint.length}   |   TOTAL SUPPLY: ${totKg} kg (${totBags} Bags)   |   COUPONS: ${totIssued} / ${totEarned}`),
-      105, 41.2, { align: 'center' }
+      cleanPdfStr(`Parties: ${rowsToPrint.length}  |  Total: ${totKg} kg (${totBags} Bags)  |  Coupons: ${totIssued}/${totEarned}`),
+      pageW / 2, 31.8, { align: 'center' }
     );
 
+    // 4 Crisp Columns tailored to 112mm total width (13 + 45 + 27 + 27 = 112mm -> 0% chance of right-side clipping!)
     const body = rowsToPrint.map((r, i) => {
       const accTxt = r.acc_no > 0 ? `#${r.acc_no}` : String(i + 1);
-      const shopBlock = cleanPdfStr(r.name) + (r.area ? ('\nArea: ' + cleanPdfStr(r.area)) : '') + (r.phone ? ('  |  Ph: ' + cleanPdfStr(r.phone)) : '');
-      const supplyBlock = `${r.total_kg} kg\n(${r.bags_eq} Bags  |  ${r.entry_count} Bill)`;
+      const cupNote = (r.earned > 0 || r.issued > 0) ? `\nCup: ${r.issued}/${r.earned}${r.pending > 0 ? ' (' + r.pending + ' Pend)' : ''}` : '';
+      const shopBlock = cleanPdfStr(r.name) + (r.area ? ('\n' + cleanPdfStr(r.area)) : '') + cupNote;
+      const supplyBlock = `${r.total_kg} kg\n${r.bags_eq} Bags (${r.entry_count} Bill)`;
+      const lastBags = r.last_entry ? (r.last_entry.bags || Math.round((r.last_entry.total_kg / bagKg) * 10) / 10) : 0;
       const lastEntryBlock = r.last_entry
-        ? `${fmtDate(r.last_entry.entry_date)}\n(+${r.last_entry.total_kg} kg / ${r.last_entry.bags || Math.round((r.last_entry.total_kg / bagKg)*10)/10} Bag)`
-        : 'No Entry\n(-)';
-      const cupBlock = `${r.issued} / ${r.earned}` + (r.pending > 0 ? `\n(${r.pending} Pend.)` : (r.bonus_earned > 0 ? `\n(+${r.bonus_earned} Free)` : ''));
-      return [accTxt, shopBlock, supplyBlock, lastEntryBlock, cupBlock];
+        ? `${fmtDate(r.last_entry.entry_date)}\n+${r.last_entry.total_kg} kg (${lastBags}B)`
+        : 'No Entry\n-';
+      return [accTxt, shopBlock, supplyBlock, lastEntryBlock];
     });
 
-    // Grand Total Footer Row
+    // Grand Total Footer Row (No "TOTA / L" wrap!)
     body.push([
-      'TOTAL',
-      `ALL ${rowsToPrint.length} PARTIES (${activeCnt} Active)`,
+      'ALL',
+      `TOTAL (${rowsToPrint.length} Parties)\nCoupons: ${totIssued} / ${totEarned}`,
       `${totKg} kg\n(${totBags} Bags)`,
-      `Report Date:\n${fmtDate(todayISO())}`,
-      `${totIssued} / ${totEarned}`
+      `As on:\n${fmtDate(todayISO())}`
     ]);
 
     doc.autoTable({
-      startY: 50,
-      margin: { left: 10, right: 10, bottom: 15 },
-      head: [['A/c #', 'Shop / Party & Area', 'Total Supply\n(KG & Bags)', 'Last Entry Date\n(& Last Qty)', 'Coupons\n(Iss/Earn)']],
+      startY: 38.5,
+      margin: { top: 10, left: 5, right: 5, bottom: 11 },
+      tableWidth: pageW - 10, // Exact 112mm inside 122mm page!
+      rowPageBreak: 'avoid',  // NEVER split a single party row across page boundary (fixes #37 cut in half)!
+      showHead: 'everyPage',
+      head: [['A/c', 'Party Name & Area', 'Total Supply', 'Last Entry']],
       body,
       theme: 'grid',
       headStyles: {
         fillColor: [15, 23, 42],
         textColor: [253, 224, 71],
-        fontSize: 9.8,
+        fontSize: 7.8,
         fontStyle: 'bold',
         valign: 'middle',
-        cellPadding: 3
+        cellPadding: 2.2
       },
       bodyStyles: {
-        fontSize: 9.6,
+        fontSize: 7.5,
         textColor: [15, 23, 42],
-        cellPadding: 2.8,
+        cellPadding: 2.1,
         valign: 'middle',
         lineColor: [203, 213, 225],
-        lineWidth: 0.25
+        lineWidth: 0.22,
+        overflow: 'linebreak'
       },
       alternateRowStyles: {
         fillColor: [248, 250, 252]
       },
       columnStyles: {
-        0: { cellWidth: 16, halign: 'center', fontStyle: 'bold', textColor: [15, 118, 110] },
-        1: { cellWidth: 69, fontStyle: 'bold' },
-        2: { cellWidth: 38, halign: 'right', fontStyle: 'bold', textColor: [29, 78, 216] },
-        3: { cellWidth: 42, halign: 'center', fontStyle: 'bold', textColor: [21, 128, 61] },
-        4: { cellWidth: 25, halign: 'center', fontStyle: 'bold' }
+        0: { cellWidth: 13, halign: 'center', fontStyle: 'bold', textColor: [15, 118, 110] },
+        1: { cellWidth: 45, fontStyle: 'bold', halign: 'left' },
+        2: { cellWidth: 27, halign: 'right', fontStyle: 'bold', textColor: [29, 78, 216] },
+        3: { cellWidth: 27, halign: 'center', fontStyle: 'bold', textColor: [21, 128, 61] }
       },
       didParseCell: function(data) {
+        if (data.section === 'head') {
+          if (data.column.index === 0 || data.column.index === 3) data.cell.styles.halign = 'center';
+          if (data.column.index === 2) data.cell.styles.halign = 'right';
+        }
         if (data.section === 'body' && data.row.index === body.length - 1) {
           data.cell.styles.fillColor = [254, 243, 199];
           data.cell.styles.textColor = [120, 53, 15];
           data.cell.styles.fontStyle = 'bold';
-          data.cell.styles.fontSize = 10;
+          data.cell.styles.fontSize = 7.8;
         }
       }
     });
 
-    addPdfFooters(doc);
+    // Clean Mobile Page Footers (Fits 122mm width cleanly!)
+    const pages = doc.internal.getNumberOfPages();
+    const sig = cleanPdfStr(s.signatory || 'For Aryush Foods (Kailaras)');
+    for (let p = 1; p <= pages; p++) {
+      doc.setPage(p);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(6.5);
+      doc.setTextColor(100, 116, 139);
+      doc.text(`${fmtDate(todayISO())} | ${sig}`, 5, pageH - 4.5);
+      doc.text(`Page ${p}/${pages}`, pageW - 5, pageH - 4.5, { align: 'right' });
+    }
+
     const areaSlug = (areaF && areaF !== 'ALL') ? `_${cleanPdfStr(areaF).replace(/[^A-Za-z0-9]+/g, '_')}` : '';
     await outputOrSharePDF(doc, `Aryush_Party_Supply_Mobile${areaSlug}_${todayISO()}.pdf`, share);
   }
@@ -9425,6 +9506,7 @@
       startY: 31,
       head: [['A/c #', 'Party Name', 'Area', 'Bags', 'Total KG', 'Last Entry Date', 'Coupons', 'Coupon Nos.', 'Prizes Won']],
       body, theme: 'grid',
+      rowPageBreak: 'avoid',
       headStyles: { fillColor: [30, 27, 75], textColor: [251, 191, 36], fontSize: 8.5 },
       bodyStyles: { fontSize: 8 },
       margin: { bottom: 15 }

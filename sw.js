@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aryush-draw-erp-v30-clean';
+const CACHE_NAME = 'aryush-draw-erp-v31-fast';
 const STATIC_ASSETS = ['/', '/index.html', '/manifest.json', '/logo.png', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', (event) => {

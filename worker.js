@@ -1,4 +1,4 @@
-// Aryush Foods — Mega Alto Lucky Draw & Live Digital Passbook Worker (v30.0 Clean Khata ERP)
+// Aryush Foods — Mega Alto Lucky Draw & Live Digital Passbook Worker (v31.0 Instant Passbook & Dynamic D1 Columns)
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
@@ -22,8 +22,34 @@ const OFFICIAL_301_SEGMENTS = [
 ];
 
 let TABLES_ENSURED = false;
+let SETTINGS_COLS_CACHE = null;
 let LAST_TV_HB_WRITE = 0;
 let MEDIA_MEM_CACHE = new Map();
+
+async function getSettingsCols(db) {
+  if (SETTINGS_COLS_CACHE) return SETTINGS_COLS_CACHE;
+  let keyCol = 'key', valCol = 'val';
+  try {
+    const info = await db.prepare(`PRAGMA table_info(settings)`).all();
+    const cols = (info.results || []).map(c => c.name);
+    if (!cols.includes('val') && cols.includes('value')) valCol = 'value';
+    if (!cols.includes('key') && cols.includes('name')) keyCol = 'name';
+  } catch (e) {}
+  SETTINGS_COLS_CACHE = { keyCol, valCol };
+  return SETTINGS_COLS_CACHE;
+}
+
+async function getSettingVal(db, settingKey) {
+  const { keyCol, valCol } = await getSettingsCols(db);
+  const row = await db.prepare(`SELECT ${valCol} AS v FROM settings WHERE ${keyCol} = ?`).bind(settingKey).first();
+  return row ? String(row.v ?? '') : '';
+}
+
+async function upsertSettingStmt(db, settingKey, settingVal) {
+  const { keyCol, valCol } = await getSettingsCols(db);
+  return db.prepare(`INSERT INTO settings (${keyCol}, ${valCol}) VALUES (?, ?) ON CONFLICT(${keyCol}) DO UPDATE SET ${valCol} = excluded.${valCol}`)
+    .bind(String(settingKey), settingVal == null ? '' : String(settingVal));
+}
 
 function jsonRes(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -74,22 +100,14 @@ async function ensureTables(db) {
 }
 
 async function verifyAdminPinHeader(db, request) {
-  const row = await db.prepare(`SELECT val FROM settings WHERE key = 'admin_pin'`).first();
-  const saved = String(row?.val || '').trim();
+  const saved = (await getSettingVal(db, 'admin_pin')).trim();
   if (!saved || saved === '0000') return true;
   const provided = String(request.headers.get('X-Admin-Pin') || '').trim();
   return provided === saved;
 }
 
 async function loadAllSettings(db, includeSecrets = false) {
-  let keyCol = 'key', valCol = 'val';
-  try {
-    const info = await db.prepare(`PRAGMA table_info(settings)`).all();
-    const cols = (info.results || []).map(c => c.name);
-    if (!cols.includes('val') && cols.includes('value')) valCol = 'value';
-    if (!cols.includes('key') && cols.includes('name')) keyCol = 'name';
-  } catch (e) {}
-
+  const { keyCol, valCol } = await getSettingsCols(db);
   const { results } = await db.prepare(`SELECT ${keyCol} AS key, ${valCol} AS val FROM settings`).all();
   const out = {};
   let hasPin = false, hasGemini = false;
@@ -265,10 +283,11 @@ async function handleApiRequest(request, env, url) {
 
   if (path === '/api/media/delete' && method === 'POST') {
     const body = await request.json();
+    const { keyCol } = await getSettingsCols(db);
     MEDIA_MEM_CACHE.clear();
     await db.batch([
       db.prepare(`DELETE FROM media_chunks WHERE media_key = ?`).bind(String(body.media_key || 'passbook_ad_video')),
-      db.prepare(`DELETE FROM settings WHERE key LIKE 'pad_vid_c_%'`)
+      db.prepare(`DELETE FROM settings WHERE ${keyCol} LIKE 'pad_vid_c_%'`)
     ]);
     return jsonRes({ ok: true });
   }
@@ -335,9 +354,27 @@ async function handleApiRequest(request, env, url) {
     });
   }
 
-  // 5. PUBLIC RETAILER PASSBOOK CHECK
+  // 5A. PUBLIC MEDIA LAZY-HYDRATION (Keeps initial passbook response <15KB for instant opening!)
+  if (path === '/api/public/media' && method === 'GET') {
+    const allSet = await loadAllSettings(db, false);
+    const mediaOnly = {};
+    for (const [k, v] of Object.entries(allSet)) {
+      if (k.startsWith('prod_pic_') || k === 'passbook_ad_poster_pic' || k === 'draw_pamphlet_pic' || k === 'brand_logo_data') {
+        mediaOnly[k] = v;
+      }
+    }
+    return jsonRes({ ok: true, media: mediaOnly });
+  }
+
+  // 5. PUBLIC RETAILER PASSBOOK CHECK (FAST <15KB PAYLOAD!)
   if (path === '/api/public/check' && method === 'GET') {
-    const settings = await loadAllSettings(db, false);
+    const fullSettings = await loadAllSettings(db, false);
+    const includeMedia = url.searchParams.get('media') === '1';
+    const settings = {};
+    for (const [k, v] of Object.entries(fullSettings)) {
+      if (!includeMedia && (k.startsWith('prod_pic_') || k.startsWith('seg_pic_'))) continue;
+      settings[k] = v;
+    }
     const segRes = await db.prepare(`SELECT * FROM segments ORDER BY rank ASC, id ASC`).all();
     const rid = Number(url.searchParams.get('id')) || 0;
     const q = String(url.searchParams.get('q') || '').trim().toUpperCase();
@@ -393,13 +430,7 @@ async function handleApiRequest(request, env, url) {
       return jsonRes({ error: 'Admin PIN required to modify scheme/security settings.', pin_required: true }, 401);
     }
 
-    let keyCol = 'key', valCol = 'val';
-    try {
-      const info = await db.prepare(`PRAGMA table_info(settings)`).all();
-      const cols = (info.results || []).map(c => c.name);
-      if (!cols.includes('val') && cols.includes('value')) valCol = 'value';
-      if (!cols.includes('key') && cols.includes('name')) keyCol = 'name';
-    } catch (e) {}
+    const { keyCol, valCol } = await getSettingsCols(db);
     const stmts = [];
     for (const [k, v] of Object.entries(body || {})) {
       if (String(k).startsWith('pad_vid_c_')) continue;
@@ -411,9 +442,8 @@ async function handleApiRequest(request, env, url) {
 
   if (path === '/api/verify-pin' && method === 'POST') {
     const body = await request.json();
-    const row = await db.prepare(`SELECT val FROM settings WHERE key = 'admin_pin'`).first();
-    const saved = row?.val || '';
-    return jsonRes({ ok: true, valid: !saved || saved === '0000' || String(body.pin || '') === String(saved) });
+    const saved = (await getSettingVal(db, 'admin_pin')).trim();
+    return jsonRes({ ok: true, valid: !saved || saved === '0000' || String(body.pin || '').trim() === saved });
   }
 
   // 7. LIVE POLL (THROTTLED HEARTBEAT WRITES) & SYNC PING
@@ -421,16 +451,16 @@ async function handleApiRequest(request, env, url) {
     const nowMs = Date.now();
     if (url.searchParams.get('role') === 'tv' && (nowMs - LAST_TV_HB_WRITE >= 6000)) {
       LAST_TV_HB_WRITE = nowMs;
-      await db.prepare(`INSERT INTO settings (key, val) VALUES ('live_tv_heartbeat', ?) ON CONFLICT(key) DO UPDATE SET val = excluded.val`).bind(String(nowMs)).run();
+      await (await upsertSettingStmt(db, 'live_tv_heartbeat', String(nowMs))).run();
     }
-    const [cmdRow, hbRow] = await Promise.all([
-      db.prepare(`SELECT val FROM settings WHERE key = 'live_stage_cmd'`).first(),
-      db.prepare(`SELECT val FROM settings WHERE key = 'live_tv_heartbeat'`).first()
+    const [cmdVal, hbVal] = await Promise.all([
+      getSettingVal(db, 'live_stage_cmd'),
+      getSettingVal(db, 'live_tv_heartbeat')
     ]);
     return jsonRes({
       ok: true,
-      live_stage_cmd: cmdRow?.val || '',
-      tv_heartbeat_ts: Math.max(LAST_TV_HB_WRITE, Number(hbRow?.val || 0))
+      live_stage_cmd: cmdVal || '',
+      tv_heartbeat_ts: Math.max(LAST_TV_HB_WRITE, Number(hbVal || 0))
     });
   }
 
@@ -504,7 +534,7 @@ async function handleApiRequest(request, env, url) {
     const newA = String(body.new_area || '').trim().toUpperCase();
     const stmts = [db.prepare(`UPDATE retailers SET area = ? WHERE UPPER(TRIM(area)) = ?`).bind(newA, oldA)];
     if (body.master_areas_json !== undefined) {
-      stmts.push(db.prepare(`INSERT INTO settings (key, val) VALUES ('master_areas_json', ?) ON CONFLICT(key) DO UPDATE SET val = excluded.val`).bind(String(body.master_areas_json)));
+      stmts.push(await upsertSettingStmt(db, 'master_areas_json', String(body.master_areas_json)));
     }
     await db.batch(stmts);
     return jsonRes({ ok: true });
@@ -538,16 +568,22 @@ async function handleApiRequest(request, env, url) {
     } else if (area && !ret.area) {
       await db.prepare(`UPDATE retailers SET area = ? WHERE id = ?`).bind(area, ret.id).run();
     }
+    let savedDel = null;
     if (body.id) {
       await db.prepare(`UPDATE deliveries SET entry_date = ?, retailer_id = ?, bags = ?, loose_kg = ?, total_kg = ?, remarks = ? WHERE id = ?`)
         .bind(body.entry_date, ret.id, Number(body.bags) || 0, Number(body.loose_kg) || 0, Number(body.total_kg), body.remarks || '', Number(body.id)).run();
+      savedDel = await db.prepare(`SELECT * FROM deliveries WHERE id = ?`).bind(Number(body.id)).first();
     } else {
       const dlCode = 'DL-' + Math.random().toString(16).slice(2, 8).toUpperCase();
-      await db.prepare(`INSERT INTO deliveries (dl_code, entry_date, retailer_id, bags, loose_kg, total_kg, remarks) VALUES (?, ?, ?, ?, ?, ?, ?)`)
+      const ins = await db.prepare(`INSERT INTO deliveries (dl_code, entry_date, retailer_id, bags, loose_kg, total_kg, remarks) VALUES (?, ?, ?, ?, ?, ?, ?)`)
         .bind(dlCode, body.entry_date, ret.id, Number(body.bags) || 0, Number(body.loose_kg) || 0, Number(body.total_kg), body.remarks || '').run();
+      const newId = ins?.meta?.last_row_id;
+      savedDel = newId
+        ? await db.prepare(`SELECT * FROM deliveries WHERE id = ?`).bind(newId).first()
+        : await db.prepare(`SELECT * FROM deliveries WHERE dl_code = ? ORDER BY id DESC LIMIT 1`).bind(dlCode).first();
     }
     const autoCodes = await autoAllotPendingForRetailer(db, ret.id, body.entry_date, settings);
-    return jsonRes({ ok: true, retailer_id: ret.id, auto_codes: autoCodes });
+    return jsonRes({ ok: true, retailer: ret, retailer_id: ret.id, delivery: savedDel, auto_codes: autoCodes });
   }
 
   if (path === '/api/deliveries/beat-bulk' && method === 'POST') {
@@ -750,8 +786,9 @@ async function handleApiRequest(request, env, url) {
       }
       await db.batch([db.prepare(`DELETE FROM deliveries`), db.prepare(`DELETE FROM coupons`), db.prepare(`DELETE FROM retailers`), db.prepare(`DELETE FROM segments`)]);
       if (body.settings && typeof body.settings === 'object') {
+        const { keyCol, valCol } = await getSettingsCols(db);
         const sStmts = Object.entries(body.settings).filter(([k]) => !k.startsWith('pad_vid_c_') && k !== 'pin_enabled' && k !== 'gemini_key_saved')
-          .map(([k, v]) => db.prepare(`INSERT OR REPLACE INTO settings (key, val) VALUES (?, ?)`).bind(k, String(v ?? '')));
+          .map(([k, v]) => db.prepare(`INSERT OR REPLACE INTO settings (${keyCol}, ${valCol}) VALUES (?, ?)`).bind(k, String(v ?? '')));
         if (sStmts.length) await db.batch(sStmts);
       }
       if (Array.isArray(body.segments) && body.segments.length) {

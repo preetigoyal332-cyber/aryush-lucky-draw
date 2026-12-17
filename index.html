@@ -16,9 +16,19 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
   <link rel="apple-touch-icon" href="/icon-192.png" />
   <meta name="theme-color" content="#0f172a" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script>
+    (function(){
+      try {
+        var s = window.location.search || '';
+        if (s.indexOf('k=') !== -1 || s.indexOf('check=1') !== -1) {
+          document.documentElement.classList.add('force-public-boot');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   <style>
     :root {
       --primary: #1e1b4b;
@@ -2665,7 +2675,7 @@
         <div style="min-width:0;">
           <div class="brand-h1">
             <span id="hdrCompany">ARYUSH FOODS — MEGA ALTO LUCKY DRAW</span>
-            <span class="ver-tag" style="background:#fde047;color:#450a0a;">v30.0 Clean Khata</span>
+            <span class="ver-tag" style="background:#fde047;color:#450a0a;">v31.0 Fast Pro</span>
           </div>
           <div class="brand-sub" id="hdrSub">Aryush Rasoi Dhan • 1 Coupon / 210 kg (7 Bags) • 301 Prizes</div>
         </div>
@@ -2705,7 +2715,7 @@
             </div>
             <div style="min-width:0;">
               <div class="clean-dash-title" id="homeBrandHeadline">ARYUSH FOODS — आर्युष रसोई धन</div>
-              <div class="clean-dash-rule" id="homeBrandTagline">210 kg (7 बैग) = 1 कूपन • 7 कूपन पर +1 FREE • 301 पक्के इनाम</div>
+              <div class="clean-dash-rule" id="homeBrandTagline">210 kg (7 बैग) या 21 डिब्बा नुखरा हींग = 1 कूपन • 7 पर +1 FREE • 301 पक्के इनाम</div>
             </div>
           </div>
           <div style="display:flex;gap:6px;flex-shrink:0;">
@@ -2756,6 +2766,7 @@
         <button type="button" class="cact-btn" onclick="openBeatBulkModal()">🚚 एरिया / बीट शीट</button>
         <button type="button" class="cact-btn wa" onclick="openAiTargetCoachModal()">📲 WhatsApp हिसाब <span id="nearCountBadge"></span></button>
         <button type="button" class="cact-btn" onclick="openAccNoManagerModal()">🔢 खाता नंबर सेट करें</button>
+        <button type="button" class="cact-btn" style="background:#fffbeb;border-color:#f59e0b;color:#92400e;" onclick="openPassbookAdStudioModal()">🎬 पासबुक वीडियो व पम्प्लेट</button>
         <button type="button" class="cact-btn subtle" onclick="toggleMoreToolsDrawer()" id="btnMoreToolsToggle">⚙️ अन्य टूल्स ▾</button>
       </div>
 
@@ -4287,8 +4298,8 @@
       <div style="background:#eff6ff;border:1.5px solid #93c5fd;border-radius:14px;padding:12px 14px;margin-bottom:12px;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
           <div>
-            <div style="font-size:13px;font-weight:900;color:#1e3a8a;">🎬 2. विज्ञापन वीडियो सीधे अपलोड व सेव करें (Direct MP4 Video Save):</div>
-            <div style="font-size:11px;color:#334155;">कोई भी बड़ा MP4 वीडियो चुनें — ऐप उसे अपने-आप छोटा (Auto-Compress 720p) करके क्लाउड पर सेव कर देगा!</div>
+            <div style="font-size:13px;font-weight:900;color:#1e3a8a;">🏆 2. लकी ड्रॉ इनाम वीडियो अपलोड करें (Draw Prize Video Ad):</div>
+            <div style="font-size:11px;color:#334155;">इनामों का MP4 वीडियो चुनें — दुकानदार की पासबुक पर अपने-आप विज्ञापन के रूप में चलेगा!</div>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <label class="btn btn-navy btn-xs" style="cursor:pointer;padding:8px 12px;">
@@ -4347,10 +4358,34 @@
         </div>
       </div>
 
-      <!-- SECTION 3: OPTIONAL OFFER POSTER, HEADLINE & WHATSAPP ORDER CTA -->
+      <!-- SECTION 3A: OFFICIAL LUCKY DRAW PAMPHLET / FLYER PHOTO UPLOAD (HIGH-RES ZOOMABLE!) -->
+      <div style="background:#fef2f2;border:1.5px solid #fca5a5;border-radius:14px;padding:12px 14px;margin-bottom:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <div>
+            <div style="font-size:13px;font-weight:900;color:#991b1b;">📜 3. लकी ड्रॉ पम्प्लेट / इनाम पर्चे की फोटो (Draw Pamphlet Photo):</div>
+            <div style="font-size:11px;color:#7f1d1d;">यहाँ अपने 301 इनाम वाले ड्रॉ पम्प्लेट की फोटो अपलोड करें — दुकानदार इसे पासबुक में बड़ा (Zoom) करके देख सकेगा!</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <label class="btn btn-brand btn-xs" style="cursor:pointer;background:#dc2626;">
+              📸 ड्रॉ पम्प्लेट फोटो चुनें
+              <input type="file" accept="image/*" style="display:none;" onchange="handleDrawPamphletPick(event)" />
+            </label>
+            <button type="button" class="btn btn-outline btn-xs" id="btnClearPamphlet" style="display:none;" onclick="clearDrawPamphletPic()">✕ पम्प्लेट हटाएँ</button>
+          </div>
+        </div>
+        <div id="drawPamphletPreviewWrap" style="display:none;text-align:center;margin-bottom:8px;">
+          <img id="drawPamphletPreviewImg" src="" alt="Draw Pamphlet" style="max-height:160px;max-width:100%;object-fit:contain;border-radius:10px;background:#fff;padding:4px;border:1.5px solid #dc2626;" />
+        </div>
+        <div class="field">
+          <label>✨ विशेष नुखरा हींग कूपन स्कीम हाइलाइट (पासबुक पर प्रमुखता से दिखेगा):</label>
+          <input type="text" id="padHingSchemeInp" placeholder="21 डिब्बा नुखरा हींग लेने पर 1 लकी कूपन पक्का!" style="font-weight:800;background:#ffffff;border-color:#fca5a5;" />
+        </div>
+      </div>
+
+      <!-- SECTION 3B: OPTIONAL EXTRA OFFER POSTER, HEADLINE & WHATSAPP ORDER CTA -->
       <div style="background:#fffbeb;border:1.5px solid #fcd34d;border-radius:14px;padding:12px 14px;margin-bottom:12px;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-          <div style="font-size:12.5px;font-weight:900;color:#92400e;">🖼️ 3. स्पेशल ऑफर पोस्टर, हेडलाइन एवं WhatsApp ऑर्डर बटन:</div>
+          <div style="font-size:12.5px;font-weight:900;color:#92400e;">🖼️ 4. अतिरिक्त ऑफर पोस्टर, हेडलाइन एवं WhatsApp ऑर्डर नंबर:</div>
           <div style="display:flex;gap:6px;">
             <label class="btn btn-brand btn-xs" style="cursor:pointer;">
               📸 Upload Offer Poster
@@ -4534,53 +4569,79 @@
     </div>
   </div>
 
-  <!-- ==================== READ-ONLY PUBLIC RETAILER VIP PASSBOOK & PRIZE PORTAL (`?check=1`) ==================== -->
-  <div id="publicCheckPortal" style="background:#f1f5f9;min-height:100vh;padding-bottom:52px;">
-    <div style="background:linear-gradient(135deg,#090d16 0%,#1e293b 100%);color:#fff;padding:14px 14px 13px;border-bottom:2px solid #f59e0b;position:sticky;top:0;z-index:55;box-shadow:0 4px 18px rgba(15,23,42,0.18);">
+  <!-- ==================== READ-ONLY PUBLIC RETAILER VIP PASSBOOK & PRIZE PORTAL (`?check=1` / `?k=...`) ==================== -->
+  <div id="publicCheckPortal" style="background:#f1f5f9;min-height:100vh;padding-bottom:56px;">
+    <!-- Crisp Executive Brand Header -->
+    <div style="background:#0f172a;color:#fff;padding:12px 14px 11px;border-bottom:2px solid #f59e0b;position:sticky;top:0;z-index:55;box-shadow:0 4px 16px rgba(15,23,42,0.14);">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:680px;margin:0 auto;">
         <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-          <div class="logo-crest" id="pubPortalLogo" style="width:44px;height:44px;padding:2px;cursor:default;flex-shrink:0;">
+          <div class="logo-crest" id="pubPortalLogo" style="width:42px;height:42px;padding:2px;cursor:default;flex-shrink:0;">
             <img src="/logo.png" alt="Aryush Logo" />
           </div>
           <div style="text-align:left;min-width:0;">
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              <span style="font-size:9.5px;font-weight:800;color:#fcd34d;letter-spacing:1px;text-transform:uppercase;">OFFICIAL PARTY PASSBOOK</span>
-              <span class="pub-live-pill" id="pubLiveSyncPill" title="बिना रिफ्रेश किए अपने-आप लाइव अपडेट होता है">लाइव अपडेट</span>
+              <span style="font-size:9.5px;font-weight:800;color:#fcd34d;letter-spacing:0.8px;text-transform:uppercase;">आधिकारिक डिजिटल पासबुक</span>
+              <span class="pub-live-pill" id="pubLiveSyncPill">● लाइव खाता</span>
             </div>
-            <h1 style="font-size:15.5px;font-weight:900;letter-spacing:-0.02em;color:#ffffff;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="pubHdrTitle">ARYUSH FOODS • आर्युष रसोई धन</h1>
+            <h1 style="font-size:15px;font-weight:900;letter-spacing:-0.01em;color:#ffffff;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="pubHdrTitle">ARYUSH FOODS • आर्युष रसोई धन</h1>
             <p style="font-size:10.5px;color:#cbd5e1;font-weight:600;display:none;" id="pubBrandSub">आधिकारिक सप्लाई खाता एवं कूपन विवरण</p>
           </div>
         </div>
-        <button type="button" class="btn btn-brand btn-xs" id="btnPubPwaInstall" style="display:none;padding:7px 11px;font-weight:900;border-radius:999px;" onclick="triggerPwaInstall()">📲 ऐप इंस्टॉल</button>
+        <button type="button" class="btn btn-brand btn-xs" id="btnPubPwaInstall" style="display:none;padding:7px 12px;font-weight:900;border-radius:999px;" onclick="triggerPwaInstall()">📲 ऐप इंस्टॉल</button>
       </div>
-      <div class="pub-prod-patti-bar" id="pubProdHighlightsPattiWrap" style="margin-top:9px;">
-        <span class="pub-prod-patti-badge">✦ उत्पाद विशेषताएँ</span>
+      <div class="pub-prod-patti-bar" id="pubProdHighlightsPattiWrap" style="margin-top:8px;">
+        <span class="pub-prod-patti-badge">✦ विशेषताएँ</span>
         <div class="pub-prod-patti-viewport">
           <div class="pub-prod-patti-track" id="pubProdHighlightsPattiTrack"></div>
         </div>
       </div>
     </div>
 
-    <div style="max-width:680px;margin:14px auto;padding:0 12px;">
-      <!-- 1. Search Bar (Automatically Hidden on Personal ?k=... Links) -->
-      <div class="card" id="pubSearchBoxCard" style="padding:14px;margin-bottom:12px;">
-        <div style="font-size:11.5px;font-weight:800;color:#475569;margin-bottom:6px;">🔍 अपनी दुकान का नाम, मोबाइल या कूपन नंबर डालें:</div>
-        <div style="display:flex;gap:8px;">
-          <input type="text" id="pubSearchInp" placeholder="e.g. Sharma Kirana or 045" onkeydown="if(event.key==='Enter') runPublicCheck()" style="font-weight:700;font-size:14.5px;" />
-          <button class="btn btn-navy" onclick="runPublicCheck()">Check</button>
+    <div style="max-width:680px;margin:12px auto;padding:0 12px;">
+      <!-- GOLDEN HIGHLIGHT RIBBON: 21 DIBBA NUKHRA HING = 1 COUPON + 210 KG SCHEME -->
+      <div class="pub-hing-highlight-banner" id="pubHingSchemeBanner">
+        <div class="pub-hing-icon">✨</div>
+        <div style="min-width:0;flex:1;">
+          <div class="pub-hing-kicker">विशेष लकी कूपन ऑफर • ARYUSH RASOI DHAN</div>
+          <div class="pub-hing-title" id="pubHingSchemeTxt">21 डिब्बा नुखरा हींग लेने पर 1 लकी कूपन पक्का!</div>
+          <div class="pub-hing-sub">प्रत्येक 210 kg (7 बैग) सप्लाई पर 1 कूपन  •  7 कूपन पर +1 कूपन FREE!</div>
         </div>
       </div>
 
-      <!-- Direct Personal Link Toggle Banner -->
+      <!-- 1. Search Bar (Automatically Hidden on Personal ?k=... Links) -->
+      <div class="card" id="pubSearchBoxCard" style="padding:14px;margin-bottom:12px;border-radius:16px;">
+        <div style="font-size:12px;font-weight:800;color:#334155;margin-bottom:6px;">🔍 अपनी दुकान का नाम, खाता नं., मोबाइल या कूपन नंबर डालें:</div>
+        <div style="display:flex;gap:8px;">
+          <input type="text" id="pubSearchInp" placeholder="जैसे: Sharma Kirana या 045" onkeydown="if(event.key==='Enter') runPublicCheck()" style="font-weight:700;font-size:14.5px;" />
+          <button class="btn btn-navy" onclick="runPublicCheck()">खोजें</button>
+        </div>
+      </div>
+
+      <!-- Direct Personal Link Toggle Strip -->
       <div id="pubDirectWelcomeStrip" style="display:none;justify-content:space-between;align-items:center;gap:8px;background:#ecfdf5;border:1px solid #86efac;border-radius:12px;padding:8px 12px;margin-bottom:10px;">
         <span style="font-size:11.5px;font-weight:800;color:#065f46;">✅ सत्यापित व्यक्तिगत डिजिटल पासबुक</span>
         <button type="button" class="btn btn-outline btn-xs" style="padding:4px 9px;font-size:11px;" onclick="showPublicManualSearchBox()">🔍 दूसरी पार्टी खोजें</button>
       </div>
 
-      <!-- 2. RETAILER'S OWN VIP PASSBOOK & LUCKY COUPON TICKETS FIRST! -->
-      <div id="pubResultsBox" style="display:flex;flex-direction:column;gap:14px;margin-bottom:16px;"></div>
+      <!-- 2. RETAILER'S OWN PROFESSIONAL PASSBOOK & LUCKY COUPON TICKETS FIRST! -->
+      <div id="pubResultsBox" style="display:flex;flex-direction:column;gap:14px;margin-bottom:14px;"></div>
 
-      <!-- 3. AUTO-PLAY VIDEO COMMERCIAL & PRODUCT HIGHLIGHTS CAROUSEL -->
+      <!-- 3. DEDICATED LUCKY DRAW PRIZE VIDEO AD & DRAW PAMPHLET SHOWCASE -->
+      <div id="pubDrawPamphletCard" class="pub-pamphlet-card" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+          <div>
+            <span class="pub-pamphlet-badge">🏆 मेगा लकी ड्रॉ पम्प्लेट • 301 पक्के इनाम</span>
+            <div style="font-size:14.5px;font-weight:900;color:#0f172a;margin-top:4px;">आधिकारिक इनाम योजना एवं ड्रॉ पर्चा</div>
+          </div>
+          <button type="button" class="btn btn-outline btn-xs" onclick="openPamphletZoomModal()" style="font-weight:800;border-color:#f59e0b;color:#b45309;">🔍 बड़ा देखें</button>
+        </div>
+        <div class="pub-pamphlet-img-wrap" onclick="openPamphletZoomModal()">
+          <img id="pubDrawPamphletImg" src="" alt="Lucky Draw Pamphlet" />
+        </div>
+        <div style="font-size:11px;font-weight:700;color:#64748b;text-align:center;margin-top:7px;">👆 पम्प्लेट को साफ व बड़ा (Zoom) पढ़ने के लिए फोटो पर टैप करें</div>
+      </div>
+
+      <!-- 4. AUTO-PLAY DRAW PRIZE VIDEO COMMERCIAL & PRODUCT HIGHLIGHTS -->
       <div id="pubAutoAdBannerSlot" class="pub-ad-showcase-wrap" style="display:none;">
         <div class="pub-ad-card">
           <div id="pubPersistentVideoSection" style="display:none;"></div>
@@ -4588,16 +4649,27 @@
         </div>
       </div>
 
-      <!-- 4. CLEAN 2-COLUMN PRODUCT PORTFOLIO CATALOG -->
-      <div class="card" style="padding:15px;background:linear-gradient(145deg,#0f172a,#1e293b);border:1.5px solid rgba(245,158,11,0.55);color:#fff;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+      <!-- 5. CLEAN 2-COLUMN PRODUCT PORTFOLIO CATALOG -->
+      <div class="card" style="padding:15px;background:#ffffff;border:1px solid #dbe3ee;border-radius:18px;box-shadow:0 4px 14px rgba(15,23,42,0.04);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
           <div>
-            <div style="font-size:10px;font-weight:800;color:#fcd34d;letter-spacing:1px;">OUR PURE PRODUCTS</div>
-            <div style="font-size:15px;font-weight:900;color:#ffffff;">🌶️ आर्युष रसोई धन उत्पाद श्रृंखला</div>
+            <div style="font-size:10.5px;font-weight:800;color:#0f766e;letter-spacing:0.8px;">ARYUSH RASOI DHAN • शुद्ध उत्पाद</div>
+            <div style="font-size:15.5px;font-weight:900;color:#0f172a;">🌶️ हमारे प्रमुख उत्पाद श्रृंखला</div>
           </div>
-          <span style="font-size:10.5px;color:#fde68a;font-weight:700;">फोटो पर टैप करें</span>
+          <span style="font-size:11px;color:#64748b;font-weight:700;">विवरण हेतु टैप करें</span>
         </div>
         <div class="prod-ribbon" id="pubProdRibbon"></div>
+      </div>
+    </div>
+
+    <!-- Fullscreen Zoomable Pamphlet Lightbox for Retailers -->
+    <div id="pubPamphletLightbox" style="display:none;position:fixed;inset:0;z-index:9500;background:rgba(9,13,22,0.94);padding:14px;flex-direction:column;align-items:center;justify-content:center;" onclick="closePamphletZoomModal()">
+      <div style="width:100%;max-width:760px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;" onclick="event.stopPropagation()">
+        <span style="color:#fde047;font-size:14px;font-weight:900;">🏆 मेगा लकी ड्रॉ आधिकारिक पम्प्लेट</span>
+        <button type="button" class="btn btn-danger btn-xs" onclick="closePamphletZoomModal()">✕ बंद करें</button>
+      </div>
+      <div style="width:100%;max-width:760px;max-height:84vh;overflow:auto;text-align:center;border-radius:14px;background:#fff;padding:6px;" onclick="event.stopPropagation()">
+        <img id="pubPamphletZoomImg" src="" alt="Pamphlet Zoom" style="width:100%;height:auto;display:block;border-radius:10px;" />
       </div>
     </div>
   </div>
@@ -4636,6 +4708,8 @@
       brand_logo_data: DEFAULT_OFFICIAL_LOGO_DATA,
       bonus_every_coupons: 7,
       bonus_free_coupons: 1,
+      hing_scheme_highlight: '21 डिब्बा नुखरा हींग लेने पर 1 लकी कूपन पक्का!',
+      draw_pamphlet_pic: '',
       reveal_duration_sec: 8,
       passbook_patti_enabled: '1',
       passbook_patti_pace: 'SLOW',
@@ -5287,6 +5361,17 @@
     }
   }
 
+  function applyFastLocalStateRender(keepKhataId = null) {
+    computeState();
+    renderAiHomeSummaryStrip();
+    renderLastEntryBanners();
+    renderHome();
+    renderRetailerDropdownList();
+    renderDeliveryLog();
+    renderAllotTab();
+    if (keepKhataId) openRetailerKhata(keepKhataId, true);
+  }
+
   // ==================== NATIVE ANDROID HARDWARE BACK-BUTTON HISTORY ENGINE ====================
   let CURRENT_ACTIVE_TAB = 'overview';
   let SUPPRESS_PUSH_STATE = false;
@@ -5443,7 +5528,7 @@
     }
   }
 
-  const WA_TEMPLATE_STORAGE_KEY = 'aryush_v23_wa_short_tpl';
+  const WA_TEMPLATE_STORAGE_KEY = 'aryush_v31_wa_exec_tpl';
 
   function encodePartyPassbookToken(r) {
     try {
@@ -5502,23 +5587,24 @@
 
   function getDefaultWaTargetTemplate() {
     return (
-      `*{COMPANY} • आर्युष रसोई धन*\n` +
-      `🙏 नमस्कार *{SHOP}* जी {AREA_TAG}\n` +
-      `{TOP_LINK_BLOCK}\n` +
-      `📦 *आपका सप्लाई खाता विवरण:*\n` +
+      `🙏 सादर नमस्कार *{SHOP}* जी {AREA_TAG}\n` +
+      `━━━━━━━━━━━━━━━━━━━━\n` +
+      `📒 *आपका आधिकारिक सप्लाई व कूपन स्टेटमेंट:*\n` +
       `{LAST_ENTRY_LINE}` +
-      `• कुल सप्लाई: *{TOTAL_KG} kg ({TOTAL_BAGS} बैग)*\n` +
-      `• पक्के लकी कूपन: *{COUPONS}* {BONUS_EARNED_TAG} {COUPON_CODES_LINE}\n` +
+      `▪️ कुल प्राप्त सप्लाई: *{TOTAL_KG} kg ({TOTAL_BAGS} बैग)*\n` +
+      `▪️ पक्के लकी कूपन: *{COUPONS}* {BONUS_EARNED_TAG} {COUPON_CODES_LINE}\n` +
       `🎯 अगला कूपन: मात्र *{NEED_KG} kg ({NEED_BAGS} बैग)* शेष\n` +
       `{BONUS_OFFER_BLOCK}\n` +
-      `🏆 *मेगा ड्रॉ ({MAX_COUPONS} पक्के इनाम):* Alto K10 कार, Activa, बाइक, चाँदी व हर कूपन पर निश्चित उपहार!\n` +
+      `✨ *विशेष हींग ऑफर:* *21 डिब्बा नुखरा हींग* लेने पर भी *1 लकी कूपन* पक्का!\n` +
+      `🏆 *मेगा लकी ड्रॉ ({MAX_COUPONS} पक्के इनाम):* Maruti Alto K10 कार, Honda Activa, बाइक, फ्रिज, वॉशिंग मशीन व चाँदी!\n` +
+      `{TOP_LINK_BLOCK}\n` +
       `_{SIGNATORY}_`
     );
   }
 
   function getActiveWaTemplate() {
-    if (STATE.settings && STATE.settings.wa_target_template_v23_short && String(STATE.settings.wa_target_template_v23_short).trim()) {
-      return String(STATE.settings.wa_target_template_v23_short);
+    if (STATE.settings && STATE.settings.wa_target_template_v31_exec && String(STATE.settings.wa_target_template_v31_exec).trim()) {
+      return String(STATE.settings.wa_target_template_v31_exec);
     }
     try {
       const loc = localStorage.getItem(WA_TEMPLATE_STORAGE_KEY);
@@ -5560,7 +5646,7 @@
     const directPersonalUrl = getPersonalPartyPortalUrl(r, overrideDom);
 
     const topLinkBlock = includeLink
-      ? `\n📲 *लाइव डिजिटल पासबुक व कूपन देखें:*\n👉 ${directPersonalUrl}\n`
+      ? `\n📲 *अपनी लाइव डिजिटल पासबुक, कूपन व इनाम वीडियो देखें:*\n👉 ${directPersonalUrl}`
       : '';
 
     let tpl = customTpl !== null ? customTpl : getActiveWaTemplate();
@@ -5638,13 +5724,13 @@
     const custDom = (document.getElementById('waCustomDomainInp')?.value || '').trim();
 
     try { localStorage.setItem(WA_TEMPLATE_STORAGE_KEY, txt); } catch (e) {}
-    STATE.settings.wa_target_template_v23_short = txt;
+    STATE.settings.wa_target_template_v31_exec = txt;
     STATE.settings.wa_include_link = incLink;
     STATE.settings.custom_public_domain = custDom;
 
     try {
       await api('/api/settings', 'POST', {
-        wa_target_template_v23_short: txt,
+        wa_target_template_v31_exec: txt,
         wa_include_link: incLink,
         custom_public_domain: custDom
       });
@@ -5657,8 +5743,8 @@
     const def = getDefaultWaTargetTemplate();
     document.getElementById('waTemplateBox').value = def;
     try { localStorage.removeItem(WA_TEMPLATE_STORAGE_KEY); } catch (e) {}
-    STATE.settings.wa_target_template_v23_short = def;
-    try { await api('/api/settings', 'POST', { wa_target_template_v23_short: def }); } catch (e) {}
+    STATE.settings.wa_target_template_v31_exec = def;
+    try { await api('/api/settings', 'POST', { wa_target_template_v31_exec: def }); } catch (e) {}
     updateWaLivePreview();
     toast('↺ डिफ़ॉल्ट शॉर्ट व लिंक-ऊपर वाला मैसेज सेट हो गया!');
   }
@@ -6588,12 +6674,23 @@
         area: r.area || '',
         bags, loose_kg, total_kg, entry_date, remarks
       });
+      if (res.delivery) {
+        if (editId) {
+          const idx = STATE.deliveries.findIndex(x => Number(x.id) === Number(editId));
+          if (idx !== -1) STATE.deliveries[idx] = res.delivery;
+        } else {
+          STATE.deliveries.unshift(res.delivery);
+        }
+      }
       resetInlineKhataEntryForm(entry_date);
-      await refreshAll(true);
-      openRetailerKhata(r.id, true);
+      if (res.auto_codes && res.auto_codes.length > 0) {
+        await refreshAll(true);
+      } else {
+        applyFastLocalStateRender(r.id);
+      }
       const bInp = document.getElementById('khInBags');
       if (bInp) bInp.focus();
-      toast(`✓ ${editId ? 'एंट्री अपडेट' : `+${total_kg} kg सेव`}! अब अगली एंट्री डालें`);
+      toast(`✓ ${editId ? 'एंट्री अपडेट' : `+${total_kg} kg तुरंत सेव`}! अगली एंट्री डालें`);
       if (!editId && res.auto_codes && res.auto_codes.length > 0 && res.retailer_id) {
         showAutoAllotCelebration(res.retailer_id, r.name, res.auto_codes);
       }
@@ -6691,13 +6788,13 @@
 
   async function deleteEntryFromKhata(delId) {
     if (!(await ensureAdminUnlocked())) return;
-    if (!confirm('Delete this dispatch entry from the ledger?')) return;
+    if (!confirm('क्या इस एंट्री को खाते से हटा दें (Delete)?')) return;
     try {
       await api('/api/deliveries/' + delId, 'DELETE');
-      toast('Entry deleted');
+      STATE.deliveries = STATE.deliveries.filter(d => Number(d.id) !== Number(delId));
       const keepRetId = CURRENT_KHATA_RET_ID;
-      await refreshAll();
-      if (keepRetId) openRetailerKhata(keepRetId);
+      applyFastLocalStateRender(keepRetId);
+      toast('🗑️ एंट्री तुरंत हटा दी गई!');
     } catch (e) { toast(e.message, true); }
   }
 
@@ -7033,10 +7130,22 @@
         id: id ? Number(id) : null,
         retailer_name, area, bags, loose_kg, total_kg, entry_date, remarks
       });
+      if (res.retailer && !STATE.retailers.some(x => Number(x.id) === Number(res.retailer.id))) {
+        STATE.retailers.push(res.retailer);
+      }
+      if (res.delivery) {
+        if (id) {
+          const idx = STATE.deliveries.findIndex(x => Number(x.id) === Number(id));
+          if (idx !== -1) STATE.deliveries[idx] = res.delivery;
+        } else {
+          STATE.deliveries.unshift(res.delivery);
+        }
+      }
       const keepSame = !id && document.getElementById('chkKeepSameParty')?.checked;
-      toast(`✓ ${retailer_name}: +${total_kg} kg सेव हो गया!${keepSame ? ' (अगली एंट्री डालें)' : ''}`);
+      toast(`✓ ${retailer_name}: +${total_kg} kg तुरंत सेव!${keepSame ? ' (अगली एंट्री डालें)' : ''}`);
       resetDelForm(entry_date, keepSame ? { name: retailer_name, area } : null);
-      await refreshAll();
+      if (res.auto_codes && res.auto_codes.length > 0) await refreshAll(true);
+      else applyFastLocalStateRender();
       if (keepSame) {
         onShopInputChanged();
         const bInp = document.getElementById('delBagsInp');
@@ -7102,11 +7211,12 @@
 
   async function deleteDelRow(id) {
     if (!(await ensureAdminUnlocked())) return;
-    if (!confirm('Delete this dispatch entry?')) return;
+    if (!confirm('क्या इस एंट्री को हटा दें (Delete)?')) return;
     try {
       await api('/api/deliveries/' + id, 'DELETE');
-      toast('Entry deleted');
-      await refreshAll();
+      STATE.deliveries = STATE.deliveries.filter(d => Number(d.id) !== Number(id));
+      applyFastLocalStateRender();
+      toast('🗑️ एंट्री हटा दी गई!');
     } catch (e) { toast(e.message, true); }
   }
 
@@ -8773,7 +8883,7 @@
         ...exportData.settings,
         custom_products_meta: JSON.stringify(ARYUSH_PRODUCTS.map(p => ({ ...p, photoData: '' }))),
         master_areas_json: JSON.stringify(STATE.areas || []),
-        wa_target_template_v23_short: getActiveWaTemplate()
+        wa_target_template_v31_exec: getActiveWaTemplate()
       },
       segments: exportData.segments,
       retailers: exportData.retailers,
@@ -12394,6 +12504,111 @@
 
   // ==================== v17.0 PASSBOOK PRODUCT HIGHLIGHTS PATTI & DIRECT CLOUD MP4 VIDEO AD ENGINE ====================
   let DRAFT_PAD_POSTER_DATA = '';
+  let DRAFT_DRAW_PAMPHLET_DATA = '';
+
+  async function compressHighResPamphletPhoto(file, maxDim = 1080) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          let q = 0.8;
+          let out = canvas.toDataURL('image/webp', q);
+          if (!out.startsWith('data:image/webp')) out = canvas.toDataURL('image/jpeg', q);
+          while (out.length > 86000 && q > 0.48) {
+            q -= 0.08;
+            out = out.startsWith('data:image/webp') ? canvas.toDataURL('image/webp', q) : canvas.toDataURL('image/jpeg', q);
+          }
+          resolve(out);
+        };
+        img.onerror = reject;
+        img.src = e.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function renderAdminPamphletPreview() {
+    const wrap = document.getElementById('drawPamphletPreviewWrap');
+    const img = document.getElementById('drawPamphletPreviewImg');
+    const clr = document.getElementById('btnClearPamphlet');
+    if (!wrap || !img || !clr) return;
+    if (DRAFT_DRAW_PAMPHLET_DATA && DRAFT_DRAW_PAMPHLET_DATA.startsWith('data:image/')) {
+      img.src = DRAFT_DRAW_PAMPHLET_DATA;
+      wrap.style.display = 'block';
+      clr.style.display = 'inline-flex';
+    } else {
+      wrap.style.display = 'none';
+      clr.style.display = 'none';
+    }
+  }
+
+  async function handleDrawPamphletPick(ev) {
+    const file = ev.target.files[0];
+    ev.target.value = '';
+    if (!file) return;
+    DRAFT_DRAW_PAMPHLET_DATA = await compressHighResPamphletPhoto(file, 1080);
+    renderAdminPamphletPreview();
+    toast('📜 ड्रॉ पम्प्लेट फोटो तैयार है — नीचे सेव दबाएँ!');
+  }
+
+  function clearDrawPamphletPic() {
+    DRAFT_DRAW_PAMPHLET_DATA = '';
+    renderAdminPamphletPreview();
+  }
+
+  function openPamphletZoomModal() {
+    const pic = STATE.settings?.draw_pamphlet_pic || '';
+    if (!pic) return;
+    const lb = document.getElementById('pubPamphletLightbox');
+    const zImg = document.getElementById('pubPamphletZoomImg');
+    if (lb && zImg) {
+      zImg.src = pic;
+      lb.style.display = 'flex';
+    }
+  }
+
+  function closePamphletZoomModal() {
+    const lb = document.getElementById('pubPamphletLightbox');
+    if (lb) lb.style.display = 'none';
+  }
+
+  function renderPublicHingAndPamphletHighlights() {
+    const s = STATE.settings || {};
+    const hingTxt = String(s.hing_scheme_highlight || '21 डिब्बा नुखरा हींग लेने पर 1 लकी कूपन पक्का!').trim();
+    const hBanner = document.getElementById('pubHingSchemeBanner');
+    const hTitle = document.getElementById('pubHingSchemeTxt');
+    if (hBanner && hTitle) {
+      if (hingTxt) {
+        hTitle.textContent = hingTxt;
+        hBanner.style.display = 'flex';
+      } else {
+        hBanner.style.display = 'none';
+      }
+    }
+    const pCard = document.getElementById('pubDrawPamphletCard');
+    const pImg = document.getElementById('pubDrawPamphletImg');
+    if (pCard && pImg) {
+      if (s.draw_pamphlet_pic && String(s.draw_pamphlet_pic).startsWith('data:image/')) {
+        pImg.src = s.draw_pamphlet_pic;
+        pCard.style.display = 'block';
+      } else {
+        pCard.style.display = 'none';
+      }
+    }
+  }
   let LOCAL_PREVIEW_PAD_VID_BLOB_URL = '';
   let PUB_AD_SLIDE_TIMER = null;
   let PUB_AD_CUR_IDX = 0;
@@ -12630,6 +12845,10 @@
     if (progBox) progBox.style.display = 'none';
 
     DRAFT_PAD_POSTER_DATA = s.passbook_ad_poster_pic || '';
+    DRAFT_DRAW_PAMPHLET_DATA = s.draw_pamphlet_pic || '';
+    const hingInp = document.getElementById('padHingSchemeInp');
+    if (hingInp) hingInp.value = s.hing_scheme_highlight || '21 डिब्बा नुखरा हींग लेने पर 1 लकी कूपन पक्का!';
+    renderAdminPamphletPreview();
     renderPadPosterPreview();
     renderAdminCloudVidPreview();
     togglePassbookAdModeFields();
@@ -12687,6 +12906,8 @@
     const posterPic = DRAFT_PAD_POSTER_DATA
       ? await shrinkExistingDataUrlForCloud(DRAFT_PAD_POSTER_DATA, 500)
       : '';
+    const pamphletPic = DRAFT_DRAW_PAMPHLET_DATA || '';
+    const hingHighlight = (document.getElementById('padHingSchemeInp')?.value || '').trim() || '21 डिब्बा नुखरा हींग लेने पर 1 लकी कूपन पक्का!';
 
     Object.assign(STATE.settings, {
       passbook_patti_enabled: ppEnabled,
@@ -12702,7 +12923,9 @@
       passbook_ad_video_url: videoUrl,
       passbook_ad_whatsapp: waPhone,
       passbook_ad_cta_label: ctaLabel,
-      passbook_ad_poster_pic: posterPic
+      passbook_ad_poster_pic: posterPic,
+      draw_pamphlet_pic: pamphletPic,
+      hing_scheme_highlight: hingHighlight
     });
 
     try {
@@ -12720,8 +12943,11 @@
         passbook_ad_video_url: videoUrl,
         passbook_ad_whatsapp: waPhone,
         passbook_ad_cta_label: ctaLabel,
-        passbook_ad_poster_pic: posterPic
+        passbook_ad_poster_pic: posterPic,
+        hing_scheme_highlight: hingHighlight
       });
+      await api('/api/settings', 'POST', { draw_pamphlet_pic: pamphletPic });
+      renderPublicHingAndPamphletHighlights();
       renderPassbookProductHighlightsPatti();
       closeModal('passbookAdStudioModal');
       toast('✅ पासबुक उत्पाद विशेषता पट्टी एवं विज्ञापन सेटिंग्स सेव हो गईं!');
@@ -12859,6 +13085,7 @@
   function renderPublicPassbookAutoAdBanner(activePartyName = '') {
     if (activePartyName) PUB_AD_ACTIVE_RETAILER_NAME = activePartyName;
     renderPassbookProductHighlightsPatti();
+    renderPublicHingAndPamphletHighlights();
 
     const slot = document.getElementById('pubAutoAdBannerSlot');
     const vidSec = document.getElementById('pubPersistentVideoSection');
@@ -12895,7 +13122,7 @@
 
         vidSec.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <span class="pub-ad-kicker">🎬 विशेष वीडियो विज्ञापन • ARYUSH RASOI DHAN</span>
+            <span class="pub-ad-kicker">🏆 मेगा लकी ड्रॉ इनाम एवं ब्रांड वीडियो • ARYUSH FOODS</span>
           </div>
           <div class="pub-vid-box-wrap">
             <button type="button" class="pub-vid-unmute-pill" id="btnPubVidSound" onclick="togglePassbookVideoSound()">🔊 आवाज़ सुनें</button>
@@ -13201,7 +13428,10 @@
           <div class="vip-pb-hero">
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
               <div style="min-width:0;">
-                <span class="vip-pb-verified">✓ सत्यापित व्यापारिक खाता</span>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <span class="vip-pb-verified">✓ सत्यापित व्यापारिक खाता</span>
+                  ${Number(r.acc_no) > 0 ? `<span style="background:rgba(253,224,71,0.2);border:1px solid rgba(253,224,71,0.55);color:#fde047;font-size:10.5px;font-weight:900;padding:2px 9px;border-radius:999px;">खाता #${r.acc_no}</span>` : ''}
+                </div>
                 <div class="vip-pb-firm">${esc(r.name)}</div>
                 <div style="font-size:12px;color:#cbd5e1;font-weight:700;margin-top:4px;">📍 क्षेत्र: ${esc(r.area || 'कैलारस')}</div>
               </div>
@@ -13388,41 +13618,66 @@
       document.body.classList.add('public-mode');
       syncV10SettingsFromState();
       renderBrandIdentityAndProducts();
+      renderPublicHingAndPamphletHighlights();
 
       const decodedTok = kToken ? decodePartyPassbookToken(kToken) : null;
       const directIdParam = decodedTok?.id || params.get('id');
       const queryParam = decodedTok?.name || params.get('q');
 
-      if (kToken || directIdParam || queryParam) {
+      let rememberedId = '';
+      try { rememberedId = localStorage.getItem(PUB_REMEMBER_PARTY_KEY) || ''; } catch (e) {}
+
+      if (kToken || directIdParam || queryParam || rememberedId) {
         const sc = document.getElementById('pubSearchBoxCard');
         if (sc) sc.style.display = 'none';
       }
 
-      try {
-        const initPub = await api('/api/public/check?q=');
-        if (initPub.settings) {
-          STATE.settings = { ...STATE.settings, ...initPub.settings };
-          if (Array.isArray(initPub.segments) && initPub.segments.length) STATE.segments = initPub.segments;
-          syncV10SettingsFromState();
-          renderBrandIdentityAndProducts();
-          document.getElementById('pubHdrTitle').textContent = `${STATE.settings.company_name || 'ARYUSH FOODS'} • आर्युष रसोई धन`;
+      // Instant Skeleton Preview with Party Name from Token (0ms perceived wait!)
+      if (decodedTok && decodedTok.name) {
+        const box = document.getElementById('pubResultsBox');
+        if (box) {
+          box.innerHTML = `<div class="vip-pb-shell"><div class="vip-pb-hero"><span class="vip-pb-verified">✓ सत्यापित व्यापारिक खाता</span><div class="vip-pb-firm">${esc(decodedTok.name)}</div><div style="font-size:12px;color:#cbd5e1;margin-top:6px;">⚡ लाइव खाता लोड हो रहा है...</div></div></div>`;
         }
-      } catch (e) {}
-      renderPublicPassbookAutoAdBanner('');
+      }
 
-      let rememberedId = '';
-      try { rememberedId = localStorage.getItem(PUB_REMEMBER_PARTY_KEY) || ''; } catch (e) {}
+      // Fire passbook fetch & background media fetch IN PARALLEL (Single RTT!)
+      const hydratePublicMediaAsync = async () => {
+        if (IS_LOCAL_PREVIEW) return;
+        try {
+          const mRes = await api('/api/public/media');
+          if (mRes && mRes.media) {
+            STATE.settings = { ...STATE.settings, ...mRes.media };
+            syncV10SettingsFromState();
+            renderBrandIdentityAndProducts();
+            renderPublicPassbookAutoAdBanner();
+          }
+        } catch (e) {}
+      };
 
       if (decodedTok) {
-        runPublicCheck(decodedTok.id || null, decodedTok.name || null, true);
+        runPublicCheck(decodedTok.id || null, decodedTok.name || null, true, Boolean(decodedTok.name));
+        hydratePublicMediaAsync();
       } else if (directIdParam) {
         runPublicCheck(directIdParam, queryParam || null, true);
+        hydratePublicMediaAsync();
       } else if (queryParam) {
         document.getElementById('pubSearchInp').value = queryParam;
         runPublicCheck(null, queryParam, true);
+        hydratePublicMediaAsync();
       } else if (rememberedId) {
-        document.getElementById('pubSearchBoxCard').style.display = 'none';
         runPublicCheck(rememberedId, null, false);
+        hydratePublicMediaAsync();
+      } else {
+        api('/api/public/check?q=').then(initPub => {
+          if (initPub.settings) {
+            STATE.settings = { ...STATE.settings, ...initPub.settings };
+            if (Array.isArray(initPub.segments) && initPub.segments.length) STATE.segments = initPub.segments;
+            syncV10SettingsFromState();
+            renderBrandIdentityAndProducts();
+            renderPublicPassbookAutoAdBanner('');
+          }
+        }).catch(() => {});
+        hydratePublicMediaAsync();
       }
       startZeroRefreshSyncLoop();
       return;
@@ -13826,6 +14081,104 @@
     }
     .tv-conn-pill.online { background: rgba(34,197,94,0.2); color: #86efac; border: 1px solid rgba(74,222,128,0.5); }
     .tv-conn-pill.idle { background: rgba(148,163,184,0.16); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.35); }
+  
+    /* ==================== v31.0 PROFESSIONAL RETAILER PORTAL, HING HIGHLIGHT & DRAW PAMPHLET ==================== */
+    .pub-hing-highlight-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 55%, #fde68a 100%);
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.14);
+    }
+    .pub-hing-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #d97706, #92400e);
+      color: #ffffff;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(146, 64, 14, 0.3);
+    }
+    .pub-hing-kicker {
+      font-size: 10px;
+      font-weight: 900;
+      color: #92400e;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+    }
+    .pub-hing-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: #451a03;
+      line-height: 1.25;
+      margin-top: 1px;
+    }
+    .pub-hing-sub {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #78350f;
+      margin-top: 2px;
+    }
+
+    .pub-pamphlet-card {
+      background: #ffffff;
+      border: 2px solid #f59e0b;
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+    }
+    .pub-pamphlet-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .pub-pamphlet-img-wrap {
+      width: 100%;
+      background: #fffdf5;
+      border: 1.5px solid #fde68a;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: zoom-in;
+      text-align: center;
+    }
+    .pub-pamphlet-img-wrap img {
+      width: 100%;
+      max-height: 520px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Clean Refined VIP Passbook Shell */
+    .vip-pb-shell {
+      border-radius: 20px !important;
+      border: 1px solid #cbd5e1 !important;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08) !important;
+      background: #ffffff !important;
+    }
+    .vip-pb-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #0f766e 100%) !important;
+      border-bottom: 3px solid #f59e0b !important;
+      padding: 18px 16px !important;
+    }
+    .pub-jumbo-prod-card {
+      border: 1.5px solid #e2e8f0 !important;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06) !important;
+    }
   </style>
   <script>
   (function() {

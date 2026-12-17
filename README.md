@@ -1,11 +1,14 @@
-# Aryush Foods — Pure Hindi Digital Passbook & Clean Khata ERP (v32.0)
+# Aryush Foods — Mobile-Easy Party Supply PDF & Clean Khata ERP (v33.0)
 
 Cloudflare Workers + Static Assets + D1 Database Full-Stack ERP.
 
-## v32.0 Highlights
-1. **Direct 1-Tap Draw Prize Video Upload Everywhere:**
-   - Dedicated **`🎬 इनाम वीडियो अपलोड`** buttons right on **1. खाता बुक (Home)**, **4. इनाम ड्रॉ (Prizes)**, **5. रिपोर्ट्स व सेटिंग्स (Reports & Settings)**, and **Top #1 Section of Passbook Studio**.
-   - Fast parallel 3-chunk pure MP4 upload to Cloud D1 with live progress bar (`0% -> 100%`) and automatic activation on all shopkeeper passbooks.
-2. **Clean, Dignified Business Hindi Across Retailer Passbook & Admin ERP:**
-   - Removed awkward words (`पम्प्लेट`, `ड्रॉ पर्चा`, `(Zoom)`, `(Cold-Pressed)`, double `● ● लाइव खाता`, and Roman-Hinglish prompts) and replaced with clean, natural Hindi.
-   - Auto-Play Draw Prize Video displays right below the shopkeeper's passbook, followed by the zoomable **आर्युष फूड्स — खुशियों की सौगात (इनाम योजना)** poster.
+## v33.0 New Feature: Mobile-Friendly All Parties Supply & Last Entry Date PDF
+- **1-Tap Mobile PDF Right on Home Ledger (`1. खाता बुक` -> `📲 सभी खातों की PDF` / `⬇️ PDF`)** and in **`5. रिपोर्ट्स व सेटिंग्स`**.
+- **Portrait Mobile-First Layout (Zero Horizontal Zoom):** Large crisp typography (`9.6pt–10pt`) formatted vertically so you can scroll naturally on WhatsApp/Android phones.
+- **Complete Shopkeeper Dispatch Details:**
+  1. **A/c # (`खाता नं.`)** in your custom account order
+  2. **Shop / Party Name, Area & Phone**
+  3. **Total Supply Reached (`कुल माल KG`, `बैग` & total bill count)**
+  4. **Last Entry Date & Quantity (`आख़िरी एंट्री किस तारीख़ को और कितने KG/बैग हुई`)**
+  5. **Coupons (`Issued / Earned` + pending/free bonus)** and **Grand Total Summary Row**.
+- Respects active Area / Status / Sort filters on `1. खाता बुक` (so selecting an Area like `JOURA` or `KAILARAS` exports a clean mobile PDF for that area too!).

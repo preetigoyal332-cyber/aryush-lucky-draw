@@ -1,8 +1,8 @@
 {
   "name": "aryush-lucky-draw",
-  "version": "32.0.0",
+  "version": "33.0.0",
   "private": true,
-  "description": "Aryush Foods Mega Alto Lucky Draw & Pure Hindi Digital Passbook ERP v32.0",
+  "description": "Aryush Foods Mega Alto Lucky Draw & Mobile-Friendly Party Khata PDF ERP v33.0",
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy"

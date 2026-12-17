@@ -2675,7 +2675,7 @@
         <div style="min-width:0;">
           <div class="brand-h1">
             <span id="hdrCompany">ARYUSH FOODS — MEGA ALTO LUCKY DRAW</span>
-            <span class="ver-tag" style="background:#fde047;color:#450a0a;">v32.0 हिंदी प्रो</span>
+            <span class="ver-tag" style="background:#fde047;color:#450a0a;">v33.0 मोबाइल PDF</span>
           </div>
           <div class="brand-sub" id="hdrSub">Aryush Rasoi Dhan • 1 Coupon / 210 kg (7 Bags) • 301 Prizes</div>
         </div>
@@ -2802,6 +2802,8 @@
             <div class="card-sub">किसी भी पार्टी पर टैप करके उसका खाता खोलें और <b>वहीं से लगातार एंट्री</b> करें।</div>
           </div>
           <div style="display:flex;gap:7px;flex-wrap:wrap;">
+            <button class="btn btn-wa btn-sm" onclick="downloadMobileEasyPartyPDF(true)" title="मोबाइल पर साफ़ दिखने वाली सभी खातों की PDF WhatsApp करें">📲 सभी खातों की PDF</button>
+            <button class="btn btn-outline btn-sm" onclick="downloadMobileEasyPartyPDF(false)" title="सभी खातों की मोबाइल-फ्रेंडली PDF डाउनलोड करें">⬇️ PDF</button>
             <button class="btn btn-outline btn-sm" onclick="openAccNoManagerModal()" title="Set Account Numbers for all parties">🔢 खाता नं. क्रम</button>
             <button class="btn btn-navy btn-sm" onclick="openRetailerModal()">+ नया खाता जोड़ें</button>
           </div>
@@ -3261,15 +3263,16 @@
           </div>
         </div>
 
-        <div class="card" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+        <div class="card" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between;gap:12px;border:1.5px solid #93c5fd;background:#f8fbff;">
           <div>
-            <span class="badge b-blue">All Parties Summary</span>
-            <h3 style="font-size:15px;margin:7px 0 4px;color:var(--primary);">🏪 सभी पार्टी खातों का कुल हिसाब PDF</h3>
-            <p style="font-size:12px;color:var(--muted);">Consolidated summary of all registered parties with total supply (KG/Bags), coupons, and prizes.</p>
+            <span class="badge b-blue">📱 Mobile Easy View + Last Date</span>
+            <h3 style="font-size:15px;margin:7px 0 4px;color:var(--primary);">🏪 सभी खातों की माल सप्लाई व पिछली तारीख़ PDF</h3>
+            <p style="font-size:12px;color:var(--muted);">हर दुकानदार पर कितना माल पहुँचा (KG व बैग), कुल कूपन और <b>आख़िरी एंट्री किस तारीख़ को हुई</b> — मोबाइल पर बिना ज़ूम किए साफ़ दिखने वाली खड़ी (Portrait) PDF।</p>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="btn btn-wa btn-sm" onclick="downloadRetailerLedgerPDF(true)">📲 WhatsApp</button>
-            <button class="btn btn-outline btn-sm" onclick="downloadRetailerLedgerPDF(false)">⬇️ PDF</button>
+            <button class="btn btn-wa btn-sm" onclick="downloadMobileEasyPartyPDF(true)">📲 मोबाइल PDF शेयर</button>
+            <button class="btn btn-navy btn-sm" onclick="downloadMobileEasyPartyPDF(false)">⬇️ मोबाइल PDF</button>
+            <button class="btn btn-outline btn-xs" onclick="downloadRetailerLedgerPDF(false)" title="चौड़े A4 पेज पर कूपन नंबर व इनाम सहित">🖨️ फुल A4</button>
           </div>
         </div>
       </div>
@@ -9260,29 +9263,185 @@
     await outputOrSharePDF(doc, `Aryush_Full_301_Register_${todayISO()}.pdf`, share);
   }
 
+  function getFilteredLedgerRowsForExport() {
+    const q = (document.getElementById('homeSearch')?.value || '').trim().toLowerCase();
+    const areaF = document.getElementById('homeAreaFilter')?.value || 'ALL';
+    const statF = document.getElementById('homeStatusFilter')?.value || 'ALL';
+    const nearKg = (Number(STATE.settings.kg_per_coupon) || 210) * 0.7;
+
+    const list = STATE.summaryRows.filter(r => {
+      if (areaF !== 'ALL') {
+        if (areaF === 'UNASSIGNED' && r.area) return false;
+        if (areaF !== 'UNASSIGNED' && r.area !== areaF) return false;
+      }
+      if (statF === 'ACTIVE' && r.total_kg <= 0) return false;
+      if (statF === 'INACTIVE' && r.total_kg > 0) return false;
+      if (statF === 'PENDING_ALLOT' && r.pending <= 0) return false;
+      if (statF === 'EARNED' && r.earned <= 0) return false;
+      if (statF === 'NEAR' && r.rem_kg < nearKg) return false;
+      if (statF === 'BONUS_EARNED' && (r.bonus_earned || 0) <= 0) return false;
+      if (statF === 'WINNERS' && r.prizes.length === 0) return false;
+      if (statF === 'NO_AREA' && r.area) return false;
+      if (q) {
+        const qCleanNum = q.replace(/^#/, '');
+        const accMatch = r.acc_no > 0 && (String(r.acc_no) === qCleanNum || (`#${r.acc_no}`) === q);
+        const cupMatch = r.coupons.some(c => c.coupon_code.toLowerCase().includes(q));
+        if (!accMatch && !r.name.toLowerCase().includes(q) && !r.area.toLowerCase().includes(q) && !(r.phone||'').includes(q) && !cupMatch) return false;
+      }
+      return true;
+    });
+
+    const sortMode = getActiveLedgerSortMode();
+    if (sortMode === 'NAME_AZ') list.sort((a, b) => a.name.localeCompare(b.name));
+    else if (sortMode === 'KG_DESC') list.sort((a, b) => b.total_kg - a.total_kg || comparePartiesByAccountOrder(a, b));
+    else list.sort(comparePartiesByAccountOrder);
+    return { list, areaF, statF, q };
+  }
+
+  // MOBILE-EASY PORTRAIT PDF: Large crisp font, zero horizontal zoom needed, shows exact Supply (KG & Bags) + Last Entry Date & Qty!
+  async function downloadMobileEasyPartyPDF(share = false) {
+    if (!window.jspdf) return toast('PDF इंजन लोड हो रहा है, 1 सेकंड बाद पुनः दबाएँ...', true);
+    const { list, areaF, statF, q } = getFilteredLedgerRowsForExport();
+    const rowsToPrint = list.length > 0 ? list : [...STATE.summaryRows].sort(comparePartiesByAccountOrder);
+    if (!rowsToPrint.length) return toast('कोई पार्टी खाता उपलब्ध नहीं है!', true);
+
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF('p', 'mm', 'a4'); // Portrait for natural thumb-scroll on mobile!
+
+    const totKg = Math.round(rowsToPrint.reduce((s, r) => s + r.total_kg, 0) * 10) / 10;
+    const bagKg = Math.max(1, Number(STATE.settings.kg_per_bag) || 30);
+    const totBags = Math.round((totKg / bagKg) * 10) / 10;
+    const activeCnt = rowsToPrint.filter(r => r.total_kg > 0).length;
+    const totEarned = rowsToPrint.reduce((s, r) => s + r.earned, 0);
+    const totIssued = rowsToPrint.reduce((s, r) => s + r.issued, 0);
+    const filterLabel = (areaF !== 'ALL' ? `Area: ${cleanPdfStr(areaF)}  |  ` : '') + (statF !== 'ALL' ? `Filter: ${statF}  |  ` : '');
+
+    addPdfBanner(
+      doc,
+      'PARTY SUPPLY & LAST ENTRY DATE REPORT (MOBILE VIEW)',
+      `${filterLabel}Parties: ${rowsToPrint.length} (Active: ${activeCnt})  |  Date: ${fmtDate(todayISO())}`
+    );
+
+    // Top Summary Strip Box (Readable at a glance on mobile!)
+    doc.setFillColor(240, 253, 250);
+    doc.setDrawColor(15, 118, 110);
+    doc.roundedRect(10, 32, 190, 15, 2.5, 2.5, 'FD');
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10);
+    doc.setTextColor(15, 23, 42);
+    doc.text(
+      cleanPdfStr(`TOTAL PARTIES: ${rowsToPrint.length}   |   TOTAL SUPPLY: ${totKg} kg (${totBags} Bags)   |   COUPONS: ${totIssued} / ${totEarned}`),
+      105, 41.2, { align: 'center' }
+    );
+
+    const body = rowsToPrint.map((r, i) => {
+      const accTxt = r.acc_no > 0 ? `#${r.acc_no}` : String(i + 1);
+      const shopBlock = cleanPdfStr(r.name) + (r.area ? `
+Area: ${cleanPdfStr(r.area)}` : '') + (r.phone ? `  |  Ph: ${cleanPdfStr(r.phone)}` : '');
+      const supplyBlock = `${r.total_kg} kg
+(${r.bags_eq} Bags  |  ${r.entry_count} Bill)`;
+      const lastEntryBlock = r.last_entry
+        ? `${fmtDate(r.last_entry.entry_date)}
+(+${r.last_entry.total_kg} kg / ${r.last_entry.bags || Math.round((r.last_entry.total_kg / bagKg)*10)/10} Bag)`
+        : 'No Entry
+(-)';
+      const cupBlock = `${r.issued} / ${r.earned}` + (r.pending > 0 ? `
+(${r.pending} Pend.)` : (r.bonus_earned > 0 ? `
+(+${r.bonus_earned} Free)` : ''));
+      return [accTxt, shopBlock, supplyBlock, lastEntryBlock, cupBlock];
+    });
+
+    // Grand Total Footer Row
+    body.push([
+      'TOTAL',
+      `ALL ${rowsToPrint.length} PARTIES (${activeCnt} Active)`,
+      `${totKg} kg
+(${totBags} Bags)`,
+      `Report Date:
+${fmtDate(todayISO())}`,
+      `${totIssued} / ${totEarned}`
+    ]);
+
+    doc.autoTable({
+      startY: 50,
+      margin: { left: 10, right: 10, bottom: 15 },
+      head: [['A/c #', 'Shop / Party & Area', 'Total Supply
+(KG & Bags)', 'Last Entry Date
+(& Last Qty)', 'Coupons
+(Iss/Earn)']],
+      body,
+      theme: 'grid',
+      headStyles: {
+        fillColor: [15, 23, 42],
+        textColor: [253, 224, 71],
+        fontSize: 9.8,
+        fontStyle: 'bold',
+        valign: 'middle',
+        cellPadding: 3
+      },
+      bodyStyles: {
+        fontSize: 9.6,
+        textColor: [15, 23, 42],
+        cellPadding: 2.8,
+        valign: 'middle',
+        lineColor: [203, 213, 225],
+        lineWidth: 0.25
+      },
+      alternateRowStyles: {
+        fillColor: [248, 250, 252]
+      },
+      columnStyles: {
+        0: { cellWidth: 16, halign: 'center', fontStyle: 'bold', textColor: [15, 118, 110] },
+        1: { cellWidth: 69, fontStyle: 'bold' },
+        2: { cellWidth: 38, halign: 'right', fontStyle: 'bold', textColor: [29, 78, 216] },
+        3: { cellWidth: 42, halign: 'center', fontStyle: 'bold', textColor: [21, 128, 61] },
+        4: { cellWidth: 25, halign: 'center', fontStyle: 'bold' }
+      },
+      didParseCell: function(data) {
+        if (data.section === 'body' && data.row.index === body.length - 1) {
+          data.cell.styles.fillColor = [254, 243, 199];
+          data.cell.styles.textColor = [120, 53, 15];
+          data.cell.styles.fontStyle = 'bold';
+          data.cell.styles.fontSize = 10;
+        }
+      }
+    });
+
+    addPdfFooters(doc);
+    const areaSlug = (areaF && areaF !== 'ALL') ? `_${cleanPdfStr(areaF).replace(/[^A-Za-z0-9]+/g, '_')}` : '';
+    await outputOrSharePDF(doc, `Aryush_Party_Supply_Mobile${areaSlug}_${todayISO()}.pdf`, share);
+  }
+
   async function downloadRetailerLedgerPDF(share = false) {
     if (!window.jspdf) return;
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF('l', 'mm', 'a4');
-    const totKg = STATE.summaryRows.reduce((s, r) => s + r.total_kg, 0);
+    const sortedRows = [...STATE.summaryRows].sort(comparePartiesByAccountOrder);
+    const totKg = sortedRows.reduce((s, r) => s + r.total_kg, 0);
 
-    addPdfBanner(doc, 'ALL PARTIES KHATA, COUPON & PRIZE SUMMARY', `Total Delivered: ${Math.round(totKg*10)/10} kg  |  Allotted: ${STATE.coupons.length}  |  Parties: ${STATE.summaryRows.length}`);
-    const body = [...STATE.summaryRows].sort(comparePartiesByAccountOrder).map((r, i) => [
-      r.acc_no > 0 ? `#${r.acc_no}` : (i + 1), cleanPdfStr(r.name), cleanPdfStr(r.area || '-'), r.bags_eq, `${r.total_kg} kg`, r.earned, r.issued,
+    addPdfBanner(doc, 'ALL PARTIES KHATA, LAST ENTRY, COUPON & PRIZE SUMMARY', `Total Delivered: ${Math.round(totKg*10)/10} kg  |  Allotted: ${STATE.coupons.length}  |  Parties: ${sortedRows.length}`);
+    const body = sortedRows.map((r, i) => [
+      r.acc_no > 0 ? `#${r.acc_no}` : (i + 1),
+      cleanPdfStr(r.name),
+      cleanPdfStr(r.area || '-'),
+      r.bags_eq,
+      `${r.total_kg} kg`,
+      r.last_entry ? `${fmtDate(r.last_entry.entry_date)} (+${r.last_entry.total_kg}kg)` : '-',
+      `${r.issued} / ${r.earned}`,
       cleanPdfStr(r.coupons.map(c => '#' + c.coupon_code).join(', ') || '-'),
       cleanPdfStr(r.prizes.map(p => `#${p.coupon_code}: ${p.prize_title}`).join('; ') || '-')
     ]);
 
     doc.autoTable({
       startY: 31,
-      head: [['A/c #', 'Party Name', 'Area', 'Bags', 'Total KG', 'Earned', 'Allotted', 'Coupon Nos.', 'Prizes Won']],
+      head: [['A/c #', 'Party Name', 'Area', 'Bags', 'Total KG', 'Last Entry Date', 'Coupons', 'Coupon Nos.', 'Prizes Won']],
       body, theme: 'grid',
       headStyles: { fillColor: [30, 27, 75], textColor: [251, 191, 36], fontSize: 8.5 },
       bodyStyles: { fontSize: 8 },
       margin: { bottom: 15 }
     });
     addPdfFooters(doc);
-    await outputOrSharePDF(doc, `Aryush_All_Parties_Summary_${todayISO()}.pdf`, share);
+    await outputOrSharePDF(doc, `Aryush_All_Parties_Full_A4_${todayISO()}.pdf`, share);
   }
 
   function printNativeA4(mode) {

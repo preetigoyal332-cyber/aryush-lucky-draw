@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=10.0, user-scalable=yes" />
   <title>ARYUSH FOODS • आर्युष रसोई धन | आधिकारिक डिजिटल पासबुक</title>
   <meta name="description" content="आर्युष फूड्स (आर्युष रसोई धन) — आधिकारिक व्यापारिक पासबुक, सप्लाई विवरण एवं मेगा लकी ड्रॉ स्टेटमेंट" />
   <meta property="og:title" content="ARYUSH FOODS • आर्युष रसोई धन" />
@@ -2675,7 +2675,7 @@
         <div style="min-width:0;">
           <div class="brand-h1">
             <span id="hdrCompany">ARYUSH FOODS — MEGA ALTO LUCKY DRAW</span>
-            <span class="ver-tag" style="background:#fde047;color:#450a0a;">v34.0 प्रो क्लीन</span>
+            <span class="ver-tag" style="background:#fde047;color:#450a0a;">v36.0 हिंदी+ENGLISH प्रो</span>
           </div>
           <div class="brand-sub" id="hdrSub">Aryush Rasoi Dhan • 1 Coupon / 210 kg (7 Bags) • 301 Prizes</div>
         </div>
@@ -2705,6 +2705,25 @@
 
     <!-- ==================== TAB 1: CLEAN CORPORATE OVERVIEW & PARTY KHATA DIRECTORY ==================== -->
     <section id="screen-overview" class="screen active">
+
+      <!-- 0. INSTANT TOP KHATA SEARCH & 1-TAP SORT BAR (Always visible at top of screen!) -->
+      <div class="top-khata-finder-card">
+        <div class="tkf-search-row">
+          <span class="tkf-search-ico">🔍</span>
+          <input type="search" id="topQuickPartySearch" placeholder="नाम, खाता नं. (जैसे 5) या गाँव से तुरंत खाता खोजें..." oninput="onTopQuickSearchInput(this.value)" autocomplete="off" />
+          <button type="button" id="btnClearTopSearch" class="tkf-clear-btn" style="display:none;" onclick="clearAllLedgerSearch()">✕ साफ़</button>
+        </div>
+        <!-- Instant Live Matching Accounts Dropdown right below top search -->
+        <div id="topQuickSearchDropdown" class="tkf-live-results" style="display:none;"></div>
+
+        <!-- 3 Clear 1-Tap Khata View Sort Tabs -->
+        <div class="khata-sort-pills-row" id="topSortPillsBar">
+          <span class="ksort-lbl">खाता क्रम:</span>
+          <button type="button" class="ksort-pill active" data-sort="ACC_NO" onclick="onHomeSortChanged('ACC_NO')">🔢 नंबर अनुसार</button>
+          <button type="button" class="ksort-pill" data-sort="NAME_AZ" onclick="onHomeSortChanged('NAME_AZ')">🔤 नाम अनुसार (A–Z)</button>
+          <button type="button" class="ksort-pill" data-sort="KG_DESC" onclick="onHomeSortChanged('KG_DESC')">🏆 सबसे ज़्यादा माल</button>
+        </div>
+      </div>
 
       <!-- 1. CLEAN LIGHT DASHBOARD SUMMARY (Easy to read at one glance!) -->
       <div class="clean-dash-panel">
@@ -2809,14 +2828,26 @@
           </div>
         </div>
 
-        <!-- Clean Search + Sort by Account Number + Area + Filter Row -->
+        <!-- Prominent Name Search + 1-Tap Sort Tabs + Area & Status Filter -->
         <div class="ledger-filter-bar">
-          <input type="text" id="homeSearch" placeholder="🔍 खाता नं. (जैसे 1, 15), पार्टी का नाम, एरिया या कूपन खोजें..." oninput="renderHome()" class="ledger-search-inp" />
-          <div class="ledger-selects-3">
-            <select id="homeSortOrder" onchange="onHomeSortChanged(this.value)" title="किस क्रम में लिस्ट खुले">
-              <option value="ACC_NO">🔢 खाता नं. अनुसार (1, 2, 3...)</option>
-              <option value="NAME_AZ">🔤 नाम अनुसार (A से Z)</option>
-              <option value="KG_DESC">⚖️ कुल माल (ज़्यादा से कम)</option>
+          <div style="position:relative;display:flex;align-items:center;">
+            <input type="search" id="homeSearch" placeholder="🔍 दुकानदार का नाम, खाता नं. (1, 15), एरिया या कूपन लिखकर खोजें..." oninput="onMainLedgerSearchInput(this.value)" class="ledger-search-inp" style="padding-right:74px !important;" autocomplete="off" />
+            <button type="button" id="btnClearLedgerSearch" onclick="clearAllLedgerSearch()" style="display:none;position:absolute;right:8px;border:none;background:#fee2e2;color:#dc2626;font-size:11.5px;font-weight:900;padding:5px 10px;border-radius:8px;cursor:pointer;">✕ साफ़</button>
+          </div>
+
+          <!-- 1-Tap Sort Tabs right above the Party List -->
+          <div class="khata-sort-pills-row" id="ledgerSortPillsBar" style="margin-top:2px;">
+            <button type="button" class="ksort-pill active" data-sort="ACC_NO" onclick="onHomeSortChanged('ACC_NO')">🔢 नंबर अनुसार (1, 2, 3..)</button>
+            <button type="button" class="ksort-pill" data-sort="NAME_AZ" onclick="onHomeSortChanged('NAME_AZ')">🔤 नाम अनुसार (A–Z)</button>
+            <button type="button" class="ksort-pill" data-sort="KG_DESC" onclick="onHomeSortChanged('KG_DESC')">🏆 सबसे ज़्यादा माल</button>
+          </div>
+
+          <div class="ledger-selects-3" style="grid-template-columns:1fr 1fr;">
+            <!-- Hidden select synced for compatibility -->
+            <select id="homeSortOrder" onchange="onHomeSortChanged(this.value)" style="display:none;">
+              <option value="ACC_NO">🔢 खाता नं. अनुसार</option>
+              <option value="NAME_AZ">🔤 नाम अनुसार</option>
+              <option value="KG_DESC">🏆 सबसे ज़्यादा माल</option>
             </select>
             <select id="homeAreaFilter" onchange="renderHome()">
               <option value="ALL">📍 सभी एरिया</option>
@@ -2833,6 +2864,7 @@
               <option value="NO_AREA">बिना एरिया वाले</option>
             </select>
           </div>
+          <div id="ledgerVisibleCountLine" style="font-size:11.5px;font-weight:800;color:#475569;display:flex;justify-content:space-between;align-items:center;padding:2px 2px 0;"></div>
         </div>
 
         <div id="homeRetailerList" class="party-list"></div>
@@ -3417,15 +3449,22 @@
       </div>
       <input type="hidden" id="modRetId" value="" />
       <div class="form-grid" style="gap:10px;">
-        <div style="display:grid;grid-template-columns:125px 1fr;gap:8px;">
+        <div style="display:grid;grid-template-columns:115px 1fr;gap:8px;">
           <div class="field">
             <label>🔢 खाता नं. (A/c #)</label>
             <input type="number" id="modRetAccNo" min="1" step="1" placeholder="Auto" style="font-weight:900;font-size:15px;text-align:center;background:#f0fdf4;border-color:#86efac;" />
           </div>
           <div class="field">
-            <label>दुकान / पार्टी का नाम *</label>
-            <input type="text" id="modRetName" placeholder="e.g. POOJA KIRANA BAZAR" oninput="autoFillModalArea();checkLiveDuplicateParty();" />
+            <label>व्यापारी का नाम (ENGLISH बड़े अक्षर) *</label>
+            <input type="text" id="modRetName" placeholder="e.g. POOJA KIRANA BAZAR" style="font-weight:800;text-transform:uppercase;" oninput="onModalEnNameInput();autoFillModalArea();checkLiveDuplicateParty();" />
           </div>
+        </div>
+        <div class="field">
+          <label style="display:flex;justify-content:space-between;align-items:center;">
+            <span>🇮🇳 व्यापारी का हिंदी नाम (स्वतः बनता है, चाहें तो सुधारें)</span>
+            <span style="font-size:10.5px;color:#0f766e;cursor:pointer;font-weight:800;" onclick="syncModalHindiFromEnglish(true)">↻ हिंदी रीसेट</span>
+          </label>
+          <input type="text" id="modRetNameHi" placeholder="जैसे: पूजा किराना बाज़ार" oninput="this.dataset.manual='1'" style="font-weight:900;font-size:15.5px;background:#fffbeb;border-color:#fcd34d;color:#0f172a;" />
         </div>
         <div id="liveDupWarning" style="display:none;padding:9px 11px;border-radius:10px;background:#fffbeb;border:1px solid #f59e0b;font-size:12px;color:#92400e;"></div>
         <div class="field">
@@ -3691,20 +3730,40 @@
 
   <!-- ==================== FULL-SCREEN INDIVIDUAL PARTY KHATA PASSBOOK (WITH INLINE CONTINUOUS ENTRY!) ==================== -->
   <div class="khata-sheet" id="retailerKhataModal">
-    <div class="khata-topbar">
-      <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+    <div class="khata-topbar" style="flex-wrap:wrap;gap:8px;">
+      <div style="display:flex;align-items:center;gap:9px;min-width:0;flex:1;">
         <button class="khata-back" onclick="closePartyKhata()" title="वापस खाता बुक पर जाएँ">←</button>
-        <div style="min-width:0;">
-          <div style="display:flex;align-items:center;gap:7px;">
-            <span class="khata-acc-pill" id="khataAccBadge">#1</span>
-            <div style="font-size:15.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="khataShopName">Party Khata</div>
+        <div style="min-width:0;flex:1;">
+          <div style="display:flex;align-items:flex-start;gap:8px;">
+            <span class="khata-acc-pill" id="khataAccBadge" style="margin-top:2px;">#1</span>
+            <div id="khataShopName" style="min-width:0;line-height:1.2;">Party Khata</div>
           </div>
-          <div style="font-size:11.5px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px;" id="khataShopMeta"></div>
+          <div style="font-size:10px;color:#94a3b8;font-weight:600;margin-top:3px;" id="khataShopMeta"></div>
         </div>
       </div>
-      <div style="display:flex;gap:6px;align-items:center;">
-        <select id="khataQuickSwitch" onchange="if(this.value) openRetailerKhata(Number(this.value))" style="max-width:145px;padding:6px 8px;font-size:12px;font-weight:800;border-radius:9px;background:#ffffff;color:#0f172a;border:1px solid #cbd5e1;"></select>
+      <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
+        <button type="button" class="btn btn-outline btn-xs" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.25);padding:6px 9px;" onclick="stepAdjacentPartyInKhata(-1)" title="पिछला खाता">◀</button>
+        <button type="button" class="btn btn-xs" style="background:#fde047;color:#0f172a;font-weight:900;padding:6px 11px;border-radius:9px;" onclick="toggleInKhataSearchDrawer()">🔍 नाम से खाता खोजें</button>
+        <button type="button" class="btn btn-outline btn-xs" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.25);padding:6px 9px;" onclick="stepAdjacentPartyInKhata(1)" title="अगला खाता">▶</button>
+        <select id="khataQuickSwitch" onchange="if(this.value) openRetailerKhata(Number(this.value))" style="display:none;"></select>
         <button class="btn btn-outline btn-xs" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.28);" id="btnKhataEditParty" title="खाता नं. / नाम सुधारें">✏️</button>
+      </div>
+    </div>
+
+    <!-- In-Khata Instant Name Search & Sort Drawer -->
+    <div id="inKhataSearchDrawer" style="display:none;background:#ffffff;border-bottom:2px solid #0f766e;padding:12px 14px;box-shadow:0 10px 26px rgba(15,23,42,0.16);position:sticky;top:61px;z-index:9;">
+      <div style="max-width:780px;margin:0 auto;">
+        <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
+          <input type="search" id="inKhataSearchInp" placeholder="🔍 किसी भी दुकानदार का नाम, खाता नं. या गाँव लिखें..." oninput="renderInKhataSearchList()" style="flex:1;font-weight:800;border:1.5px solid #0f766e;" autocomplete="off" />
+          <button type="button" class="btn btn-outline btn-xs" onclick="toggleInKhataSearchDrawer(false)">✕ बंद</button>
+        </div>
+        <div class="khata-sort-pills-row" id="inKhataSortPillsBar" style="margin-bottom:8px;">
+          <span class="ksort-lbl">क्रम:</span>
+          <button type="button" class="ksort-pill active" data-sort="ACC_NO" onclick="onHomeSortChanged('ACC_NO')">🔢 नंबर अनुसार</button>
+          <button type="button" class="ksort-pill" data-sort="NAME_AZ" onclick="onHomeSortChanged('NAME_AZ')">🔤 नाम अनुसार</button>
+          <button type="button" class="ksort-pill" data-sort="KG_DESC" onclick="onHomeSortChanged('KG_DESC')">🏆 सबसे ज़्यादा माल</button>
+        </div>
+        <div id="inKhataSearchResults" style="max-height:44vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px;"></div>
       </div>
     </div>
 
@@ -4681,12 +4740,12 @@
             <span class="pub-pamphlet-badge">🏆 आधिकारिक उपहार योजना • 301 निश्चित पुरस्कार</span>
             <div style="font-size:15px;font-weight:900;color:#0f172a;margin-top:4px;">आर्युष फूड्स — खुशियों की सौगात (इनाम योजना)</div>
           </div>
-          <button type="button" class="btn btn-outline btn-xs" onclick="openPamphletZoomModal()" style="font-weight:800;border-color:#f59e0b;color:#b45309;">🔍 बड़ा देखें</button>
+          <button type="button" class="btn btn-outline btn-xs" onclick="openPamphletZoomModal()" style="font-weight:800;border-color:#f59e0b;color:#b45309;">🔍 फुल ज़ूम देखें</button>
         </div>
         <div class="pub-pamphlet-img-wrap" onclick="openPamphletZoomModal()">
           <img id="pubDrawPamphletImg" src="" alt="लकी ड्रॉ इनाम योजना पोस्टर" />
         </div>
-        <div style="font-size:11.5px;font-weight:700;color:#64748b;text-align:center;margin-top:8px;">👆 पोस्टर को बड़ा और साफ़ देखने के लिए फोटो पर टैप करें</div>
+        <div style="font-size:11.5px;font-weight:700;color:#64748b;text-align:center;margin-top:8px;">👆 पोस्टर पर टैप करके खोलें और दो उंगलियों से चाहे जितना बड़ा (10x ज़ूम) करके पढ़ें</div>
       </div>
 
       <!-- 5. CLEAN 2-COLUMN PRODUCT PORTFOLIO CATALOG -->
@@ -4702,14 +4761,29 @@
       </div>
     </div>
 
-    <!-- Fullscreen Zoomable Pamphlet Lightbox for Retailers -->
-    <div id="pubPamphletLightbox" style="display:none;position:fixed;inset:0;z-index:9500;background:rgba(9,13,22,0.94);padding:14px;flex-direction:column;align-items:center;justify-content:center;" onclick="closePamphletZoomModal()">
-      <div style="width:100%;max-width:760px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;" onclick="event.stopPropagation()">
-        <span style="color:#fde047;font-size:14px;font-weight:900;">🏆 आर्युष फूड्स — आधिकारिक इनाम योजना पोस्टर</span>
-        <button type="button" class="btn btn-danger btn-xs" onclick="closePamphletZoomModal()">✕ बंद करें</button>
+    <!-- Fullscreen Unlimited Pinch-to-Zoom & Pan Poster Viewer for Retailers (1x to 10x / 1000% Zoom!) -->
+    <div id="pubPamphletLightbox" style="display:none;position:fixed;inset:0;z-index:9500;background:rgba(5,8,17,0.97);flex-direction:column;justify-content:space-between;user-select:none;">
+      <!-- Top Header -->
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;background:rgba(15,23,42,0.92);border-bottom:1px solid rgba(245,158,11,0.35);z-index:5;">
+        <div style="min-width:0;">
+          <div style="color:#fde047;font-size:13.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">🏆 आर्युष फूड्स — इनाम योजना पोस्टर</div>
+          <div style="color:#cbd5e1;font-size:10.5px;font-weight:700;">दो उंगलियों से चाहे जितना ज़ूम करें या नीचे ➕ बटन दबाएँ</div>
+        </div>
+        <button type="button" class="btn btn-danger btn-xs" style="padding:7px 12px;font-size:12px;font-weight:900;" onclick="closePamphletZoomModal()">✕ बंद करें</button>
       </div>
-      <div style="width:100%;max-width:760px;max-height:84vh;overflow:auto;text-align:center;border-radius:14px;background:#fff;padding:6px;" onclick="event.stopPropagation()">
-        <img id="pubPamphletZoomImg" src="" alt="Pamphlet Zoom" style="width:100%;height:auto;display:block;border-radius:10px;" />
+
+      <!-- Interactive Touch Pinch & Drag Viewport -->
+      <div id="pzViewport" style="flex:1;width:100%;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab;">
+        <img id="pubPamphletZoomImg" src="" alt="इनाम योजना पोस्टर" draggable="false" style="max-width:96vw;max-height:78vh;width:auto;height:auto;object-fit:contain;transform-origin:center center;will-change:transform;border-radius:8px;background:#fff;box-shadow:0 12px 40px rgba(0,0,0,0.6);" />
+      </div>
+
+      <!-- Floating Bottom Zoom Control Bar (100% to 1000%!) -->
+      <div style="padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(15,23,42,0.95);border-top:1px solid rgba(245,158,11,0.35);display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;z-index:5;">
+        <button type="button" class="btn btn-outline btn-xs" style="background:#1e293b;color:#fff;border-color:#475569;font-size:15px;font-weight:900;width:38px;height:36px;" onclick="stepPosterZoom(-0.6)" title="छोटा करें">➖</button>
+        <input type="range" id="pzZoomSlider" min="100" max="1000" step="10" value="100" oninput="setPosterZoomPct(this.value)" style="width:135px;accent-color:#f59e0b;padding:0;border:none;background:transparent;" />
+        <span id="pzZoomPctBadge" style="min-width:52px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:900;color:#fde047;background:#090d16;border:1px solid #f59e0b;padding:5px 8px;border-radius:8px;">100%</span>
+        <button type="button" class="btn btn-brand btn-xs" style="font-size:15px;font-weight:900;width:38px;height:36px;" onclick="stepPosterZoom(0.75)" title="बड़ा ज़ूम करें">➕</button>
+        <button type="button" class="btn btn-outline btn-xs" style="background:#1e293b;color:#fde68a;border-color:#f59e0b;height:36px;padding:0 11px;font-weight:800;" onclick="resetPosterZoomView()">↺ रीसेट</button>
       </div>
     </div>
   </div>
@@ -4852,6 +4926,227 @@
     return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   }
 
+  // ==================== SMART BILINGUAL (HINDI + ENGLISH) VYAPARI NAME & COMPACT AREA ENGINE ====================
+  const HINDI_SHOP_DICT = {
+    // Business & Shop Terms
+    'KIRANA':'किराना','STORE':'स्टोर','STORES':'स्टोर्स','TRADER':'ट्रेडर','TRADERS':'ट्रेडर्स',
+    'PROVISION':'प्रोविजन','PROVIJAN':'प्रोविजन','BAZAR':'बाज़ार','BAZAAR':'बाज़ार','BAJAR':'बाज़ार',
+    'BHANDAR':'भंडार','GENERAL':'जनरल','MART':'मार्ट','SHOP':'शॉप','AGENCY':'एजेंसी','AGENCIES':'एजेंसीज',
+    'ENTERPRISES':'एंटरप्राइजेज','ENTERPRISE':'एंटरप्राइज','BROTHERS':'ब्रदर्स','BROS':'ब्रदर्स',
+    'SONS':'सन्स','AND':'एंड','CO':'कंपनी','COMPANY':'कंपनी','FOODS':'फूड्स','SWEETS':'स्वीट्स','SWEET':'स्वीट',
+    'DAIRY':'डेयरी','DAYRI':'डेयरी','DERY':'डेयरी','MEDICAL':'मेडिकल','CENTRE':'सेंटर','CENTER':'सेंटर',
+    'MEET':'मीट','MEAT':'मीट','MANDI':'मंडी','FATAK':'फाटक','PHATAK':'फाटक','FARAK':'फाटक',
+    'BUS':'बस','STAND':'स्टैंड','ROAD':'रोड','CHOWK':'चौक','CHOURAHA':'चौराहा','CHAURAHA':'चौराहा',
+    'GALLI':'गली','GALI':'गली','NAGAR':'नगर','COLONY':'कॉलोनी','WALE':'वाले','VALE':'वाले','JI':'जी',
+    'NEW':'न्यू','SUPER':'सुपर','MARKET':'मार्केट','MINI':'मिनी','WHOLESALE':'होलसेल','RETAIL':'रिटेल',
+    'OIL':'ऑयल','MILL':'मिल','MILLS':'मिल्स','MASALA':'मसाला','MASALE':'मसाले','FLOUR':'फ्लोर','ATTA':'आटा',
+    'TEA':'टी','STALL':'स्टॉल','HOTEL':'होटल','DHABA':'ढाबा','RESTAURANT':'रेस्टोरेंट','BAKERY':'बेकरी',
+    'PAAN':'पान','PAN':'पान','PALACE':'पैलेस','HOUSE':'हाउस','CORNER':'कॉर्नर','POINT':'पॉइंट',
+
+    // Sacred / Honorific Prefixes & Deities
+    'SHRI':'श्री','SHREE':'श्री','SRI':'श्री','SHRIRAM':'श्रीराम','JAI':'जय','JAY':'जय',
+    'MAA':'माँ','MA':'माँ','MATA':'माता','BIZASEN':'बिजासेन','BIJASEN':'बिजासेन','SHARDA':'शारदा',
+    'DURGA':'दुर्गा','KALI':'काली','LAXMI':'लक्ष्मी','LAKSHMI':'लक्ष्मी','GANESH':'गणेश','GANPATI':'गणपति',
+    'HANUMAN':'हनुमान','BALAJI':'बालाजी','SHIV':'शिव','SHIVA':'शिव','BHOLE':'भोले','MAHADEV':'महादेव',
+    'KRISHNA':'कृष्णा','RADHA':'राधा','RADHE':'राधे','SHYAM':'श्याम','RAM':'राम','SITA':'सीता',
+    'GANGA':'गंगा','YAMUNA':'यमुना','CHAMBAL':'चंबल','DARSAN':'दर्शन','DARSHAN':'दर्शन',
+    'GURU':'गुरु','GURUKRIPA':'गुरुकृपा','KRIPA':'कृपा','SAI':'साईं','BABA':'बाबा','NATH':'नाथ',
+
+    // Common Names & Surnames (Morena / Kailaras / MP Region)
+    'ANUJ':'अनुज','YUGAL':'युगल','KISHOR':'किशोर','KISHORE':'किशोर','DEEPESH':'दीपेश','RAVINDRA':'रवीन्द्र',
+    'MANISH':'मनीष','NARESH':'नरेश','SUBHAM':'शुभम','SHUBHAM':'शुभम','PAVAN':'पवन','PAWAN':'पवन',
+    'KRISHAN':'कृष्ण','GYAN':'ज्ञान','TINKU':'टिंकू','MAHESH':'महेश','SHERU':'शेरू','PREETI':'प्रीति',
+    'SUBHASH':'सुभाष','SANTOSH':'संतोष','SANTOSI':'संतोषी','SANTOSHI':'संतोषी','AMIT':'अमित',
+    'KALLU':'कल्लू','NIKKIE':'निक्की','NIKKI':'निक्की','DWARIKA':'द्वारिका','DWARKA':'द्वारका',
+    'PRASAD':'प्रसाद','VINOD':'विनोद','KUMAR':'कुमार','NEERAJ':'नीरज','NIRAJ':'नीरज',
+    'NEETESH':'नीतेश','NITESH':'नीतेश','LALA':'लाला','RAMJI':'रामजी','SUNEEL':'सुनील','SUNIL':'सुनील',
+    'BAIJNATH':'बैजनाथ','HUSSAIN':'हुसैन','HUSAIN':'हुसैन','NEHA':'नेहा','POOJA':'पूजा','PUJA':'पूजा',
+    'GANESH':'गणेश','KAILASH':'कैलाश','CHANDRA':'चन्द्र','CHAND':'चंद','BRAJKISHOR':'ब्रजकिशोर','BRIJKISHOR':'ब्रजकिशोर',
+    'ANOOP':'अनूप','ANUP':'अनूप','BASUDEV':'बासुदेव','VASUDEV':'वासुदेव','AMAN':'अमन','DILIP':'दिलीप','DILEEP':'दिलीप',
+    'RAMESH':'रमेश','SURESH':'सुरेश','RAJESH':'राजेश','MUKESH':'मुकेश','DINESH':'दिनेश','UMESH':'उमेश',
+    'RAKESH':'राकेश','KAMLESH':'कमलेश','VIMLESH':'विमलेश','AKHILESH':'अखिलेश','MITHILESH':'मिथिलेश',
+    'SANJAY':'संजय','VIJAY':'विजय','AJAY':'अजय','MANOJ':'मनोज','SAROJ':'सरोज','PRAMOD':'प्रमोद',
+    'ASHOK':'अशोक','ALOK':'आलोक','DEEPAK':'दीपक','PRADEEP':'प्रदीप','SANDEEP':'संदीप','KULDEEP':'कुलदीप',
+    'RAHUL':'राहुल','ROHIT':'रोहित','MOHIT':'मोहित','SUMIT':'सुमित','ANKIT':'अंकित','LALIT':'ललित',
+    'VIKAS':'विकास','VISHAL':'विशाल','vivek':'विवेक','VIVEK':'विवेक','GAURAV':'गौरव','SAURABH':'सौरभ',
+    'ABHISHEK':'अभिषेक','ANIL':'अनिल','KAPIL':'कपिल','SACHIN':'सचिन','NITIN':'नितिन','VIPIN':'विपिन',
+    'SONU':'सोनू','MONU':'मोनू','CHHOTU':'छोटू','PAPPU':'पप्पू','BANTU':'बंटू','BANTI':'बंटी','RINKU':'रिंकू',
+    'RAJU':'राजू','RAJA':'राजा','BABLU':'बबलू','GUDDU':'गुड्डू','MUNNA':'मुन्ना','BHAI':'भाई','BHAIYA':'भैया',
+    'DEVENDRA':'देवेन्द्र','JITENDRA':'जितेन्द्र','DHARMENDRA':'धर्मेन्द्र','SURENDRA':'सुरेन्द्र','NARENDRA':'नरेन्द्र',
+    'MAHENDRA':'महेन्द्र','RAJENDRA':'राजेन्द्र','GAJENDRA':'गजेन्द्र','SATENDRA':'सतेन्द्र','UPENDRA':'उपेन्द्र',
+    'HARISH':'हरीश','GIRISH':'गिरीश','SATISH':'सतीश','JAGDISH':'जगदीश','AVDHESH':'अवधेश','BRIJESH':'बृजेश',
+    'GOPAL':'गोपाल','MADAN':'मदन','MOHAN':'मोहन','SOHAN':'सोहन','ROHAN':'रोहन','KISHAN':'किशन',
+    'LAKHAN':'लाखन','KARAN':'करण','ARJUN':'अर्जुन','BHEEM':'भीम','NAKUL':'नकुल','SAHDEV':'सहदेव',
+    'BHARAT':'भरत','LAXMAN':'लक्ष्मण','SHATRUGHAN':'शत्रुघ्न','PAWAN':'पवन','ANKUR':'अंकुर','MAYANK':'मयंक',
+    'TARUN':'तरुण','VARUN':'वरुण','ARUN':'अरुण','KIRAN':'किरण','SUMAN':'सुमन','CHAMAN':'चमन','NAMAN':'नमन',
+    'GOYAL':'गोयल','GARG':'गर्ग','BANSAL':'बंसल','MANGAL':'मंगल','SINGHAL':'सिंघल','SINHAL':'सिंघल',
+    'AGRAWAL':'अग्रवाल','AGARWAL':'अग्रवाल','GUPTA':'गुप्ता','SHARMA':'शर्मा','VERMA':'वर्मा','VARMA':'वर्मा',
+    'MISHRA':'मिश्रा','TIWARI':'तिवारी','DUBEY':'दुबे','PANDEY':'पाण्डेय','CHAUBEY':'चौबे','PATHAK':'पाठक',
+    'UPADHYAY':'उपाध्याय','JOSHI':'जोशी','PUROHIT':'पुरोहित','TRIVEDI':'त्रिवेदी','DWIVEDI':'द्विवेदी','CHATURVEDI':'चतुर्वेदी',
+    'SHIVHARE':'शिवहरे','DHAKAD':'धाकड़','DHAKAR':'धाकड़','RATHORE':'राठौर','RATHOR':'राठौर',
+    'TOMAR':'तोमर','CHAUHAN':'चौहान','BHADAURIA':'भदौरिया','SIKARWAR':'सिकरवार','JADON':'जादौन','PARMAR':'परमार',
+    'RAJPUT':'राजपूत','THAKUR':'ठाकुर','YADAV':'यादव','GURJAR':'गुर्जर','GUJJAR':'गुर्जर','RAWAT':'रावत',
+    'JATAV':'जाटव','RAJAK':'रजक','KUSHWAH':'कुशवाह','KUSHWAHA':'कुशवाहा','SHAKYA':'शाक्य','MAURYA':'मौर्य',
+    'SAHU':'साहू','SONI':'सोनी','JAIN':'जैन','MITTAL':'मित्तल','JINDAL':'जिंदल','TAYAL':'तायल','BINDAL':'बिंदल',
+    'PRAJAPATI':'प्रजापति','VISHWAKARMA':'विश्वकर्मा','SEN':'सेन','BATHAM':'बाथम','KEWAT':'केवट','PAL':'पाल','BAGHEL':'बघेल',
+    'KHAN':'खान','ALI':'अली','AHMAD':'अहमद','ANSARI':'अंसारी','MANSOORI':'मंसूरी','QURESHI':'कुरैशी','SHEIKH':'शेख',
+    'SINGH':'सिंह','DEVI':'देवी','BAI':'बाई','LAL':'लाल','DAS':'दास','DASS':'दास',
+
+    // Local Towns & Villages (Morena / Kailaras / Joura / Sabalgarh)
+    'KAILARAS':'कैलारस','KELARAS':'कैलारस','MORENA':'मुरैना','JOURA':'जौरा','JAURA':'जौरा',
+    'SABALGARH':'सबलगढ़','PAHADGARH':'पहाड़गढ़','VEERPUR':'वीरपुर','RAGHUNATHPUR':'रघुनाथपुर',
+    'JHUNDPURA':'झुंडपुरा','RAMPUR':'रामपुर','SAHADPUR':'शहदपुर','SHAHADPUR':'शहदपुर',
+    'MOHANPUR':'मोहनपुर','BAMSOLI':'बमसोली','KANHAR':'कन्हार','GWALIOR':'ग्वालियर',
+    'SHEOPUR':'श्योपुर','BHIND':'भिंड','AMBAH':'अम्बाह','PORSA':'पोरसा','BANMORE':'बानमोर','SUMAWALI':'सुमावली'
+  };
+
+  function phoneticWordToHindi(rawWord) {
+    const upper = String(rawWord || '').toUpperCase();
+    if (!upper) return '';
+    if (HINDI_SHOP_DICT[upper]) return HINDI_SHOP_DICT[upper];
+    if (/^\d+$/.test(upper)) return upper;
+    if (!/[A-Z]/.test(upper)) return rawWord;
+
+    const w = upper.toLowerCase();
+    const consMap = [
+      ['ksh','क्ष'],['gya','ज्ञ'],['shr','श्र'],['chh','छ'],['tch','च'],
+      ['kh','ख'],['gh','घ'],['ch','च'],['jh','झ'],['th','थ'],['dh','ध'],
+      ['ph','फ'],['bh','भ'],['sh','श'],['ng','ंग'],['nk','ंक'],
+      ['k','क'],['g','ग'],['c','क'],['j','ज'],['t','ट'],['d','ड'],
+      ['n','न'],['p','प'],['f','फ'],['b','ब'],['m','म'],['y','य'],
+      ['r','र'],['l','ल'],['v','व'],['w','व'],['s','स'],['h','ह'],['z','ज़'],['q','क'],['x','क्स']
+    ];
+    const fullVowels = [
+      ['aa','आ'],['ee','ई'],['oo','ऊ'],['ai','ऐ'],['au','औ'],['ou','औ'],
+      ['ei','ए'],['a','अ'],['i','इ'],['u','उ'],['e','ए'],['o','ओ']
+    ];
+    const matras = [
+      ['aa','ा'],['ee','ी'],['oo','ू'],['ai','ै'],['au','ौ'],['ou','ौ'],
+      ['ei','े'],['a',''],['i','ि'],['u','ु'],['e','े'],['o','ो']
+    ];
+
+    let out = '', i = 0, prevWasCons = false;
+    while (i < w.length) {
+      let matched = false;
+      // Check vowels
+      const vTable = prevWasCons ? matras : fullVowels;
+      for (const [k, val] of vTable) {
+        if (w.startsWith(k, i)) {
+          out += val;
+          i += k.length;
+          prevWasCons = false;
+          matched = true;
+          break;
+        }
+      }
+      if (matched) continue;
+
+      // Check nasal n/m before consonant
+      if ((w[i] === 'n' || w[i] === 'm') && i + 1 < w.length && !'aeiouy'.includes(w[i + 1]) && w[i + 1] !== w[i]) {
+        if (prevWasCons) { prevWasCons = false; }
+        out += 'ं';
+        i += 1;
+        continue;
+      }
+
+      // Check consonants
+      for (const [k, val] of consMap) {
+        if (w.startsWith(k, i)) {
+          if (prevWasCons) out += '्';
+          out += val;
+          i += k.length;
+          prevWasCons = true;
+          matched = true;
+          break;
+        }
+      }
+      if (!matched) {
+        out += w[i];
+        i += 1;
+        prevWasCons = false;
+      }
+    }
+    return out;
+  }
+
+  function autoTransliterateToHindi(text) {
+    const raw = String(text || '').trim();
+    if (!raw) return '';
+    if (/[\u0900-\u097F]/.test(raw) && !/[A-Za-z]/.test(raw)) return raw;
+    return raw.split(/(\s+|[()\/,&.-]+)/).map(tok => {
+      if (!tok || /^\s+$/.test(tok) || /^[()\/,&.-]+$/.test(tok)) return tok === '&' ? 'एंड' : tok;
+      if (/[\u0900-\u097F]/.test(tok)) return tok;
+      return phoneticWordToHindi(tok);
+    }).join('').replace(/\s+/g, ' ').trim();
+  }
+
+  function autoTransliterateHindiToEnglish(text) {
+    const raw = String(text || '').trim();
+    if (!raw) return '';
+    if (!/[\u0900-\u097F]/.test(raw)) return raw.toUpperCase();
+    const rev = {
+      'क':'K','ख':'KH','ग':'G','घ':'GH','च':'CH','छ':'CHH','ज':'J','झ':'JH',
+      'ट':'T','ठ':'TH','ड':'D','ढ':'DH','ण':'N','त':'T','थ':'TH','द':'D','ध':'DH','न':'N',
+      'प':'P','फ':'PH','ब':'B','भ':'BH','म':'M','य':'Y','र':'R','ल':'L','व':'V',
+      'श':'SH','ष':'SH','स':'S','ह':'H','क्ष':'KSH','त्र':'TR','ज्ञ':'GYA','ड़':'D','ढ़':'DH',
+      'अ':'A','आ':'AA','इ':'I','ई':'EE','उ':'U','ऊ':'OO','ए':'E','ऐ':'AI','ओ':'O','औ':'AU',
+      'ा':'A','ि':'I','ी':'EE','ु':'U','ू':'OO','े':'E','ै':'AI','ो':'O','ौ':'AU','ं':'N','ँ':'N','्':''
+    };
+    let res = '';
+    for (let i = 0; i < raw.length; i++) {
+      const ch = raw[i];
+      if (rev[ch] !== undefined) {
+        res += rev[ch];
+        const next = raw[i + 1] || '';
+        const isBaseCons = ch >= 'क' && ch <= 'ह';
+        const nextIsMatraOrVirama = (next >= 'ा' && next <= 'ौ') || next === '्' || next === ' ' || !next;
+        if (isBaseCons && !nextIsMatraOrVirama) res += 'A';
+      } else {
+        res += ch;
+      }
+    }
+    return res.toUpperCase().replace(/\s+/g, ' ').trim();
+  }
+
+  function getBilingualPartyNames(rOrName, optCustomHi = '') {
+    let rawEn = '', savedHi = String(optCustomHi || '').trim();
+    if (rOrName && typeof rOrName === 'object') {
+      rawEn = String(rOrName.name || '').trim();
+      if (!savedHi && rOrName.name_hi) savedHi = String(rOrName.name_hi || '').trim();
+    } else {
+      rawEn = String(rOrName || '').trim();
+    }
+    if (!rawEn && !savedHi) return { hi: '-', en: '-' };
+
+    const hasDevanagariInMain = /[\u0900-\u097F]/.test(rawEn);
+    const enClean = hasDevanagariInMain ? autoTransliterateHindiToEnglish(rawEn) : rawEn.toUpperCase();
+    const hiClean = savedHi || (hasDevanagariInMain ? rawEn : autoTransliterateToHindi(rawEn));
+    return {
+      hi: hiClean || enClean,
+      en: enClean || hiClean
+    };
+  }
+
+  function renderBilingualNameHtml(rOrName, variant = 'ledger') {
+    const { hi, en } = getBilingualPartyNames(rOrName);
+    if (variant === 'vip') {
+      return `<div class="vip-firm-hi">${esc(hi)}</div><div class="vip-firm-en">${esc(en)}</div>`;
+    }
+    if (variant === 'khata-hdr') {
+      return `<div class="kh-hdr-hi">${esc(hi)}</div><div class="kh-hdr-en">${esc(en)}</div>`;
+    }
+    if (variant === 'compact') {
+      return `<span class="bi-compact-hi">${esc(hi)}</span> <span class="bi-compact-en">(${esc(en)})</span>`;
+    }
+    return `<div class="p-name-hi">${esc(hi)}</div><div class="p-name-en">${esc(en)}</div>`;
+  }
+
+  function renderSmallAreaHtml(areaStr) {
+    const a = String(areaStr || '').trim().toUpperCase();
+    if (!a) return '';
+    return `<span class="area-mini-tag">📍 ${esc(a)}</span>`;
+  }
+
   function toast(msg, err = false) {
     const t = document.getElementById('toast');
     t.textContent = msg;
@@ -4940,6 +5235,7 @@
         if (r) {
           if (parsedAcc !== null) r.acc_no = parsedAcc;
           r.name = body.name.toUpperCase();
+          if (body.name_hi !== undefined) r.name_hi = String(body.name_hi || '').trim();
           r.area = (body.area||'').toUpperCase();
           r.phone = body.phone||'';
         }
@@ -4949,7 +5245,7 @@
         if (!r) {
           const maxAcc = db.retailers.reduce((m, x) => Math.max(m, Number(x.acc_no) || 0), 0);
           const nextAcc = (parsedAcc && parsedAcc > 0) ? parsedAcc : (maxAcc + 1);
-          r = { id: db.seq.r++, acc_no: nextAcc, name: nm, area: (body.area || guessAreaClient(nm)).toUpperCase(), phone: body.phone||'' };
+          r = { id: db.seq.r++, acc_no: nextAcc, name: nm, name_hi: String(body.name_hi || '').trim(), area: (body.area || guessAreaClient(nm)).toUpperCase(), phone: body.phone||'' };
           db.retailers.push(r);
         }
       }
@@ -5244,13 +5540,193 @@
 
   const HOME_SORT_PREF_KEY = 'aryush_ledger_sort_pref';
   function getActiveLedgerSortMode() {
+    try {
+      const saved = localStorage.getItem(HOME_SORT_PREF_KEY);
+      if (saved && ['ACC_NO', 'NAME_AZ', 'KG_DESC'].includes(saved)) return saved;
+    } catch (e) {}
     const sel = document.getElementById('homeSortOrder');
-    if (sel && sel.value) return sel.value;
-    try { return localStorage.getItem(HOME_SORT_PREF_KEY) || 'ACC_NO'; } catch (e) { return 'ACC_NO'; }
+    return (sel && sel.value) ? sel.value : 'ACC_NO';
   }
+
+  function sortPartyRowsByMode(rowsArr, mode = null) {
+    const m = mode || getActiveLedgerSortMode();
+    const copy = [...(rowsArr || [])];
+    if (m === 'NAME_AZ') {
+      copy.sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
+    } else if (m === 'KG_DESC') {
+      copy.sort((a, b) => (Number(b.total_kg) || 0) - (Number(a.total_kg) || 0) || comparePartiesByAccountOrder(a, b));
+    } else {
+      copy.sort(comparePartiesByAccountOrder);
+    }
+    return copy;
+  }
+
+  function syncAllSortPillsUI(activeMode = null) {
+    const m = activeMode || getActiveLedgerSortMode();
+    const sel = document.getElementById('homeSortOrder');
+    if (sel) sel.value = m;
+    document.querySelectorAll('.ksort-pill').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.sort === m);
+    });
+  }
+
   function onHomeSortChanged(val) {
     try { localStorage.setItem(HOME_SORT_PREF_KEY, val); } catch (e) {}
+    syncAllSortPillsUI(val);
     renderHome();
+    if (document.getElementById('topQuickSearchDropdown')?.style.display !== 'none') {
+      renderTopQuickSearchDropdown();
+    }
+    if (document.getElementById('inKhataSearchDrawer')?.style.display !== 'none') {
+      renderInKhataSearchList();
+    }
+  }
+
+  function matchesPartySearchQuery(r, rawQuery) {
+    const q = String(rawQuery || '').trim().toLowerCase();
+    if (!q) return true;
+    const qCleanNum = q.replace(/^#/, '');
+    const accMatch = Number(r.acc_no) > 0 && (String(r.acc_no) === qCleanNum || (`#${r.acc_no}`) === q);
+    if (accMatch) return true;
+    const bi = getBilingualPartyNames(r);
+    if (String(r.name || '').toLowerCase().includes(q)) return true;
+    if (String(bi.hi || '').toLowerCase().includes(q)) return true;
+    if (String(bi.en || '').toLowerCase().includes(q)) return true;
+    if (String(r.area || '').toLowerCase().includes(q)) return true;
+    if (String(autoTransliterateToHindi(r.area || '')).toLowerCase().includes(q)) return true;
+    if (String(r.phone || '').toLowerCase().includes(q)) return true;
+    if ((r.coupons || []).some(c => String(c.coupon_code || '').toLowerCase().includes(q))) return true;
+    const tokens = q.split(/\s+/).filter(Boolean);
+    if (tokens.length > 1) {
+      const hay = `${r.acc_no || ''} ${r.name || ''} ${bi.hi || ''} ${bi.en || ''} ${r.area || ''} ${r.phone || ''}`.toLowerCase();
+      return tokens.every(t => hay.includes(t));
+    }
+    return false;
+  }
+
+  function onTopQuickSearchInput(val) {
+    const mainInp = document.getElementById('homeSearch');
+    if (mainInp && mainInp.value !== val) mainInp.value = val;
+    const hasTxt = Boolean(String(val || '').trim());
+    const c1 = document.getElementById('btnClearTopSearch');
+    const c2 = document.getElementById('btnClearLedgerSearch');
+    if (c1) c1.style.display = hasTxt ? 'inline-flex' : 'none';
+    if (c2) c2.style.display = hasTxt ? 'inline-flex' : 'none';
+    renderTopQuickSearchDropdown();
+    renderHome();
+  }
+
+  function onMainLedgerSearchInput(val) {
+    const topInp = document.getElementById('topQuickPartySearch');
+    if (topInp && topInp.value !== val) topInp.value = val;
+    const hasTxt = Boolean(String(val || '').trim());
+    const c1 = document.getElementById('btnClearTopSearch');
+    const c2 = document.getElementById('btnClearLedgerSearch');
+    if (c1) c1.style.display = hasTxt ? 'inline-flex' : 'none';
+    if (c2) c2.style.display = hasTxt ? 'inline-flex' : 'none';
+    if (!hasTxt) {
+      const dd = document.getElementById('topQuickSearchDropdown');
+      if (dd) dd.style.display = 'none';
+    }
+    renderHome();
+  }
+
+  function clearAllLedgerSearch() {
+    const t = document.getElementById('topQuickPartySearch');
+    const m = document.getElementById('homeSearch');
+    if (t) t.value = '';
+    if (m) m.value = '';
+    const c1 = document.getElementById('btnClearTopSearch');
+    const c2 = document.getElementById('btnClearLedgerSearch');
+    if (c1) c1.style.display = 'none';
+    if (c2) c2.style.display = 'none';
+    const dd = document.getElementById('topQuickSearchDropdown');
+    if (dd) dd.style.display = 'none';
+    renderHome();
+  }
+
+  function renderTopQuickSearchDropdown() {
+    const dd = document.getElementById('topQuickSearchDropdown');
+    const inp = document.getElementById('topQuickPartySearch');
+    if (!dd || !inp) return;
+    const q = inp.value.trim();
+    if (!q) {
+      dd.style.display = 'none';
+      return;
+    }
+    const matches = sortPartyRowsByMode(STATE.summaryRows.filter(r => matchesPartySearchQuery(r, q)));
+    dd.style.display = 'block';
+    if (!matches.length) {
+      dd.innerHTML = `<div style="padding:12px;text-align:center;font-size:12.5px;color:#64748b;font-weight:700;">"${esc(q)}" नाम या नंबर का कोई खाता नहीं मिला।</div>`;
+      return;
+    }
+    dd.innerHTML = matches.slice(0, 18).map(r => `
+      <div class="tkf-res-item" onclick="document.getElementById('topQuickSearchDropdown').style.display='none';openRetailerKhata(${r.id});">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+          <span class="tkf-acc-tag">${r.acc_no > 0 ? '#' + r.acc_no : 'खाता'}</span>
+          <div style="min-width:0;">
+            <div>${renderBilingualNameHtml(r, 'ledger')}</div>
+            <div style="font-size:10px;color:#64748b;margin-top:2px;">${renderSmallAreaHtml(r.area)} ${r.area ? ' • ' : ''}कूपन: ${r.issued}/${r.earned}</div>
+          </div>
+        </div>
+        <div style="text-align:right;flex-shrink:0;">
+          <div style="font-size:13.5px;font-weight:900;color:#0f766e;">${r.total_kg} kg</div>
+          <div style="font-size:10.5px;font-weight:700;color:#64748b;">${r.bags_eq} बैग ›</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function toggleInKhataSearchDrawer(forceState = null) {
+    const dr = document.getElementById('inKhataSearchDrawer');
+    if (!dr) return;
+    const nextOpen = forceState !== null ? forceState : (dr.style.display === 'none');
+    dr.style.display = nextOpen ? 'block' : 'none';
+    if (nextOpen) {
+      const inp = document.getElementById('inKhataSearchInp');
+      if (inp) {
+        inp.value = '';
+        renderInKhataSearchList();
+        setTimeout(() => inp.focus(), 60);
+      }
+    }
+  }
+
+  function renderInKhataSearchList() {
+    const box = document.getElementById('inKhataSearchResults');
+    if (!box) return;
+    const q = (document.getElementById('inKhataSearchInp')?.value || '').trim();
+    const matches = sortPartyRowsByMode(STATE.summaryRows.filter(r => matchesPartySearchQuery(r, q)));
+    if (!matches.length) {
+      box.innerHTML = `<div style="padding:14px;text-align:center;color:#64748b;font-size:12.5px;font-weight:700;">कोई खाता नहीं मिला।</div>`;
+      return;
+    }
+    box.innerHTML = matches.map(r => {
+      const isCur = Number(r.id) === Number(CURRENT_KHATA_RET_ID);
+      return `
+      <div onclick="toggleInKhataSearchDrawer(false);openRetailerKhata(${r.id});" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 11px;border-radius:10px;border:1px solid ${isCur ? '#0f766e' : '#e2e8f0'};background:${isCur ? '#ecfdf5' : '#f8fafc'};cursor:pointer;">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+          <span class="tkf-acc-tag">${r.acc_no > 0 ? '#' + r.acc_no : 'ID'}</span>
+          <div style="min-width:0;">
+            <div>${renderBilingualNameHtml(r, 'ledger')}</div>
+            <div style="font-size:10px;color:#64748b;margin-top:2px;">${renderSmallAreaHtml(r.area)} ${r.area ? ' • ' : ''}कूपन: ${r.issued}/${r.earned}</div>
+          </div>
+        </div>
+        <div style="text-align:right;flex-shrink:0;">
+          <div style="font-size:13.5px;font-weight:900;color:#0f766e;">${r.total_kg} kg</div>
+          <div style="font-size:10.5px;color:#64748b;font-weight:700;">${r.bags_eq} बैग</div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function stepAdjacentPartyInKhata(dir) {
+    const ordered = sortPartyRowsByMode(STATE.summaryRows);
+    if (!ordered.length) return;
+    const idx = ordered.findIndex(r => Number(r.id) === Number(CURRENT_KHATA_RET_ID));
+    const nextIdx = idx === -1 ? 0 : (idx + dir + ordered.length) % ordered.length;
+    toggleInKhataSearchDrawer(false);
+    openRetailerKhata(ordered[nextIdx].id);
   }
   function comparePartiesByAccountOrder(a, b) {
     const aNo = Number(a.acc_no) || 0;
@@ -5815,7 +6291,7 @@
       return `<div class="ret-item" style="border-left:4px solid #16a34a;">
         <div class="ret-top">
           <div>
-            <div class="ret-name">${esc(r.name)} ${r.area ? `<span class="badge b-area">📍 ${esc(r.area)}</span>` : ''} ${bonusHint}</div>
+            <div class="ret-name">${renderBilingualNameHtml(r, 'compact')} ${renderSmallAreaHtml(r.area)} ${bonusHint}</div>
             <div style="font-size:12px;color:#166534;font-weight:800;margin-top:4px;">
               📦 कुल सप्लाई: <b>${r.total_kg} kg (${r.bags_eq} बैग)</b> • 🎟️ कुल कूपन: <b>${r.earned}</b> • 🎯 अगला कूपन: <b>${r.need_kg} kg (लगभग ${bagsNeeded} बैग)</b>
             </div>
@@ -6464,25 +6940,24 @@
       if (statF === 'WINNERS' && r.prizes.length === 0) return false;
       if (statF === 'NO_AREA' && r.area) return false;
 
-      if (q) {
-        const qCleanNum = q.replace(/^#/, '');
-        const accMatch = r.acc_no > 0 && (String(r.acc_no) === qCleanNum || (`#${r.acc_no}`) === q);
-        const cupMatch = r.coupons.some(c => c.coupon_code.toLowerCase().includes(q));
-        if (!accMatch && !r.name.toLowerCase().includes(q) && !r.area.toLowerCase().includes(q) && !(r.phone||'').includes(q) && !cupMatch) return false;
-      }
+      if (q && !matchesPartySearchQuery(r, q)) return false;
       return true;
     });
 
     const sortMode = getActiveLedgerSortMode();
-    const sortSel = document.getElementById('homeSortOrder');
-    if (sortSel && sortSel.value !== sortMode) sortSel.value = sortMode;
-
+    syncAllSortPillsUI(sortMode);
     if (sortMode === 'NAME_AZ') {
       list.sort((a, b) => a.name.localeCompare(b.name));
     } else if (sortMode === 'KG_DESC') {
       list.sort((a, b) => b.total_kg - a.total_kg || comparePartiesByAccountOrder(a, b));
     } else {
       list.sort(comparePartiesByAccountOrder);
+    }
+
+    const cntLine = document.getElementById('ledgerVisibleCountLine');
+    if (cntLine) {
+      const sortLbl = sortMode === 'NAME_AZ' ? '🔤 नाम अनुसार (A–Z)' : sortMode === 'KG_DESC' ? '🏆 सबसे ज़्यादा माल अनुसार' : '🔢 खाता नंबर अनुसार';
+      cntLine.innerHTML = `<span>📋 दिख रहे खाते: <b>${list.length}</b> / ${totalShops}</span><span style="color:#0f766e;">क्रम: ${sortLbl}</span>`;
     }
 
     const box = document.getElementById('homeRetailerList');
@@ -6503,10 +6978,10 @@
             ${hasAcc ? `<span style="font-size:10px;opacity:0.75;line-height:1;">खाता</span><span style="font-size:14px;font-weight:900;line-height:1.1;">#${r.acc_no}</span>` : esc(shopInitials(r.name))}
           </div>
           <div class="party-info">
-            <div class="party-title">${esc(r.name)}</div>
+            <div class="party-bilingual-wrap">${renderBilingualNameHtml(r, 'ledger')}</div>
             <div class="party-sub">
-              ${r.area ? `<span class="badge b-area">📍 ${esc(r.area)}</span>` : ''}
-              <span>${esc(lastInfo)}</span>
+              ${renderSmallAreaHtml(r.area)}
+              <span style="font-size:11px;color:#64748b;">${esc(lastInfo)}</span>
               ${r.issued > 0 ? `<span class="badge b-navy">🎟️ ${r.issued} कूपन</span>` : (r.earned > 0 ? `<span class="badge b-teal">🎯 ${r.earned} अर्जित</span>` : '')}
               ${r.bonus_earned > 0 ? `<span class="badge b-green">🎁 +${r.bonus_earned} फ्री</span>` : ''}
               ${r.pending > 0 ? `<span class="badge b-amber">⏳ ${r.pending} बाकी</span>` : ''}
@@ -6537,9 +7012,9 @@
       document.getElementById('khataFilterBar').style.display = 'none';
     }
 
+    if (!preserveView) toggleInKhataSearchDrawer(false);
     const sw = document.getElementById('khataQuickSwitch');
-    sw.innerHTML = [...STATE.summaryRows]
-      .sort(comparePartiesByAccountOrder)
+    sw.innerHTML = sortPartyRowsByMode(STATE.summaryRows)
       .map(x => `<option value="${x.id}" ${x.id === retailerId ? 'selected' : ''}>${x.acc_no > 0 ? '#' + x.acc_no + ' - ' : ''}${esc(x.name)}</option>`)
       .join('');
 
@@ -6548,9 +7023,10 @@
       accBadge.textContent = r.acc_no > 0 ? `खाता #${r.acc_no}` : `ID #${r.id}`;
       accBadge.onclick = () => openEditRetailer(r.id);
     }
-    document.getElementById('khataShopName').textContent = r.name;
-    document.getElementById('khataShopMeta').textContent =
-      [r.area ? `📍 ${r.area}` : 'एरिया सेट नहीं', r.phone ? `📞 ${r.phone}` : ''].filter(Boolean).join('  •  ');
+    document.getElementById('khataShopName').innerHTML = renderBilingualNameHtml(r, 'khata-hdr');
+    const areaHiTxt = r.area ? `${autoTransliterateToHindi(r.area)} (${r.area})` : '';
+    document.getElementById('khataShopMeta').innerHTML =
+      [areaHiTxt ? `<span class="kh-area-mini">📍 ${esc(areaHiTxt)}</span>` : '', r.phone ? `<span>📞 ${esc(r.phone)}</span>` : ''].filter(Boolean).join(' &nbsp;•&nbsp; ');
     if (!preserveView) {
       resetInlineKhataEntryForm();
     } else if (!document.getElementById('khInDate').value) {
@@ -7001,13 +7477,16 @@
   document.addEventListener('click', (ev) => {
     const wrap = document.getElementById('retDropdownWrap');
     if (wrap && !wrap.contains(ev.target)) closeRetailerDropdown();
+    const tkf = document.querySelector('.top-khata-finder-card');
+    const tdd = document.getElementById('topQuickSearchDropdown');
+    if (tkf && tdd && !tkf.contains(ev.target)) tdd.style.display = 'none';
   });
 
   function renderRetailerDropdownList() {
     const q = (document.getElementById('retDdSearchInp')?.value || '').trim().toLowerCase();
     const qNum = q.replace(/^#/, '');
     const sorted = [...STATE.summaryRows].sort(comparePartiesByAccountOrder);
-    const matches = sorted.filter(r => !q || (r.acc_no > 0 && String(r.acc_no) === qNum) || r.name.toLowerCase().includes(q) || r.area.toLowerCase().includes(q));
+    const matches = sorted.filter(r => matchesPartySearchQuery(r, q));
 
     const listEl = document.getElementById('retDdList');
     if (!listEl) return;
@@ -7024,8 +7503,8 @@
     listEl.innerHTML = matches.map(r => `
       <div class="dd-item" onclick="selectRetailerFromDropdown('${esc(r.name)}', '${esc(r.area || '')}')">
         <div>
-          <div class="dd-item-name">${r.acc_no > 0 ? `<span class="badge b-navy" style="margin-right:5px;">#${r.acc_no}</span>` : '🏪 '}${esc(r.name)}</div>
-          <div class="dd-item-sub">${r.area ? `📍 ${esc(r.area)}` : 'Area not set'} • Coupons: ${r.issued}/${r.earned}</div>
+          <div class="dd-item-name">${r.acc_no > 0 ? `<span class="badge b-navy" style="margin-right:5px;">#${r.acc_no}</span>` : '🏪 '}${renderBilingualNameHtml(r, 'compact')}</div>
+          <div class="dd-item-sub">${renderSmallAreaHtml(r.area)} ${r.area ? ' • ' : ''}कूपन: ${r.issued}/${r.earned}</div>
         </div>
         <div class="dd-item-kg">${r.total_kg} kg<br/><span style="font-size:10px;color:#64748b;">${r.bags_eq} Bags</span></div>
       </div>
@@ -7044,8 +7523,10 @@
 
   function selectRetailerFromDropdown(name, area) {
     document.getElementById('delShopInp').value = name;
+    const matchedObj = STATE.summaryRows.find(x => x.name.toUpperCase() === String(name || '').toUpperCase()) || name;
+    const bi = getBilingualPartyNames(matchedObj);
     const lbl = document.getElementById('retDdLabel');
-    lbl.textContent = `🏪 ${name}`;
+    lbl.textContent = `🏪 ${bi.hi} (${bi.en})`;
     lbl.classList.remove('placeholder');
     document.getElementById('delAreaInp').value = area || guessAreaClient(name) || '';
     closeRetailerDropdown();
@@ -7281,8 +7762,8 @@
         <div class="ret-top">
           <div>
             <div class="ret-name">
-              ${isLast ? `<span class="b-latest" style="margin-right:5px;">🟢 LAST ENTRY</span>` : ''}
-              ${esc(r?.name || 'Unknown')}
+              ${isLast ? `<span class="b-latest" style="margin-right:5px;">🟢 ताज़ा एंट्री</span>` : ''}
+              ${r ? renderBilingualNameHtml(r, 'compact') : 'Unknown'}
             </div>
             <div class="ret-meta">
               <span class="badge b-gray">📅 ${fmtDate(d.entry_date)}</span>
@@ -7366,7 +7847,7 @@
           <div class="ret-top">
             <div style="min-width:0;flex:1;">
               <div class="ret-name" onclick="openRetailerKhata(${r.id})" style="cursor:pointer;">
-                ${esc(r.name)} ${r.area ? `<span class="badge b-area">📍 ${esc(r.area)}</span>` : ''}
+                ${renderBilingualNameHtml(r, 'compact')} ${renderSmallAreaHtml(r.area)}
               </div>
               <div class="ret-meta">
                 <span>Supply: <b>${r.total_kg} kg</b></span> •
@@ -8059,8 +8540,8 @@
           <div>
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
               <span class="badge b-navy" style="font-size:13px;">#${esc(c.coupon_code)}</span>
-              <span class="ret-name" onclick="openRetailerKhata(${c.retailer_id})" style="cursor:pointer;">${esc(r?.name || '-')}</span>
-              ${r?.area ? `<span class="badge b-area">📍 ${esc(r.area)}</span>` : ''}
+              <span class="ret-name" onclick="openRetailerKhata(${c.retailer_id})" style="cursor:pointer;">${r ? renderBilingualNameHtml(r, 'compact') : '-'}</span>
+              ${renderSmallAreaHtml(r?.area)}
             </div>
             <div style="margin-top:6px;">
               ${hasPrize
@@ -8168,10 +8649,25 @@
     return maxNo + 1;
   }
 
+  function syncModalHindiFromEnglish(forceReset = false) {
+    const enVal = (document.getElementById('modRetName')?.value || '').trim();
+    const hiInp = document.getElementById('modRetNameHi');
+    if (!hiInp) return;
+    if (forceReset) hiInp.dataset.manual = '';
+    if (hiInp.dataset.manual === '1' && !forceReset) return;
+    hiInp.value = enVal ? autoTransliterateToHindi(enVal) : '';
+  }
+
+  function onModalEnNameInput() {
+    syncModalHindiFromEnglish(false);
+  }
+
   function openRetailerModal() {
     document.getElementById('modRetId').value = '';
     document.getElementById('modRetAccNo').value = getNextSuggestedAccNo();
     document.getElementById('modRetName').value = '';
+    const hiInp = document.getElementById('modRetNameHi');
+    if (hiInp) { hiInp.value = ''; hiInp.dataset.manual = ''; }
     document.getElementById('modRetArea').value = '';
     document.getElementById('modRetPhone').value = '';
     document.getElementById('liveDupWarning').style.display = 'none';
@@ -8186,10 +8682,16 @@
     document.getElementById('modRetId').value = r.id;
     document.getElementById('modRetAccNo').value = (Number(r.acc_no) > 0) ? Number(r.acc_no) : '';
     document.getElementById('modRetName').value = r.name;
+    const hiInp = document.getElementById('modRetNameHi');
+    if (hiInp) {
+      const bi = getBilingualPartyNames(r);
+      hiInp.value = r.name_hi || bi.hi || '';
+      hiInp.dataset.manual = r.name_hi ? '1' : '';
+    }
     document.getElementById('modRetArea').value = r.area || '';
     document.getElementById('modRetPhone').value = r.phone || '';
     document.getElementById('liveDupWarning').style.display = 'none';
-    document.getElementById('retModalTitle').textContent = '✏️ खाता नंबर, नाम व एरिया सुधारें';
+    document.getElementById('retModalTitle').textContent = '✏️ खाता नं., हिंदी/अंग्रेज़ी नाम व एरिया सुधारें';
     document.getElementById('btnDelRetModal').style.display = 'inline-flex';
     openModal('retailerModal');
   }
@@ -8206,11 +8708,12 @@
     const accRaw = document.getElementById('modRetAccNo').value.trim();
     const acc_no = accRaw === '' ? (id ? 0 : getNextSuggestedAccNo()) : Math.max(0, parseInt(accRaw, 10) || 0);
     const name = document.getElementById('modRetName').value.trim().toUpperCase();
+    const name_hi = (document.getElementById('modRetNameHi')?.value || '').trim();
     const area = document.getElementById('modRetArea').value.trim().toUpperCase();
     const phone = document.getElementById('modRetPhone').value.trim();
     if (!name) return toast('कृपया पार्टी का नाम लिखें!', true);
     try {
-      await api('/api/retailers', 'POST', { id: id ? Number(id) : null, acc_no, name, area, phone });
+      await api('/api/retailers', 'POST', { id: id ? Number(id) : null, acc_no, name, name_hi, area, phone });
       closeModal('retailerModal');
       toast('✅ पार्टी खाता सेव हो गया!');
       await refreshAll();
@@ -12532,7 +13035,7 @@
             </div>
 
             <div class="corp-winner-firm-name">
-              ${esc(summaryR ? summaryR.name : 'AUTHORIZED PARTNER')}
+              ${summaryR ? `${esc(getBilingualPartyNames(summaryR).hi)}<div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(16px,2.2vw,25px);font-weight:800;color:#fde68a;-webkit-text-fill-color:#fde68a;letter-spacing:1.2px;margin-top:4px;">${esc(getBilingualPartyNames(summaryR).en)}</div>` : 'AUTHORIZED PARTNER'}
             </div>
 
             <div class="corp-meta-row">
@@ -12774,8 +13277,10 @@
   // ==================== v17.0 PASSBOOK PRODUCT HIGHLIGHTS PATTI & DIRECT CLOUD MP4 VIDEO AD ENGINE ====================
   let DRAFT_PAD_POSTER_DATA = '';
   let DRAFT_DRAW_PAMPHLET_DATA = '';
+  let DRAFT_DRAW_PAMPHLET_HD_B64 = '';
+  let DRAFT_DRAW_PAMPHLET_CLEARED = false;
 
-  async function compressHighResPamphletPhoto(file, maxDim = 1080) {
+  async function compressHighResPamphletPhoto(file, maxDim = 1080, maxBytes = 86000) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = (e) => {
@@ -12792,10 +13297,10 @@
           ctx.fillStyle = '#ffffff';
           ctx.fillRect(0, 0, w, h);
           ctx.drawImage(img, 0, 0, w, h);
-          let q = 0.8;
+          let q = maxBytes > 200000 ? 0.9 : 0.8;
           let out = canvas.toDataURL('image/webp', q);
           if (!out.startsWith('data:image/webp')) out = canvas.toDataURL('image/jpeg', q);
-          while (out.length > 86000 && q > 0.48) {
+          while (out.length > maxBytes && q > 0.48) {
             q -= 0.08;
             out = out.startsWith('data:image/webp') ? canvas.toDataURL('image/webp', q) : canvas.toDataURL('image/jpeg', q);
           }
@@ -12809,13 +13314,21 @@
     });
   }
 
+  function getEffectiveDrawPamphletSrc() {
+    const s = STATE.settings || {};
+    if (s.draw_pamphlet_hd_url && String(s.draw_pamphlet_hd_url).trim()) return String(s.draw_pamphlet_hd_url).trim();
+    if (s.draw_pamphlet_pic && String(s.draw_pamphlet_pic).startsWith('data:image/')) return s.draw_pamphlet_pic;
+    return '';
+  }
+
   function renderAdminPamphletPreview() {
     const wrap = document.getElementById('drawPamphletPreviewWrap');
     const img = document.getElementById('drawPamphletPreviewImg');
     const clr = document.getElementById('btnClearPamphlet');
     if (!wrap || !img || !clr) return;
-    if (DRAFT_DRAW_PAMPHLET_DATA && DRAFT_DRAW_PAMPHLET_DATA.startsWith('data:image/')) {
-      img.src = DRAFT_DRAW_PAMPHLET_DATA;
+    const previewSrc = DRAFT_DRAW_PAMPHLET_DATA || (!DRAFT_DRAW_PAMPHLET_CLEARED ? (STATE.settings?.draw_pamphlet_hd_url || '') : '');
+    if (previewSrc) {
+      img.src = previewSrc;
       wrap.style.display = 'block';
       clr.style.display = 'inline-flex';
     } else {
@@ -12828,24 +13341,189 @@
     const file = ev.target.files[0];
     ev.target.value = '';
     if (!file) return;
-    DRAFT_DRAW_PAMPHLET_DATA = await compressHighResPamphletPhoto(file, 1080);
+    DRAFT_DRAW_PAMPHLET_CLEARED = false;
+    // 1. Fast inline preview (~75KB) + 2. Ultra-HD 2000px zoomable master (~400KB-1.2MB) for razor-sharp 10x zoom!
+    DRAFT_DRAW_PAMPHLET_DATA = await compressHighResPamphletPhoto(file, 1100, 86000);
+    const hdDataUrl = await compressHighResPamphletPhoto(file, 2000, 1400000);
+    DRAFT_DRAW_PAMPHLET_HD_B64 = hdDataUrl;
     renderAdminPamphletPreview();
-    toast('🖼️ इनाम योजना पोस्टर तैयार है — नीचे सेव बटन दबाएँ!');
+    toast('🖼️ फुल-HD इनाम पोस्टर तैयार है — नीचे सेव बटन दबाएँ!');
   }
 
   function clearDrawPamphletPic() {
     DRAFT_DRAW_PAMPHLET_DATA = '';
+    DRAFT_DRAW_PAMPHLET_HD_B64 = '';
+    DRAFT_DRAW_PAMPHLET_CLEARED = true;
     renderAdminPamphletPreview();
   }
 
+  // ==================== INTERACTIVE UNLIMITED PINCH-ZOOM & PAN POSTER ENGINE (1x to 10x / 1000%) ====================
+  let PZ_STATE = { scale: 1, tx: 0, ty: 0, dragging: false, startX: 0, startY: 0, pinchDist: 0, pinchStartScale: 1, pinchMidX: 0, pinchMidY: 0, lastTap: 0, bound: false };
+
+  function applyPosterZoomTransform() {
+    const img = document.getElementById('pubPamphletZoomImg');
+    const slider = document.getElementById('pzZoomSlider');
+    const badge = document.getElementById('pzZoomPctBadge');
+    if (!img) return;
+    if (PZ_STATE.scale <= 1.01) {
+      PZ_STATE.scale = 1;
+      PZ_STATE.tx = 0;
+      PZ_STATE.ty = 0;
+    }
+    img.style.transform = `translate3d(${PZ_STATE.tx}px, ${PZ_STATE.ty}px, 0) scale(${PZ_STATE.scale})`;
+    const pct = Math.round(PZ_STATE.scale * 100);
+    if (slider) slider.value = String(Math.min(1000, Math.max(100, pct)));
+    if (badge) badge.textContent = pct + '%';
+  }
+
+  function resetPosterZoomView() {
+    PZ_STATE.scale = 1;
+    PZ_STATE.tx = 0;
+    PZ_STATE.ty = 0;
+    applyPosterZoomTransform();
+  }
+
+  function setPosterZoomPct(pctVal) {
+    const nextScale = Math.min(10, Math.max(1, Number(pctVal) / 100));
+    const ratio = nextScale / (PZ_STATE.scale || 1);
+    PZ_STATE.tx *= ratio;
+    PZ_STATE.ty *= ratio;
+    PZ_STATE.scale = nextScale;
+    applyPosterZoomTransform();
+  }
+
+  function stepPosterZoom(delta) {
+    const nextScale = Math.min(10, Math.max(1, Math.round((PZ_STATE.scale + delta) * 100) / 100));
+    const ratio = nextScale / (PZ_STATE.scale || 1);
+    PZ_STATE.tx *= ratio;
+    PZ_STATE.ty *= ratio;
+    PZ_STATE.scale = nextScale;
+    applyPosterZoomTransform();
+  }
+
+  function initPosterZoomGesturesOnce() {
+    if (PZ_STATE.bound) return;
+    const vp = document.getElementById('pzViewport');
+    if (!vp) return;
+    PZ_STATE.bound = true;
+
+    const getTouchDist = (t1, t2) => Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+
+    vp.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 2) {
+        e.preventDefault();
+        PZ_STATE.dragging = false;
+        PZ_STATE.pinchDist = getTouchDist(e.touches[0], e.touches[1]);
+        PZ_STATE.pinchStartScale = PZ_STATE.scale;
+        const rect = vp.getBoundingClientRect();
+        PZ_STATE.pinchMidX = ((e.touches[0].clientX + e.touches[1].clientX) / 2) - (rect.left + rect.width / 2);
+        PZ_STATE.pinchMidY = ((e.touches[0].clientY + e.touches[1].clientY) / 2) - (rect.top + rect.height / 2);
+      } else if (e.touches.length === 1) {
+        const now = Date.now();
+        if (now - PZ_STATE.lastTap < 280) {
+          e.preventDefault();
+          // Smooth Double-Tap Zoom cycle: 1x -> 2.5x -> 5x -> 1x
+          const rect = vp.getBoundingClientRect();
+          const tapX = e.touches[0].clientX - (rect.left + rect.width / 2);
+          const tapY = e.touches[0].clientY - (rect.top + rect.height / 2);
+          if (PZ_STATE.scale < 2.2) {
+            PZ_STATE.scale = 2.6;
+            PZ_STATE.tx = -tapX * 1.4;
+            PZ_STATE.ty = -tapY * 1.4;
+          } else if (PZ_STATE.scale < 4.5) {
+            PZ_STATE.scale = 5.0;
+            PZ_STATE.tx = -tapX * 2.5;
+            PZ_STATE.ty = -tapY * 2.5;
+          } else {
+            resetPosterZoomView();
+          }
+          applyPosterZoomTransform();
+          PZ_STATE.lastTap = 0;
+          return;
+        }
+        PZ_STATE.lastTap = now;
+        PZ_STATE.dragging = true;
+        PZ_STATE.startX = e.touches[0].clientX - PZ_STATE.tx;
+        PZ_STATE.startY = e.touches[0].clientY - PZ_STATE.ty;
+      }
+    }, { passive: false });
+
+    vp.addEventListener('touchmove', (e) => {
+      if (e.touches.length === 2 && PZ_STATE.pinchDist > 0) {
+        e.preventDefault();
+        const newDist = getTouchDist(e.touches[0], e.touches[1]);
+        const nextScale = Math.min(10, Math.max(1, PZ_STATE.pinchStartScale * (newDist / PZ_STATE.pinchDist)));
+        const ratio = nextScale / (PZ_STATE.scale || 1);
+        PZ_STATE.tx = PZ_STATE.pinchMidX - (PZ_STATE.pinchMidX - PZ_STATE.tx) * ratio;
+        PZ_STATE.ty = PZ_STATE.pinchMidY - (PZ_STATE.pinchMidY - PZ_STATE.ty) * ratio;
+        PZ_STATE.scale = nextScale;
+        applyPosterZoomTransform();
+      } else if (e.touches.length === 1 && PZ_STATE.dragging && PZ_STATE.scale > 1) {
+        e.preventDefault();
+        PZ_STATE.tx = e.touches[0].clientX - PZ_STATE.startX;
+        PZ_STATE.ty = e.touches[0].clientY - PZ_STATE.startY;
+        applyPosterZoomTransform();
+      }
+    }, { passive: false });
+
+    vp.addEventListener('touchend', (e) => {
+      if (e.touches.length < 2) PZ_STATE.pinchDist = 0;
+      if (e.touches.length === 1) {
+        PZ_STATE.dragging = true;
+        PZ_STATE.startX = e.touches[0].clientX - PZ_STATE.tx;
+        PZ_STATE.startY = e.touches[0].clientY - PZ_STATE.ty;
+      } else if (e.touches.length === 0) {
+        PZ_STATE.dragging = false;
+      }
+    });
+
+    // Desktop Mouse Wheel + Drag Support
+    vp.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.18 : 0.85;
+      const nextScale = Math.min(10, Math.max(1, PZ_STATE.scale * factor));
+      const rect = vp.getBoundingClientRect();
+      const mx = e.clientX - (rect.left + rect.width / 2);
+      const my = e.clientY - (rect.top + rect.height / 2);
+      const ratio = nextScale / (PZ_STATE.scale || 1);
+      PZ_STATE.tx = mx - (mx - PZ_STATE.tx) * ratio;
+      PZ_STATE.ty = my - (my - PZ_STATE.ty) * ratio;
+      PZ_STATE.scale = nextScale;
+      applyPosterZoomTransform();
+    }, { passive: false });
+
+    vp.addEventListener('mousedown', (e) => {
+      if (PZ_STATE.scale <= 1) return;
+      e.preventDefault();
+      PZ_STATE.dragging = true;
+      PZ_STATE.startX = e.clientX - PZ_STATE.tx;
+      PZ_STATE.startY = e.clientY - PZ_STATE.ty;
+      vp.style.cursor = 'grabbing';
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!PZ_STATE.dragging) return;
+      const lb = document.getElementById('pubPamphletLightbox');
+      if (!lb || lb.style.display === 'none') return;
+      PZ_STATE.tx = e.clientX - PZ_STATE.startX;
+      PZ_STATE.ty = e.clientY - PZ_STATE.startY;
+      applyPosterZoomTransform();
+    });
+    window.addEventListener('mouseup', () => {
+      PZ_STATE.dragging = false;
+      if (vp) vp.style.cursor = 'grab';
+    });
+  }
+
   function openPamphletZoomModal() {
-    const pic = STATE.settings?.draw_pamphlet_pic || '';
+    const pic = getEffectiveDrawPamphletSrc();
     if (!pic) return;
     const lb = document.getElementById('pubPamphletLightbox');
     const zImg = document.getElementById('pubPamphletZoomImg');
     if (lb && zImg) {
       zImg.src = pic;
       lb.style.display = 'flex';
+      initPosterZoomGesturesOnce();
+      resetPosterZoomView();
     }
   }
 
@@ -12869,9 +13547,10 @@
     }
     const pCard = document.getElementById('pubDrawPamphletCard');
     const pImg = document.getElementById('pubDrawPamphletImg');
+    const effPic = getEffectiveDrawPamphletSrc();
     if (pCard && pImg) {
-      if (s.draw_pamphlet_pic && String(s.draw_pamphlet_pic).startsWith('data:image/')) {
-        pImg.src = s.draw_pamphlet_pic;
+      if (effPic) {
+        if (pImg.getAttribute('src') !== effPic) pImg.src = effPic;
         pCard.style.display = 'block';
       } else {
         pCard.style.display = 'none';
@@ -13197,6 +13876,8 @@
 
     DRAFT_PAD_POSTER_DATA = s.passbook_ad_poster_pic || '';
     DRAFT_DRAW_PAMPHLET_DATA = s.draw_pamphlet_pic || '';
+    DRAFT_DRAW_PAMPHLET_HD_B64 = '';
+    DRAFT_DRAW_PAMPHLET_CLEARED = false;
     const hingInp = document.getElementById('padHingSchemeInp');
     if (hingInp) hingInp.value = s.hing_scheme_highlight || 'नुखरा हींग के 21 डिब्बे खरीदें और 1 लकी कूपन पाएँ!';
     renderAdminPamphletPreview();
@@ -13300,7 +13981,34 @@
         passbook_ad_poster_pic: posterPic,
         hing_scheme_highlight: hingHighlight
       });
-      await api('/api/settings', 'POST', { draw_pamphlet_pic: pamphletPic });
+      if (DRAFT_DRAW_PAMPHLET_CLEARED) {
+        try { await api('/api/media/delete', 'POST', { media_key: 'draw_pamphlet_hd' }); } catch (e) {}
+        await api('/api/settings', 'POST', { draw_pamphlet_pic: '', draw_pamphlet_hd_url: '' });
+        STATE.settings.draw_pamphlet_hd_url = '';
+      } else {
+        await api('/api/settings', 'POST', { draw_pamphlet_pic: pamphletPic });
+        if (DRAFT_DRAW_PAMPHLET_HD_B64 && DRAFT_DRAW_PAMPHLET_HD_B64.includes(',')) {
+          const commaIdx = DRAFT_DRAW_PAMPHLET_HD_B64.indexOf(',');
+          const hdr = DRAFT_DRAW_PAMPHLET_HD_B64.slice(0, commaIdx);
+          const mime = (hdr.match(/data:([^;]+)/) || [])[1] || 'image/jpeg';
+          const rawB64 = DRAFT_DRAW_PAMPHLET_HD_B64.slice(commaIdx + 1);
+          const cSize = 65000;
+          const tChunks = Math.ceil(rawB64.length / cSize);
+          try { await api('/api/media/delete', 'POST', { media_key: 'draw_pamphlet_hd' }); } catch (e) {}
+          for (let ci = 0; ci < tChunks; ci++) {
+            await api('/api/media/upload-chunk', 'POST', {
+              media_key: 'draw_pamphlet_hd',
+              chunk_idx: ci,
+              total_chunks: tChunks,
+              mime_type: mime,
+              data_b64: rawB64.slice(ci * cSize, (ci + 1) * cSize)
+            });
+          }
+          const hdUrl = `/api/media/stream?key=draw_pamphlet_hd&v=${Date.now()}`;
+          await api('/api/settings', 'POST', { draw_pamphlet_hd_url: hdUrl });
+          STATE.settings.draw_pamphlet_hd_url = hdUrl;
+        }
+      }
       renderPublicHingAndPamphletHighlights();
       renderPassbookProductHighlightsPatti();
       closeModal('passbookAdStudioModal');
@@ -13786,8 +14494,8 @@
                   <span class="vip-pb-verified">✓ सत्यापित व्यापारिक खाता</span>
                   ${Number(r.acc_no) > 0 ? `<span style="background:rgba(253,224,71,0.2);border:1px solid rgba(253,224,71,0.55);color:#fde047;font-size:10.5px;font-weight:900;padding:2px 9px;border-radius:999px;">खाता #${r.acc_no}</span>` : ''}
                 </div>
-                <div class="vip-pb-firm">${esc(r.name)}</div>
-                <div style="font-size:12px;color:#cbd5e1;font-weight:700;margin-top:4px;">📍 क्षेत्र: ${esc(r.area || 'कैलारस')}</div>
+                <div class="vip-pb-firm">${renderBilingualNameHtml(r, 'vip')}</div>
+                <div class="vip-area-mini-line">📍 ${esc(r.area ? (autoTransliterateToHindi(r.area) + ' • ' + r.area) : 'कैलारस • KAILARAS')}</div>
               </div>
               <div class="vip-pb-vol-box">
                 <div style="font-size:9.5px;font-weight:800;color:#fde047;letter-spacing:0.6px;">कुल प्राप्त सप्लाई</div>
@@ -13990,7 +14698,7 @@
       if (decodedTok && decodedTok.name) {
         const box = document.getElementById('pubResultsBox');
         if (box) {
-          box.innerHTML = `<div class="vip-pb-shell"><div class="vip-pb-hero"><span class="vip-pb-verified">✓ सत्यापित व्यापारिक खाता</span><div class="vip-pb-firm">${esc(decodedTok.name)}</div><div style="font-size:12px;color:#cbd5e1;margin-top:6px;">⚡ लाइव खाता लोड हो रहा है...</div></div></div>`;
+          box.innerHTML = `<div class="vip-pb-shell"><div class="vip-pb-hero"><span class="vip-pb-verified">✓ सत्यापित व्यापारिक खाता</span><div class="vip-pb-firm">${renderBilingualNameHtml(decodedTok.name, 'vip')}</div><div style="font-size:12px;color:#cbd5e1;margin-top:6px;">⚡ लाइव खाता लोड हो रहा है...</div></div></div>`;
         }
       }
 
@@ -14533,6 +15241,251 @@
       border: 1.5px solid #e2e8f0 !important;
       box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06) !important;
     }
+  
+    /* ==================== v35.0 TOP KHATA FINDER & 1-TAP SORT PILLS ==================== */
+    .top-khata-finder-card {
+      background: #ffffff;
+      border: 2px solid #0f766e;
+      border-radius: 16px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.09);
+      position: relative;
+      z-index: 35;
+    }
+    .tkf-search-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 4px 10px;
+    }
+    .tkf-search-row:focus-within {
+      background: #ffffff;
+      border-color: #0f766e;
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+    .tkf-search-ico {
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .tkf-search-row input {
+      border: none !important;
+      background: transparent !important;
+      padding: 8px 4px !important;
+      font-size: 14px !important;
+      font-weight: 800 !important;
+      box-shadow: none !important;
+      flex: 1;
+    }
+    .tkf-clear-btn {
+      border: none;
+      background: #fee2e2;
+      color: #dc2626;
+      font-size: 11.5px;
+      font-weight: 900;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .tkf-live-results {
+      margin-top: 8px;
+      max-height: 290px;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 1.5px solid #0f766e;
+      border-radius: 12px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.18);
+    }
+    .tkf-res-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-bottom: 1px solid #f1f5f9;
+      cursor: pointer;
+    }
+    .tkf-res-item:last-child { border-bottom: none; }
+    .tkf-res-item:hover, .tkf-res-item:active { background: #ecfdf5; }
+    .tkf-acc-tag {
+      background: #ecfdf5;
+      color: #0f766e;
+      border: 1px solid #99f6e4;
+      font-size: 11.5px;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 7px;
+      flex-shrink: 0;
+    }
+
+    .khata-sort-pills-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 9px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 1px;
+    }
+    .khata-sort-pills-row::-webkit-scrollbar { display: none; }
+    .ksort-lbl {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #64748b;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ksort-pill {
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.14s ease;
+    }
+    .ksort-pill.active {
+      background: #0f766e;
+      border-color: #0f766e;
+      color: #ffffff;
+      box-shadow: 0 3px 8px rgba(15, 118, 110, 0.24);
+    }
+
+  
+    /* ==================== v36.0 BIG CLEAR BILINGUAL (HINDI + ENGLISH) PARTY NAME & SMALL SUBTLE AREA ==================== */
+    .party-row {
+      align-items: flex-start !important;
+      padding: 13px 14px !important;
+    }
+    .party-left {
+      align-items: flex-start !important;
+    }
+    .party-bilingual-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    /* Big, Extra-Bold, Full-Width Hindi Name (Never cut off with ellipsis!) */
+    .p-name-hi {
+      font-size: 17.5px;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      word-break: break-word;
+    }
+    /* Clean, Bold, Uppercase English Name right underneath */
+    .p-name-en {
+      font-size: 13px;
+      font-weight: 800;
+      color: #1e40af;
+      line-height: 1.22;
+      letter-spacing: 0.45px;
+      text-transform: uppercase;
+      word-break: break-word;
+    }
+    @media (min-width: 640px) {
+      .p-name-hi { font-size: 18.5px; }
+      .p-name-en { font-size: 13.8px; }
+    }
+
+    /* Compact Bilingual Inline (Dropdowns, Coupons, Logs, Winners) */
+    .bi-compact-hi {
+      font-size: 15px;
+      font-weight: 900;
+      color: #0f172a;
+    }
+    .bi-compact-en {
+      font-size: 12px;
+      font-weight: 800;
+      color: #1e40af;
+      letter-spacing: 0.35px;
+      text-transform: uppercase;
+    }
+
+    /* Individual Party Khata Topbar Bilingual Header */
+    .kh-hdr-hi {
+      font-size: 17px;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.22;
+      word-break: break-word;
+    }
+    .kh-hdr-en {
+      font-size: 12px;
+      font-weight: 800;
+      color: #fde047;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-top: 1px;
+      word-break: break-word;
+    }
+    .kh-area-mini {
+      font-size: 9.8px;
+      font-weight: 700;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    /* Vyapari Digital Passbook Hero Bilingual Firm Name */
+    .vip-pb-firm {
+      margin-top: 8px !important;
+    }
+    .vip-firm-hi {
+      font-size: clamp(22px, 5.6vw, 27px);
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.22;
+      word-break: break-word;
+    }
+    .vip-firm-en {
+      font-size: clamp(14px, 3.6vw, 16.5px);
+      font-weight: 800;
+      color: #fde047;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-top: 3px;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+    .vip-area-mini-line {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 2px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.3px;
+    }
+
+    /* Small, Subtle, Compact Area Tag everywhere (Area ko chhote se mein!) */
+    .area-mini-tag,
+    .badge.b-area {
+      font-size: 9.5px !important;
+      font-weight: 700 !important;
+      color: #64748b !important;
+      background: #f8fafc !important;
+      border: 1px solid #e2e8f0 !important;
+      padding: 1px 6px !important;
+      border-radius: 5px !important;
+      letter-spacing: 0.2px;
+      line-height: 1.35;
+    }
+
   </style>
   <script>
   (function() {

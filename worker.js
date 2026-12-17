@@ -1,4 +1,4 @@
-// Aryush Foods — Mega Alto Lucky Draw & Live Digital Passbook Worker (v32.0 Pure Hindi & Fast Direct Video Upload)
+// Aryush Foods — Mega Alto Lucky Draw & Live Digital Passbook Worker (v36.0 Big Bilingual Hindi+English Party UI)
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
@@ -82,7 +82,7 @@ async function ensureTables(db) {
   if (TABLES_ENSURED) return;
   await db.batch([
     db.prepare(`CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, val TEXT)`),
-    db.prepare(`CREATE TABLE IF NOT EXISTS retailers (id INTEGER PRIMARY KEY AUTOINCREMENT, acc_no INTEGER DEFAULT 0, name TEXT NOT NULL UNIQUE, area TEXT DEFAULT '', phone TEXT DEFAULT '', created_at TEXT DEFAULT CURRENT_TIMESTAMP)`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS retailers (id INTEGER PRIMARY KEY AUTOINCREMENT, acc_no INTEGER DEFAULT 0, name TEXT NOT NULL UNIQUE, name_hi TEXT DEFAULT '', area TEXT DEFAULT '', phone TEXT DEFAULT '', created_at TEXT DEFAULT CURRENT_TIMESTAMP)`),
     db.prepare(`CREATE TABLE IF NOT EXISTS deliveries (id INTEGER PRIMARY KEY AUTOINCREMENT, dl_code TEXT DEFAULT '', entry_date TEXT NOT NULL, retailer_id INTEGER NOT NULL, bags REAL DEFAULT 0, loose_kg REAL DEFAULT 0, total_kg REAL NOT NULL, remarks TEXT DEFAULT '', created_at TEXT DEFAULT CURRENT_TIMESTAMP)`),
     db.prepare(`CREATE TABLE IF NOT EXISTS coupons (id INTEGER PRIMARY KEY AUTOINCREMENT, coupon_num INTEGER NOT NULL UNIQUE, coupon_code TEXT NOT NULL, retailer_id INTEGER NOT NULL, issue_date TEXT NOT NULL, prize_rank INTEGER DEFAULT 999, prize_title TEXT DEFAULT '', prize_status TEXT DEFAULT 'NONE', draw_date TEXT DEFAULT '', handover_proof TEXT DEFAULT '', handover_note TEXT DEFAULT '')`),
     db.prepare(`CREATE TABLE IF NOT EXISTS segments (id INTEGER PRIMARY KEY AUTOINCREMENT, rank INTEGER NOT NULL, title TEXT NOT NULL, target_qty INTEGER NOT NULL DEFAULT 1, icon TEXT DEFAULT '🎁')`),
@@ -93,6 +93,9 @@ async function ensureTables(db) {
     const cols = (info.results || []).map(c => c.name);
     if (!cols.includes('acc_no')) {
       await db.prepare(`ALTER TABLE retailers ADD COLUMN acc_no INTEGER DEFAULT 0`).run();
+    }
+    if (!cols.includes('name_hi')) {
+      await db.prepare(`ALTER TABLE retailers ADD COLUMN name_hi TEXT DEFAULT ''`).run();
     }
   } catch (e) {}
   await seedOfficialSegmentsIfEmpty(db, false);
@@ -379,6 +382,10 @@ async function handleApiRequest(request, env, url) {
       const vidChunk = await db.prepare(`SELECT chunk_idx FROM media_chunks WHERE media_key = 'passbook_ad_video' LIMIT 1`).first();
       if (vidChunk) settings.passbook_ad_cloud_vid_url = '/api/media/stream?key=passbook_ad_video';
     }
+    if (!settings.draw_pamphlet_hd_url) {
+      const pChunk = await db.prepare(`SELECT chunk_idx FROM media_chunks WHERE media_key = 'draw_pamphlet_hd' LIMIT 1`).first();
+      if (pChunk) settings.draw_pamphlet_hd_url = '/api/media/stream?key=draw_pamphlet_hd';
+    }
     const segRes = await db.prepare(`SELECT * FROM segments ORDER BY rank ASC, id ASC`).all();
     const rid = Number(url.searchParams.get('id')) || 0;
     const q = String(url.searchParams.get('q') || '').trim().toUpperCase();
@@ -411,7 +418,7 @@ async function handleApiRequest(request, env, url) {
       const needKg = Math.round((cupKg - remKg) * 100) / 100;
 
       matches.push({
-        id: r.id, acc_no: r.acc_no || 0, name: r.name, area: r.area, total_kg: totalKg,
+        id: r.id, acc_no: r.acc_no || 0, name: r.name, name_hi: r.name_hi || '', area: r.area, total_kg: totalKg,
         bags_eq: Math.round((totalKg / bagKg) * 10) / 10,
         base_earned: baseEarned, bonus_earned: bonusEarned, earned: totalEarned,
         rem_kg: remKg, need_kg: needKg, pct: Math.min(100, Math.round((remKg / cupKg) * 100)),
@@ -480,6 +487,7 @@ async function handleApiRequest(request, env, url) {
   if (path === '/api/retailers' && method === 'POST') {
     const body = await request.json();
     const name = String(body.name || '').trim().toUpperCase();
+    const nameHi = String(body.name_hi || '').trim();
     const area = String(body.area || '').trim().toUpperCase();
     const phone = String(body.phone || '').trim();
     const hasAccField = body.acc_no !== undefined && body.acc_no !== null && String(body.acc_no).trim() !== '';
@@ -490,16 +498,16 @@ async function handleApiRequest(request, env, url) {
       const dup = await db.prepare(`SELECT id FROM retailers WHERE name = ? AND id != ?`).bind(name, Number(body.id)).first();
       if (dup) return jsonRes({ error: `"${name}" नाम की पार्टी पहले से मौजूद है। कृपया Merge Duplicates का उपयोग करें।` }, 400);
       if (accNo === null) {
-        await db.prepare(`UPDATE retailers SET name = ?, area = ?, phone = ? WHERE id = ?`).bind(name, area, phone, Number(body.id)).run();
+        await db.prepare(`UPDATE retailers SET name = ?, name_hi = ?, area = ?, phone = ? WHERE id = ?`).bind(name, nameHi, area, phone, Number(body.id)).run();
       } else {
-        await db.prepare(`UPDATE retailers SET acc_no = ?, name = ?, area = ?, phone = ? WHERE id = ?`).bind(accNo, name, area, phone, Number(body.id)).run();
+        await db.prepare(`UPDATE retailers SET acc_no = ?, name = ?, name_hi = ?, area = ?, phone = ? WHERE id = ?`).bind(accNo, name, nameHi, area, phone, Number(body.id)).run();
       }
     } else {
       if (!accNo || accNo <= 0) {
         const mx = await db.prepare(`SELECT COALESCE(MAX(acc_no), 0) AS m FROM retailers`).first();
         accNo = (Number(mx?.m) || 0) + 1;
       }
-      await db.prepare(`INSERT OR IGNORE INTO retailers (acc_no, name, area, phone) VALUES (?, ?, ?, ?)`).bind(accNo, name, area, phone).run();
+      await db.prepare(`INSERT OR IGNORE INTO retailers (acc_no, name, name_hi, area, phone) VALUES (?, ?, ?, ?, ?)`).bind(accNo, name, nameHi, area, phone).run();
     }
     return jsonRes({ ok: true, acc_no: accNo });
   }
@@ -800,7 +808,7 @@ async function handleApiRequest(request, env, url) {
       } else await seedOfficialSegmentsIfEmpty(db, true);
 
       for (let i = 0; i < (body.retailers || []).length; i += 50) {
-        await db.batch(body.retailers.slice(i, i + 50).map(r => db.prepare(`INSERT INTO retailers (id, acc_no, name, area, phone) VALUES (?, ?, ?, ?, ?)`).bind(r.id, Number(r.acc_no) || 0, String(r.name).toUpperCase(), String(r.area || '').toUpperCase(), r.phone || '')));
+        await db.batch(body.retailers.slice(i, i + 50).map(r => db.prepare(`INSERT INTO retailers (id, acc_no, name, name_hi, area, phone) VALUES (?, ?, ?, ?, ?, ?)`).bind(r.id, Number(r.acc_no) || 0, String(r.name).toUpperCase(), String(r.name_hi || ''), String(r.area || '').toUpperCase(), r.phone || '')));
       }
       for (let i = 0; i < (body.deliveries || []).length; i += 50) {
         await db.batch(body.deliveries.slice(i, i + 50).map(d => db.prepare(`INSERT INTO deliveries (id, dl_code, entry_date, retailer_id, bags, loose_kg, total_kg, remarks) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`).bind(d.id, d.dl_code || '', d.entry_date, d.retailer_id, d.bags || 0, d.loose_kg || 0, d.total_kg, d.remarks || '')));

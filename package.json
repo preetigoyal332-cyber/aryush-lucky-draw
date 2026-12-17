@@ -1,8 +1,8 @@
 {
   "name": "aryush-lucky-draw",
-  "version": "34.0.0",
+  "version": "36.0.0",
   "private": true,
-  "description": "Aryush Foods Mega Alto Lucky Draw & Clean Area/Account Audit ERP v34.0",
+  "description": "Aryush Foods Mega Alto Lucky Draw — Big Bilingual Hindi+English Party Names & Compact Area UI v36.0",
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy"

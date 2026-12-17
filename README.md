@@ -1,10 +1,11 @@
-# Aryush Foods — Instant Digital Passbook & Clean Khata ERP (v31.0)
+# Aryush Foods — Pure Hindi Digital Passbook & Clean Khata ERP (v32.0)
 
 Cloudflare Workers + Static Assets + D1 Database Full-Stack ERP.
 
-## v31.0 Fixes & Upgrades
-1. **D1 Delete Error Fixed (`no such column: val`):** Dynamically detects whether your existing D1 `settings` table uses `val` or `value` across all PIN/delete/live-poll routes so deleting entries, parties, or coupons works cleanly.
-2. **Instant Entry Save & Delete (<150ms):** Saving or deleting an entry updates the open Party Khata immediately from the API response without waiting for a full database bootstrap reload.
-3. **Instant Retailer Passbook Opening (<250ms):** Deferred heavy PDF/Excel scripts, removed duplicate boot API round-trip, added instant party-name skeleton from `?k=` token, and lazy-loaded heavy base64 photos via `/api/public/media`.
-4. **Executive WhatsApp Statement + 21 Dibba Nukhra Hing Highlight:** Removed duplicate company header, highlighted **"21 डिब्बा नुखरा हींग लेने पर 1 लकी कूपन पक्का!"** in both WhatsApp messages and a golden passbook banner.
-5. **Draw Prize Video Ad & Zoomable Draw Pamphlet Upload:** Upload your Lucky Draw Prize MP4 video and high-resolution Draw Pamphlet image directly from **🎬 पासबुक वीडियो व पम्प्लेट**.
+## v32.0 Highlights
+1. **Direct 1-Tap Draw Prize Video Upload Everywhere:**
+   - Dedicated **`🎬 इनाम वीडियो अपलोड`** buttons right on **1. खाता बुक (Home)**, **4. इनाम ड्रॉ (Prizes)**, **5. रिपोर्ट्स व सेटिंग्स (Reports & Settings)**, and **Top #1 Section of Passbook Studio**.
+   - Fast parallel 3-chunk pure MP4 upload to Cloud D1 with live progress bar (`0% -> 100%`) and automatic activation on all shopkeeper passbooks.
+2. **Clean, Dignified Business Hindi Across Retailer Passbook & Admin ERP:**
+   - Removed awkward words (`पम्प्लेट`, `ड्रॉ पर्चा`, `(Zoom)`, `(Cold-Pressed)`, double `● ● लाइव खाता`, and Roman-Hinglish prompts) and replaced with clean, natural Hindi.
+   - Auto-Play Draw Prize Video displays right below the shopkeeper's passbook, followed by the zoomable **आर्युष फूड्स — खुशियों की सौगात (इनाम योजना)** poster.

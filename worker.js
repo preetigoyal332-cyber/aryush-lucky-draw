@@ -1,4 +1,4 @@
-// Aryush Foods — Mega Alto Lucky Draw & Live Digital Passbook Worker (v31.0 Instant Passbook & Dynamic D1 Columns)
+// Aryush Foods — Mega Alto Lucky Draw & Live Digital Passbook Worker (v32.0 Pure Hindi & Fast Direct Video Upload)
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
@@ -6,19 +6,19 @@ const CORS_HEADERS = {
 };
 
 const OFFICIAL_301_SEGMENTS = [
-  { rank: 1, title: '1st Prize - Maruti Suzuki Alto K10 LXi', target_qty: 1, icon: '🚗' },
-  { rank: 2, title: '2nd Prize - Honda Activa', target_qty: 2, icon: '🛵' },
-  { rank: 3, title: '3rd Prize - Hero HF Deluxe Bike', target_qty: 2, icon: '🏍️' },
-  { rank: 4, title: '4th Prize - Chandi (Silver) 200g', target_qty: 2, icon: '🥈' },
-  { rank: 5, title: '5th Prize - Chandi (Silver) 100g', target_qty: 5, icon: '🪙' },
-  { rank: 6, title: '6th Prize - Lloyd Refrigerator (180L)', target_qty: 10, icon: '🧊' },
-  { rank: 7, title: '7th Prize - Chandi (Silver) 50g', target_qty: 11, icon: '🪙' },
-  { rank: 8, title: '8th Prize - Voltas Washing Machine (6 kg)', target_qty: 21, icon: '🧺' },
-  { rank: 9, title: '9th Prize - Chandi (Silver) 30g', target_qty: 25, icon: '✨' },
-  { rank: 10, title: '10th Prize - Chandi (Silver) 25g', target_qty: 30, icon: '✨' },
-  { rank: 11, title: '11th Prize - Chandi (Silver) 20g', target_qty: 40, icon: '✨' },
-  { rank: 12, title: '12th Prize - Rasoi Dhan Haldi Powder (25 kg)', target_qty: 51, icon: '🟡' },
-  { rank: 13, title: '13th Prize - Rasoi Dhan Dhaniya Powder (30 kg)', target_qty: 101, icon: '🟢' }
+  { rank: 1, title: 'प्रथम पुरस्कार — मारुति सुजुकी Alto K10 कार', target_qty: 1, icon: '🚗' },
+  { rank: 2, title: 'द्वितीय पुरस्कार — Honda Activa स्कूटर', target_qty: 2, icon: '🛵' },
+  { rank: 3, title: 'तृतीय पुरस्कार — Hero HF Deluxe बाइक', target_qty: 2, icon: '🏍️' },
+  { rank: 4, title: 'चतुर्थ पुरस्कार — शुद्ध चाँदी (200 ग्राम)', target_qty: 2, icon: '🥈' },
+  { rank: 5, title: '5वाँ पुरस्कार — शुद्ध चाँदी (100 ग्राम)', target_qty: 5, icon: '🪙' },
+  { rank: 6, title: '6वाँ पुरस्कार — Lloyd फ्रिज (180 लीटर)', target_qty: 10, icon: '🧊' },
+  { rank: 7, title: '7वाँ पुरस्कार — शुद्ध चाँदी (50 ग्राम)', target_qty: 11, icon: '🪙' },
+  { rank: 8, title: '8वाँ पुरस्कार — Voltas वॉशिंग मशीन (6 किलो)', target_qty: 21, icon: '🧺' },
+  { rank: 9, title: '9वाँ पुरस्कार — शुद्ध चाँदी (30 ग्राम)', target_qty: 25, icon: '✨' },
+  { rank: 10, title: '10वाँ पुरस्कार — शुद्ध चाँदी (25 ग्राम)', target_qty: 30, icon: '✨' },
+  { rank: 11, title: '11वाँ पुरस्कार — शुद्ध चाँदी (20 ग्राम)', target_qty: 40, icon: '✨' },
+  { rank: 12, title: '12वाँ पुरस्कार — रसोई धन हल्दी पाउडर (25 किलो)', target_qty: 51, icon: '🟡' },
+  { rank: 13, title: '13वाँ पुरस्कार — रसोई धन धनिया पाउडर (30 किलो)', target_qty: 101, icon: '🟢' }
 ];
 
 let TABLES_ENSURED = false;
@@ -372,8 +372,12 @@ async function handleApiRequest(request, env, url) {
     const includeMedia = url.searchParams.get('media') === '1';
     const settings = {};
     for (const [k, v] of Object.entries(fullSettings)) {
-      if (!includeMedia && (k.startsWith('prod_pic_') || k.startsWith('seg_pic_'))) continue;
+      if (!includeMedia && (k.startsWith('prod_pic_') || k.startsWith('seg_pic_') || k === 'draw_pamphlet_pic' || k === 'passbook_ad_poster_pic')) continue;
       settings[k] = v;
+    }
+    if (!settings.passbook_ad_cloud_vid_url) {
+      const vidChunk = await db.prepare(`SELECT chunk_idx FROM media_chunks WHERE media_key = 'passbook_ad_video' LIMIT 1`).first();
+      if (vidChunk) settings.passbook_ad_cloud_vid_url = '/api/media/stream?key=passbook_ad_video';
     }
     const segRes = await db.prepare(`SELECT * FROM segments ORDER BY rank ASC, id ASC`).all();
     const rid = Number(url.searchParams.get('id')) || 0;

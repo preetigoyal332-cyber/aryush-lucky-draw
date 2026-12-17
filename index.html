@@ -2665,7 +2665,7 @@
         <div style="min-width:0;">
           <div class="brand-h1">
             <span id="hdrCompany">ARYUSH FOODS — MEGA ALTO LUCKY DRAW</span>
-            <span class="ver-tag" style="background:#fde047;color:#450a0a;">v28.0 Pro Event Ready</span>
+            <span class="ver-tag" style="background:#fde047;color:#450a0a;">v29.0 Pro Event Ready</span>
           </div>
           <div class="brand-sub" id="hdrSub">Aryush Rasoi Dhan • 1 Coupon / 210 kg (7 Bags) • 301 Prizes</div>
         </div>
@@ -4698,9 +4698,13 @@
   }
   function setLocalDB(db) { localStorage.setItem(LOCAL_KEY, JSON.stringify(db)); }
 
-  async function api(path, method = 'GET', body = null) {
+  async function api(path, method = 'GET', body = null, _retriedPin = false) {
     if (!IS_LOCAL_PREVIEW) {
-      const opts = { method, headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' } };
+      let savedPinHdr = '';
+      try { savedPinHdr = localStorage.getItem('aryush_admin_pin_token') || ''; } catch (e) {}
+      const headers = { 'Content-Type': 'application/json', 'Accept': 'application/json' };
+      if (savedPinHdr) headers['X-Admin-Pin'] = savedPinHdr;
+      const opts = { method, headers };
       if (body) opts.body = JSON.stringify(body);
       const res = await fetch(path, opts);
       const cType = (res.headers.get('content-type') || '').toLowerCase();
@@ -4712,6 +4716,11 @@
         throw new Error('Server response error (' + res.status + ')');
       }
       const data = await res.json();
+      if (res.status === 401 && data.pin_required && !_retriedPin && typeof ensureAdminUnlocked === 'function') {
+        ADMIN_SESSION_UNLOCKED = false;
+        const ok = await ensureAdminUnlocked();
+        if (ok) return await api(path, method, body, true);
+      }
       if (!res.ok || data.error) throw new Error(data.error || 'Request failed');
       return data;
     }
@@ -8355,15 +8364,47 @@
     if (newPin) payload.admin_pin = newPin;
     try {
       await api('/api/settings', 'POST', payload);
+      if (newPin) {
+        try {
+          if (newPin === '0000') localStorage.removeItem(ADMIN_PIN_SECRET_KEY);
+          else {
+            localStorage.setItem(ADMIN_PIN_SECRET_KEY, newPin);
+            localStorage.setItem(ADMIN_UNLOCK_TOKEN_KEY, '1');
+            ADMIN_SESSION_UNLOCKED = true;
+          }
+        } catch (e) {}
+      }
       document.getElementById('setGeminiKey').value = '';
+      document.getElementById('setAdminPin').value = '';
       toast('💾 Settings saved!');
       await refreshAll();
     } catch (e) { toast(e.message, true); }
   }
 
-  function exportFullJSON() {
-    const blob = new Blob([JSON.stringify({
-      version: '10.0',
+  async function exportFullJSON() {
+    if (!(await ensureAdminUnlocked())) return;
+    let exportData = null;
+    if (!IS_LOCAL_PREVIEW) {
+      try {
+        const fullRes = await api('/api/backup/export');
+        if (fullRes && fullRes.ok) exportData = fullRes;
+      } catch (e) {}
+    }
+    const payload = exportData ? {
+      version: '29.0',
+      exported_at: exportData.exported_at || new Date().toISOString(),
+      settings: {
+        ...exportData.settings,
+        custom_products_meta: JSON.stringify(ARYUSH_PRODUCTS.map(p => ({ ...p, photoData: '' }))),
+        master_areas_json: JSON.stringify(STATE.areas || []),
+        wa_target_template_v23_short: getActiveWaTemplate()
+      },
+      segments: exportData.segments,
+      retailers: exportData.retailers,
+      deliveries: exportData.deliveries,
+      coupons: exportData.coupons
+    } : {
+      version: '29.0',
       exported_at: new Date().toISOString(),
       settings: {
         ...STATE.settings,
@@ -8375,23 +8416,27 @@
       retailers: STATE.retailers,
       deliveries: STATE.deliveries,
       coupons: STATE.coupons
-    }, null, 2)], { type: 'application/json' });
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = `Aryush_Draw_Backup_${todayISO()}.json`;
     a.click();
+    toast('⬇️ Full Backup (.json) Downloaded!');
   }
 
   async function restoreFullJSON(ev) {
     const file = ev.target.files[0];
-    if (!file || !confirm('Replace current data and restore from backup file?')) return;
+    ev.target.value = '';
+    if (!file) return;
+    if (!(await ensureAdminUnlocked())) return;
+    if (!confirm('Replace current data and restore from backup file?')) return;
     try {
       const parsed = JSON.parse(await file.text());
       await api('/api/import', 'POST', { full_restore: true, ...parsed });
       toast('Backup restored!');
       await refreshAll();
-    } catch (e) { toast('Invalid JSON: ' + e.message, true); }
-    ev.target.value = '';
+    } catch (e) { toast('Restore Error: ' + e.message, true); }
   }
 
   // ==================== CRISP PDF & ANDROID WHATSAPP SHARE ENGINE ====================
@@ -11871,6 +11916,7 @@
   }
 
   const ADMIN_UNLOCK_TOKEN_KEY = 'aryush_admin_device_unlocked';
+  const ADMIN_PIN_SECRET_KEY = 'aryush_admin_pin_token';
   let ADMIN_SESSION_UNLOCKED = false;
   try { ADMIN_SESSION_UNLOCKED = (localStorage.getItem(ADMIN_UNLOCK_TOKEN_KEY) === '1'); } catch (e) {}
 
@@ -11882,7 +11928,12 @@
       const res = await api('/api/verify-pin', 'POST', { pin });
       if (res.valid) {
         ADMIN_SESSION_UNLOCKED = true;
-        try { localStorage.setItem(ADMIN_UNLOCK_TOKEN_KEY, '1'); localStorage.setItem('aryush_is_admin_owner_device', '1'); localStorage.removeItem('aryush_retailer_pwa_locked'); } catch (e) {}
+        try {
+          localStorage.setItem(ADMIN_UNLOCK_TOKEN_KEY, '1');
+          localStorage.setItem(ADMIN_PIN_SECRET_KEY, pin);
+          localStorage.setItem('aryush_is_admin_owner_device', '1');
+          localStorage.removeItem('aryush_retailer_pwa_locked');
+        } catch (e) {}
         document.getElementById('adminLoginGateOverlay').classList.remove('open');
         if (inp) inp.value = '';
         updatePinBadgeUI();
@@ -11921,7 +11972,10 @@
     if (!STATE.settings.pin_enabled) return;
     if (ADMIN_SESSION_UNLOCKED) {
       ADMIN_SESSION_UNLOCKED = false;
-      try { localStorage.removeItem(ADMIN_UNLOCK_TOKEN_KEY); } catch (e) {}
+      try {
+        localStorage.removeItem(ADMIN_UNLOCK_TOKEN_KEY);
+        localStorage.removeItem(ADMIN_PIN_SECRET_KEY);
+      } catch (e) {}
       updatePinBadgeUI();
       toast('🔒 Switched to Staff Mode (Delete & Settings Locked)');
     } else {
@@ -11930,14 +11984,22 @@
   }
 
   async function ensureAdminUnlocked() {
-    if (!STATE.settings.pin_enabled || ADMIN_SESSION_UNLOCKED) return true;
+    if (!STATE.settings.pin_enabled) return true;
+    let hasPinToken = false;
+    try { hasPinToken = Boolean(localStorage.getItem(ADMIN_PIN_SECRET_KEY)); } catch (e) {}
+    if (ADMIN_SESSION_UNLOCKED && hasPinToken) return true;
     const pin = prompt('🔐 Admin PIN dalein (Delete / Settings unlock karne ke liye):');
     if (pin === null) return false;
     try {
       const res = await api('/api/verify-pin', 'POST', { pin });
       if (res.valid) {
         ADMIN_SESSION_UNLOCKED = true;
-        try { localStorage.setItem(ADMIN_UNLOCK_TOKEN_KEY, '1'); localStorage.setItem('aryush_is_admin_owner_device', '1'); localStorage.removeItem('aryush_retailer_pwa_locked'); } catch (e) {}
+        try {
+          localStorage.setItem(ADMIN_UNLOCK_TOKEN_KEY, '1');
+          localStorage.setItem(ADMIN_PIN_SECRET_KEY, pin.trim());
+          localStorage.setItem('aryush_is_admin_owner_device', '1');
+          localStorage.removeItem('aryush_retailer_pwa_locked');
+        } catch (e) {}
         updatePinBadgeUI();
         toast('🔓 Admin Mode Unlocked!');
         return true;

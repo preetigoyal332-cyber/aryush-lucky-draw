@@ -1,4 +1,4 @@
-// Aryush Foods — Mega Alto Lucky Draw & Live Digital Passbook Worker (v23.0 Pro Final)
+// Aryush Foods — Mega Alto Lucky Draw & Live Digital Passbook Worker (v29.0 Pro Final)
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
@@ -20,6 +20,10 @@ const OFFICIAL_301_SEGMENTS = [
   { rank: 12, title: '12th Prize - Rasoi Dhan Haldi Powder (25 kg)', target_qty: 51, icon: '🟡' },
   { rank: 13, title: '13th Prize - Rasoi Dhan Dhaniya Powder (30 kg)', target_qty: 101, icon: '🟢' }
 ];
+
+let TABLES_ENSURED = false;
+let LAST_TV_HB_WRITE = 0;
+let MEDIA_MEM_CACHE = new Map();
 
 function jsonRes(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -49,6 +53,7 @@ async function seedOfficialSegmentsIfEmpty(db, forceReset = false) {
 }
 
 async function ensureTables(db) {
+  if (TABLES_ENSURED) return;
   await db.batch([
     db.prepare(`CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, val TEXT)`),
     db.prepare(`CREATE TABLE IF NOT EXISTS retailers (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL UNIQUE, area TEXT DEFAULT '', phone TEXT DEFAULT '', created_at TEXT DEFAULT CURRENT_TIMESTAMP)`),
@@ -58,6 +63,15 @@ async function ensureTables(db) {
     db.prepare(`CREATE TABLE IF NOT EXISTS media_chunks (media_key TEXT NOT NULL, chunk_idx INTEGER NOT NULL, mime_type TEXT DEFAULT 'video/mp4', data_b64 TEXT NOT NULL, PRIMARY KEY (media_key, chunk_idx))`)
   ]);
   await seedOfficialSegmentsIfEmpty(db, false);
+  TABLES_ENSURED = true;
+}
+
+async function verifyAdminPinHeader(db, request) {
+  const row = await db.prepare(`SELECT val FROM settings WHERE key = 'admin_pin'`).first();
+  const saved = String(row?.val || '').trim();
+  if (!saved || saved === '0000') return true;
+  const provided = String(request.headers.get('X-Admin-Pin') || '').trim();
+  return provided === saved;
 }
 
 async function loadAllSettings(db, includeSecrets = false) {
@@ -146,6 +160,26 @@ async function callGeminiFromWorker(apiKey, parts, jsonMode = true) {
   return jsonMode ? JSON.parse(txt.replace(/^```json\s*/i, '').replace(/```$/i, '').trim()) : txt;
 }
 
+function decodeChunksToBytes(rows) {
+  const decodedParts = [];
+  let totalLen = 0;
+  for (const r of rows) {
+    if (!r.data_b64) continue;
+    const bin = atob(r.data_b64);
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    decodedParts.push(arr);
+    totalLen += arr.byteLength;
+  }
+  const merged = new Uint8Array(totalLen);
+  let offset = 0;
+  for (const part of decodedParts) {
+    merged.set(part, offset);
+    offset += part.byteLength;
+  }
+  return merged;
+}
+
 async function handleApiRequest(request, env, url) {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS_HEADERS });
 
@@ -154,23 +188,38 @@ async function handleApiRequest(request, env, url) {
   const db = getDB(env);
   await ensureTables(db);
 
-  // 1. STREAM VIDEO WITH HTTP 206 RANGE SUPPORT
+  // 1. STREAM VIDEO WITH MEMORY-SAFE DECODING & HTTP 206 RANGE SUPPORT
   if (path === '/api/media/stream' && method === 'GET') {
     const mediaKey = url.searchParams.get('key') || 'passbook_ad_video';
-    const { results } = await db.prepare(`SELECT chunk_idx, mime_type, data_b64 FROM media_chunks WHERE media_key = ? ORDER BY chunk_idx ASC`).bind(mediaKey).all();
-    if (!results || !results.length) return new Response('Media not found', { status: 404, headers: CORS_HEADERS });
+    const verTag = url.searchParams.get('v') || '0';
+    const cacheId = `${mediaKey}:${verTag}`;
 
-    const mimeType = results[0].mime_type || 'video/mp4';
-    const binStr = atob(results.map(r => r.data_b64).join(''));
-    const bytes = new Uint8Array(binStr.length);
-    for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+    let cachedMedia = MEDIA_MEM_CACHE.get(cacheId);
+    if (!cachedMedia) {
+      const { results } = await db.prepare(`SELECT chunk_idx, mime_type, data_b64 FROM media_chunks WHERE media_key = ? ORDER BY chunk_idx ASC`).bind(mediaKey).all();
+      if (!results || !results.length) return new Response('Media not found', { status: 404, headers: CORS_HEADERS });
+      const mimeType = results[0].mime_type || 'video/mp4';
+      const bytes = decodeChunksToBytes(results);
+      cachedMedia = { mimeType, bytes };
+      if (bytes.byteLength <= 20 * 1024 * 1024) {
+        MEDIA_MEM_CACHE.clear();
+        MEDIA_MEM_CACHE.set(cacheId, cachedMedia);
+      }
+    }
 
+    const { mimeType, bytes } = cachedMedia;
     const total = bytes.byteLength;
     const rangeHdr = request.headers.get('Range');
     if (rangeHdr && rangeHdr.startsWith('bytes=')) {
       const parts = rangeHdr.replace(/bytes=/, '').split('-');
       const start = Math.max(0, parseInt(parts[0], 10) || 0);
       const end = parts[1] ? Math.min(total - 1, parseInt(parts[1], 10)) : total - 1;
+      if (start >= total || start > end) {
+        return new Response(null, {
+          status: 416,
+          headers: { 'Content-Range': `bytes */${total}`, ...CORS_HEADERS }
+        });
+      }
       const chunk = bytes.subarray(start, end + 1);
       return new Response(chunk, {
         status: 206,
@@ -179,20 +228,27 @@ async function handleApiRequest(request, env, url) {
           'Content-Range': `bytes ${start}-${end}/${total}`,
           'Content-Length': String(chunk.byteLength),
           'Accept-Ranges': 'bytes',
-          'Cache-Control': 'public, max-age=600',
+          'Cache-Control': 'public, max-age=3600',
           ...CORS_HEADERS
         }
       });
     }
     return new Response(bytes, {
       status: 200,
-      headers: { 'Content-Type': mimeType, 'Content-Length': String(total), 'Accept-Ranges': 'bytes', 'Cache-Control': 'public, max-age=600', ...CORS_HEADERS }
+      headers: {
+        'Content-Type': mimeType,
+        'Content-Length': String(total),
+        'Accept-Ranges': 'bytes',
+        'Cache-Control': 'public, max-age=3600',
+        ...CORS_HEADERS
+      }
     });
   }
 
   // 2. UPLOAD & DELETE MEDIA CHUNKS
   if (path === '/api/media/upload-chunk' && method === 'POST') {
     const body = await request.json();
+    MEDIA_MEM_CACHE.clear();
     await db.prepare(
       `INSERT INTO media_chunks (media_key, chunk_idx, mime_type, data_b64) VALUES (?, ?, ?, ?)
        ON CONFLICT(media_key, chunk_idx) DO UPDATE SET mime_type = excluded.mime_type, data_b64 = excluded.data_b64`
@@ -202,6 +258,7 @@ async function handleApiRequest(request, env, url) {
 
   if (path === '/api/media/delete' && method === 'POST') {
     const body = await request.json();
+    MEDIA_MEM_CACHE.clear();
     await db.batch([
       db.prepare(`DELETE FROM media_chunks WHERE media_key = ?`).bind(String(body.media_key || 'passbook_ad_video')),
       db.prepare(`DELETE FROM settings WHERE key LIKE 'pad_vid_c_%'`)
@@ -227,7 +284,7 @@ async function handleApiRequest(request, env, url) {
     });
   }
 
-  // 4. BOOTSTRAP (ADMIN)
+  // 4. BOOTSTRAP (ADMIN & LIVE TV)
   if (path === '/api/bootstrap' && method === 'GET') {
     const settings = await loadAllSettings(db, false);
     const [retRes, delRes, cupRes, segRes] = await Promise.all([
@@ -244,6 +301,30 @@ async function handleApiRequest(request, env, url) {
       deliveries: delRes.results || [],
       coupons: cupRes.results || [],
       segments: segRes.results || []
+    });
+  }
+
+  // 4B. FULL BACKUP EXPORT (INCLUDES HANDOVER PROOF PHOTOS)
+  if (path === '/api/backup/export' && method === 'GET') {
+    if (!(await verifyAdminPinHeader(db, request))) {
+      return jsonRes({ error: 'Admin PIN required for full backup export.', pin_required: true }, 401);
+    }
+    const settings = await loadAllSettings(db, false);
+    const [retRes, delRes, cupRes, segRes] = await Promise.all([
+      db.prepare(`SELECT * FROM retailers ORDER BY id ASC`).all(),
+      db.prepare(`SELECT * FROM deliveries ORDER BY id ASC`).all(),
+      db.prepare(`SELECT * FROM coupons ORDER BY coupon_num ASC`).all(),
+      db.prepare(`SELECT * FROM segments ORDER BY rank ASC, id ASC`).all()
+    ]);
+    return jsonRes({
+      ok: true,
+      version: '29.0',
+      exported_at: new Date().toISOString(),
+      settings,
+      segments: segRes.results || [],
+      retailers: retRes.results || [],
+      deliveries: delRes.results || [],
+      coupons: cupRes.results || []
     });
   }
 
@@ -292,9 +373,19 @@ async function handleApiRequest(request, env, url) {
     return jsonRes({ ok: true, settings, segments: segRes.results || [], matches });
   }
 
-  // 6. SETTINGS & PIN
+  // 6. SETTINGS & PIN (PROTECTED AGAINST UNAUTHORIZED PIN/SCHEME TAMPERING)
   if (path === '/api/settings' && method === 'POST') {
     const body = await request.json();
+    const protectedKeys = new Set([
+      'admin_pin', 'gemini_api_key', 'company_name', 'campaign_name',
+      'kg_per_coupon', 'kg_per_bag', 'max_coupons', 'coupon_prefix',
+      'auto_allot_coupons', 'bonus_every_coupons', 'bonus_free_coupons', 'brand_logo_data'
+    ]);
+    const touchesProtected = Object.keys(body || {}).some(k => protectedKeys.has(k));
+    if (touchesProtected && !(await verifyAdminPinHeader(db, request))) {
+      return jsonRes({ error: 'Admin PIN required to modify scheme/security settings.', pin_required: true }, 401);
+    }
+
     let keyCol = 'key', valCol = 'val';
     try {
       const info = await db.prepare(`PRAGMA table_info(settings)`).all();
@@ -318,11 +409,12 @@ async function handleApiRequest(request, env, url) {
     return jsonRes({ ok: true, valid: !saved || saved === '0000' || String(body.pin || '') === String(saved) });
   }
 
-  // 7. LIVE POLL & SYNC PING
+  // 7. LIVE POLL (THROTTLED HEARTBEAT WRITES) & SYNC PING
   if (path === '/api/live-poll' && method === 'GET') {
-    if (url.searchParams.get('role') === 'tv') {
-      const nowTs = String(Date.now());
-      await db.prepare(`INSERT INTO settings (key, val) VALUES ('live_tv_heartbeat', ?) ON CONFLICT(key) DO UPDATE SET val = excluded.val`).bind(nowTs).run();
+    const nowMs = Date.now();
+    if (url.searchParams.get('role') === 'tv' && (nowMs - LAST_TV_HB_WRITE >= 6000)) {
+      LAST_TV_HB_WRITE = nowMs;
+      await db.prepare(`INSERT INTO settings (key, val) VALUES ('live_tv_heartbeat', ?) ON CONFLICT(key) DO UPDATE SET val = excluded.val`).bind(String(nowMs)).run();
     }
     const [cmdRow, hbRow] = await Promise.all([
       db.prepare(`SELECT val FROM settings WHERE key = 'live_stage_cmd'`).first(),
@@ -331,7 +423,7 @@ async function handleApiRequest(request, env, url) {
     return jsonRes({
       ok: true,
       live_stage_cmd: cmdRow?.val || '',
-      tv_heartbeat_ts: Number(hbRow?.val || 0)
+      tv_heartbeat_ts: Math.max(LAST_TV_HB_WRITE, Number(hbRow?.val || 0))
     });
   }
 
@@ -343,23 +435,32 @@ async function handleApiRequest(request, env, url) {
     return jsonRes({ ok: true, sig: `${d?.cnt || 0}_${d?.kg || 0}_${d?.mid || 0}_${c?.cnt || 0}_${c?.wcnt || 0}`, ts: Date.now() });
   }
 
-  // 8. RETAILERS CRUD
+  // 8. RETAILERS & AREAS CRUD
   if (path === '/api/retailers' && method === 'POST') {
     const body = await request.json();
     const name = String(body.name || '').trim().toUpperCase();
     const area = String(body.area || '').trim().toUpperCase();
     const phone = String(body.phone || '').trim();
-    if (body.id) await db.prepare(`UPDATE retailers SET name = ?, area = ?, phone = ? WHERE id = ?`).bind(name, area, phone, Number(body.id)).run();
-    else await db.prepare(`INSERT OR IGNORE INTO retailers (name, area, phone) VALUES (?, ?, ?)`).bind(name, area, phone).run();
+    if (!name) return jsonRes({ error: 'Party name is required.' }, 400);
+
+    if (body.id) {
+      const dup = await db.prepare(`SELECT id FROM retailers WHERE name = ? AND id != ?`).bind(name, Number(body.id)).first();
+      if (dup) return jsonRes({ error: `"${name}" नाम की पार्टी पहले से मौजूद है। कृपया Merge Duplicates का उपयोग करें।` }, 400);
+      await db.prepare(`UPDATE retailers SET name = ?, area = ?, phone = ? WHERE id = ?`).bind(name, area, phone, Number(body.id)).run();
+    } else {
+      await db.prepare(`INSERT OR IGNORE INTO retailers (name, area, phone) VALUES (?, ?, ?)`).bind(name, area, phone).run();
+    }
     return jsonRes({ ok: true });
   }
 
   if (path === '/api/retailers/merge' && method === 'POST') {
     const body = await request.json();
+    const keepId = Number(body.keep_id), remId = Number(body.remove_id);
+    if (!keepId || !remId || keepId === remId) return jsonRes({ error: 'Invalid merge IDs' }, 400);
     await db.batch([
-      db.prepare(`UPDATE deliveries SET retailer_id = ? WHERE retailer_id = ?`).bind(Number(body.keep_id), Number(body.remove_id)),
-      db.prepare(`UPDATE coupons SET retailer_id = ? WHERE retailer_id = ?`).bind(Number(body.keep_id), Number(body.remove_id)),
-      db.prepare(`DELETE FROM retailers WHERE id = ?`).bind(Number(body.remove_id))
+      db.prepare(`UPDATE deliveries SET retailer_id = ? WHERE retailer_id = ?`).bind(keepId, remId),
+      db.prepare(`UPDATE coupons SET retailer_id = ? WHERE retailer_id = ?`).bind(keepId, remId),
+      db.prepare(`DELETE FROM retailers WHERE id = ?`).bind(remId)
     ]);
     return jsonRes({ ok: true });
   }
@@ -371,7 +472,22 @@ async function handleApiRequest(request, env, url) {
     return jsonRes({ ok: true });
   }
 
+  if (path === '/api/areas/rename-or-delete' && method === 'POST') {
+    const body = await request.json();
+    const oldA = String(body.old_area || '').trim().toUpperCase();
+    const newA = String(body.new_area || '').trim().toUpperCase();
+    const stmts = [db.prepare(`UPDATE retailers SET area = ? WHERE UPPER(TRIM(area)) = ?`).bind(newA, oldA)];
+    if (body.master_areas_json !== undefined) {
+      stmts.push(db.prepare(`INSERT INTO settings (key, val) VALUES ('master_areas_json', ?) ON CONFLICT(key) DO UPDATE SET val = excluded.val`).bind(String(body.master_areas_json)));
+    }
+    await db.batch(stmts);
+    return jsonRes({ ok: true });
+  }
+
   if (path.startsWith('/api/retailers/') && method === 'DELETE') {
+    if (!(await verifyAdminPinHeader(db, request))) {
+      return jsonRes({ error: 'Admin PIN required to delete party.', pin_required: true }, 401);
+    }
     const id = Number(path.split('/').pop());
     await db.batch([
       db.prepare(`DELETE FROM deliveries WHERE retailer_id = ?`).bind(id),
@@ -425,6 +541,9 @@ async function handleApiRequest(request, env, url) {
   }
 
   if (path.startsWith('/api/deliveries/') && method === 'DELETE') {
+    if (!(await verifyAdminPinHeader(db, request))) {
+      return jsonRes({ error: 'Admin PIN required to delete dispatch entry.', pin_required: true }, 401);
+    }
     await db.prepare(`DELETE FROM deliveries WHERE id = ?`).bind(Number(path.split('/').pop())).run();
     return jsonRes({ ok: true });
   }
@@ -435,6 +554,14 @@ async function handleApiRequest(request, env, url) {
     const settings = await loadAllSettings(db, false);
     const maxC = Number(settings.max_coupons) || 301;
     const issueDate = body.issue_date || new Date().toISOString().slice(0, 10);
+
+    if (body.manual_coupon_num) {
+      const n = Number(body.manual_coupon_num);
+      const ex = await db.prepare(`SELECT id FROM coupons WHERE coupon_num = ?`).bind(n).first();
+      if (ex) return jsonRes({ error: `Coupon #${padCouponCode(n, settings)} already allotted.` }, 400);
+      await db.prepare(`INSERT INTO coupons (coupon_num, coupon_code, retailer_id, issue_date) VALUES (?, ?, ?, ?)`).bind(n, padCouponCode(n, settings), Number(body.retailer_id), issueDate).run();
+      return jsonRes({ ok: true, allotted: 1 });
+    }
 
     if (Array.isArray(body.custom_assignments)) {
       let savedCnt = 0;
@@ -492,6 +619,9 @@ async function handleApiRequest(request, env, url) {
   }
 
   if (path.startsWith('/api/coupons/') && method === 'DELETE') {
+    if (!(await verifyAdminPinHeader(db, request))) {
+      return jsonRes({ error: 'Admin PIN required to revoke coupon.', pin_required: true }, 401);
+    }
     await db.prepare(`DELETE FROM coupons WHERE id = ?`).bind(Number(path.split('/').pop())).run();
     return jsonRes({ ok: true });
   }
@@ -507,7 +637,29 @@ async function handleApiRequest(request, env, url) {
       if (stmts.length) await db.batch(stmts);
       return jsonRes({ ok: true, updated: stmts.length });
     }
+
     const newTitle = String(body.prize_title || '').trim();
+    if (!newTitle && !(await verifyAdminPinHeader(db, request))) {
+      return jsonRes({ error: 'Admin PIN required to clear declared prize.', pin_required: true }, 401);
+    }
+
+    if (body.mode === 'REMAINING') {
+      if (!newTitle) return jsonRes({ error: 'Prize segment title required.' }, 400);
+      const segRow = await db.prepare(`SELECT target_qty FROM segments WHERE title = ?`).bind(newTitle).first();
+      const maxQty = segRow ? Math.max(1, Number(segRow.target_qty) || 1) : 9999;
+      const curRow = await db.prepare(`SELECT COUNT(*) AS cnt FROM coupons WHERE prize_title = ? AND prize_status != 'NONE'`).bind(newTitle).first();
+      const remSlots = Math.max(0, maxQty - (Number(curRow?.cnt) || 0));
+      if (remSlots <= 0) return jsonRes({ error: `Segment "${newTitle}" already full (${maxQty}).` }, 400);
+
+      const { results: freeRows } = await db.prepare(`SELECT coupon_num FROM coupons WHERE prize_title = '' OR prize_status = 'NONE' ORDER BY coupon_num ASC LIMIT ?`).bind(remSlots).all();
+      const stmts = (freeRows || []).map(r =>
+        db.prepare(`UPDATE coupons SET prize_title = ?, prize_rank = ?, prize_status = ?, draw_date = ? WHERE coupon_num = ?`)
+          .bind(newTitle, Number(body.prize_rank) || 999, body.prize_status || 'WON', body.draw_date || '', Number(r.coupon_num))
+      );
+      if (stmts.length) await db.batch(stmts);
+      return jsonRes({ ok: true, updated: stmts.length });
+    }
+
     const nums = Array.from(new Set((body.coupon_nums || []).map(Number).filter(n => n > 0)));
     if (newTitle) {
       const segRow = await db.prepare(`SELECT target_qty FROM segments WHERE title = ?`).bind(newTitle).first();
@@ -526,6 +678,9 @@ async function handleApiRequest(request, env, url) {
   }
 
   if (path === '/api/segments/reset-official' && method === 'POST') {
+    if (!(await verifyAdminPinHeader(db, request))) {
+      return jsonRes({ error: 'Admin PIN required to reset prize segments.', pin_required: true }, 401);
+    }
     await seedOfficialSegmentsIfEmpty(db, true);
     return jsonRes({ ok: true });
   }
@@ -538,6 +693,9 @@ async function handleApiRequest(request, env, url) {
   }
 
   if (path.startsWith('/api/segments/') && method === 'DELETE') {
+    if (!(await verifyAdminPinHeader(db, request))) {
+      return jsonRes({ error: 'Admin PIN required to delete prize segment.', pin_required: true }, 401);
+    }
     await db.prepare(`DELETE FROM segments WHERE id = ?`).bind(Number(path.split('/').pop())).run();
     return jsonRes({ ok: true });
   }
@@ -559,6 +717,9 @@ async function handleApiRequest(request, env, url) {
     const body = await request.json();
     const settings = await loadAllSettings(db, false);
     if (body.full_restore) {
+      if (!(await verifyAdminPinHeader(db, request))) {
+        return jsonRes({ error: 'Admin PIN required for full database restore.', pin_required: true }, 401);
+      }
       await db.batch([db.prepare(`DELETE FROM deliveries`), db.prepare(`DELETE FROM coupons`), db.prepare(`DELETE FROM retailers`), db.prepare(`DELETE FROM segments`)]);
       if (body.settings && typeof body.settings === 'object') {
         const sStmts = Object.entries(body.settings).filter(([k]) => !k.startsWith('pad_vid_c_') && k !== 'pin_enabled' && k !== 'gemini_key_saved')
@@ -576,7 +737,7 @@ async function handleApiRequest(request, env, url) {
         await db.batch(body.deliveries.slice(i, i + 50).map(d => db.prepare(`INSERT INTO deliveries (id, dl_code, entry_date, retailer_id, bags, loose_kg, total_kg, remarks) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`).bind(d.id, d.dl_code || '', d.entry_date, d.retailer_id, d.bags || 0, d.loose_kg || 0, d.total_kg, d.remarks || '')));
       }
       for (let i = 0; i < (body.coupons || []).length; i += 50) {
-        await db.batch(body.coupons.slice(i, i + 50).map(c => db.prepare(`INSERT INTO coupons (id, coupon_num, coupon_code, retailer_id, issue_date, prize_rank, prize_title, prize_status, draw_date, handover_note) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(c.id, c.coupon_num, c.coupon_code, c.retailer_id, c.issue_date, c.prize_rank || 999, c.prize_title || '', c.prize_status || 'NONE', c.draw_date || '', c.handover_note || '')));
+        await db.batch(body.coupons.slice(i, i + 50).map(c => db.prepare(`INSERT INTO coupons (id, coupon_num, coupon_code, retailer_id, issue_date, prize_rank, prize_title, prize_status, draw_date, handover_proof, handover_note) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(c.id, c.coupon_num, c.coupon_code, c.retailer_id, c.issue_date, c.prize_rank || 999, c.prize_title || '', c.prize_status || 'NONE', c.draw_date || '', c.handover_proof || '', c.handover_note || '')));
       }
       return jsonRes({ ok: true });
     }

@@ -1,8 +1,8 @@
 {
   "name": "aryush-lucky-draw",
-  "version": "36.0.0",
+  "version": "37.0.0",
   "private": true,
-  "description": "Aryush Foods Mega Alto Lucky Draw — Big Bilingual Hindi+English Party Names & Compact Area UI v36.0",
+  "description": "Aryush Foods Mega Alto Lucky Draw — Full-Width Khata Header & Pure Hindi Party Names v37.0",
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy"

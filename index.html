@@ -2675,7 +2675,7 @@
         <div style="min-width:0;">
           <div class="brand-h1">
             <span id="hdrCompany">ARYUSH FOODS — MEGA ALTO LUCKY DRAW</span>
-            <span class="ver-tag" style="background:#fde047;color:#450a0a;">v36.0 हिंदी+ENGLISH प्रो</span>
+            <span class="ver-tag" style="background:#fde047;color:#450a0a;">v37.0 प्रो क्लीन</span>
           </div>
           <div class="brand-sub" id="hdrSub">Aryush Rasoi Dhan • 1 Coupon / 210 kg (7 Bags) • 301 Prizes</div>
         </div>
@@ -3730,28 +3730,30 @@
 
   <!-- ==================== FULL-SCREEN INDIVIDUAL PARTY KHATA PASSBOOK (WITH INLINE CONTINUOUS ENTRY!) ==================== -->
   <div class="khata-sheet" id="retailerKhataModal">
-    <div class="khata-topbar" style="flex-wrap:wrap;gap:8px;">
-      <div style="display:flex;align-items:center;gap:9px;min-width:0;flex:1;">
-        <button class="khata-back" onclick="closePartyKhata()" title="वापस खाता बुक पर जाएँ">←</button>
-        <div style="min-width:0;flex:1;">
-          <div style="display:flex;align-items:flex-start;gap:8px;">
-            <span class="khata-acc-pill" id="khataAccBadge" style="margin-top:2px;">#1</span>
-            <div id="khataShopName" style="min-width:0;line-height:1.2;">Party Khata</div>
-          </div>
-          <div style="font-size:10px;color:#94a3b8;font-weight:600;margin-top:3px;" id="khataShopMeta"></div>
+    <div class="khata-topbar khata-topbar-2row">
+      <!-- Row 1: Navigation, Account Badge, Search-by-Name & Edit Controls -->
+      <div class="khata-tb-row1">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button class="khata-back" onclick="closePartyKhata()" title="वापस खाता बुक पर जाएँ">←</button>
+          <span class="khata-acc-pill" id="khataAccBadge">#1</span>
+        </div>
+        <div style="display:flex;gap:5px;align-items:center;">
+          <button type="button" class="btn btn-outline btn-xs" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.25);padding:6px 9px;" onclick="stepAdjacentPartyInKhata(-1)" title="पिछला खाता">◀</button>
+          <button type="button" class="btn btn-xs" style="background:#fde047;color:#0f172a;font-weight:900;padding:6px 11px;border-radius:9px;" onclick="toggleInKhataSearchDrawer()">🔍 नाम से खाता खोजें</button>
+          <button type="button" class="btn btn-outline btn-xs" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.25);padding:6px 9px;" onclick="stepAdjacentPartyInKhata(1)" title="अगला खाता">▶</button>
+          <select id="khataQuickSwitch" onchange="if(this.value) openRetailerKhata(Number(this.value))" style="display:none;"></select>
+          <button class="btn btn-outline btn-xs" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.28);padding:6px 9px;" id="btnKhataEditParty" title="खाता नं. / हिंदी नाम सुधारें">✏️</button>
         </div>
       </div>
-      <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
-        <button type="button" class="btn btn-outline btn-xs" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.25);padding:6px 9px;" onclick="stepAdjacentPartyInKhata(-1)" title="पिछला खाता">◀</button>
-        <button type="button" class="btn btn-xs" style="background:#fde047;color:#0f172a;font-weight:900;padding:6px 11px;border-radius:9px;" onclick="toggleInKhataSearchDrawer()">🔍 नाम से खाता खोजें</button>
-        <button type="button" class="btn btn-outline btn-xs" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.25);padding:6px 9px;" onclick="stepAdjacentPartyInKhata(1)" title="अगला खाता">▶</button>
-        <select id="khataQuickSwitch" onchange="if(this.value) openRetailerKhata(Number(this.value))" style="display:none;"></select>
-        <button class="btn btn-outline btn-xs" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.28);" id="btnKhataEditParty" title="खाता नं. / नाम सुधारें">✏️</button>
+      <!-- Row 2: Full-Width Large Bilingual Vyapari Name & Small Area Line -->
+      <div class="khata-tb-row2">
+        <div id="khataShopName" style="width:100%;">Party Khata</div>
+        <div id="khataShopMeta" style="margin-top:4px;font-size:10px;color:#cbd5e1;font-weight:600;"></div>
       </div>
     </div>
 
     <!-- In-Khata Instant Name Search & Sort Drawer -->
-    <div id="inKhataSearchDrawer" style="display:none;background:#ffffff;border-bottom:2px solid #0f766e;padding:12px 14px;box-shadow:0 10px 26px rgba(15,23,42,0.16);position:sticky;top:61px;z-index:9;">
+    <div id="inKhataSearchDrawer" style="display:none;background:#ffffff;border-bottom:2px solid #0f766e;padding:12px 14px;box-shadow:0 10px 26px rgba(15,23,42,0.16);position:sticky;top:0;z-index:12;">
       <div style="max-width:780px;margin:0 auto;">
         <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
           <input type="search" id="inKhataSearchInp" placeholder="🔍 किसी भी दुकानदार का नाम, खाता नं. या गाँव लिखें..." oninput="renderInKhataSearchList()" style="flex:1;font-weight:800;border:1.5px solid #0f766e;" autocomplete="off" />
@@ -4929,19 +4931,22 @@
   // ==================== SMART BILINGUAL (HINDI + ENGLISH) VYAPARI NAME & COMPACT AREA ENGINE ====================
   const HINDI_SHOP_DICT = {
     // Business & Shop Terms
-    'KIRANA':'किराना','STORE':'स्टोर','STORES':'स्टोर्स','TRADER':'ट्रेडर','TRADERS':'ट्रेडर्स',
+    'KIRANA':'किराना','KIRANA.':'किराना','STORE':'स्टोर','STORES':'स्टोर्स','TRADER':'ट्रेडर','TRADERS':'ट्रेडर्स',
     'PROVISION':'प्रोविजन','PROVIJAN':'प्रोविजन','BAZAR':'बाज़ार','BAZAAR':'बाज़ार','BAJAR':'बाज़ार',
-    'BHANDAR':'भंडार','GENERAL':'जनरल','MART':'मार्ट','SHOP':'शॉप','AGENCY':'एजेंसी','AGENCIES':'एजेंसीज',
+    'BHANDAR':'भंडार','GENERAL':'जनरल','GENRAL':'जनरल','MART':'मार्ट','SHOP':'शॉप','AGENCY':'एजेंसी','AGENCIES':'एजेंसीज',
     'ENTERPRISES':'एंटरप्राइजेज','ENTERPRISE':'एंटरप्राइज','BROTHERS':'ब्रदर्स','BROS':'ब्रदर्स',
     'SONS':'सन्स','AND':'एंड','CO':'कंपनी','COMPANY':'कंपनी','FOODS':'फूड्स','SWEETS':'स्वीट्स','SWEET':'स्वीट',
     'DAIRY':'डेयरी','DAYRI':'डेयरी','DERY':'डेयरी','MEDICAL':'मेडिकल','CENTRE':'सेंटर','CENTER':'सेंटर',
     'MEET':'मीट','MEAT':'मीट','MANDI':'मंडी','FATAK':'फाटक','PHATAK':'फाटक','FARAK':'फाटक',
-    'BUS':'बस','STAND':'स्टैंड','ROAD':'रोड','CHOWK':'चौक','CHOURAHA':'चौराहा','CHAURAHA':'चौराहा',
+    'BUS':'बस','STAND':'स्टैंड','STEND':'स्टैंड','STATION':'स्टेशन','ROAD':'रोड','CHOWK':'चौक',
+    'CHOURAHA':'चौराहा','CHAURAHA':'चौराहा','TIRAHA':'तिराहा','BASTI':'बस्ती','GATE':'गेट','PUL':'पुल','NAKA':'नाका',
     'GALLI':'गली','GALI':'गली','NAGAR':'नगर','COLONY':'कॉलोनी','WALE':'वाले','VALE':'वाले','JI':'जी',
     'NEW':'न्यू','SUPER':'सुपर','MARKET':'मार्केट','MINI':'मिनी','WHOLESALE':'होलसेल','RETAIL':'रिटेल',
     'OIL':'ऑयल','MILL':'मिल','MILLS':'मिल्स','MASALA':'मसाला','MASALE':'मसाले','FLOUR':'फ्लोर','ATTA':'आटा',
     'TEA':'टी','STALL':'स्टॉल','HOTEL':'होटल','DHABA':'ढाबा','RESTAURANT':'रेस्टोरेंट','BAKERY':'बेकरी',
     'PAAN':'पान','PAN':'पान','PALACE':'पैलेस','HOUSE':'हाउस','CORNER':'कॉर्नर','POINT':'पॉइंट',
+    'HALDIRAM':'हल्दीराम','BIKANER':'बीकानेर','NAMKEEN':'नमकीन','MITHAI':'मिठाई','CHAI':'चाय',
+    'KHAJANCHI':'खजांची','KHANJANCHI':'खजांची','SETH':'सेठ','SAHUKAR':'साहूकार','THOK':'थोक',
 
     // Sacred / Honorific Prefixes & Deities
     'SHRI':'श्री','SHREE':'श्री','SRI':'श्री','SHRIRAM':'श्रीराम','JAI':'जय','JAY':'जय',
@@ -4951,8 +4956,9 @@
     'KRISHNA':'कृष्णा','RADHA':'राधा','RADHE':'राधे','SHYAM':'श्याम','RAM':'राम','SITA':'सीता',
     'GANGA':'गंगा','YAMUNA':'यमुना','CHAMBAL':'चंबल','DARSAN':'दर्शन','DARSHAN':'दर्शन',
     'GURU':'गुरु','GURUKRIPA':'गुरुकृपा','KRIPA':'कृपा','SAI':'साईं','BABA':'बाबा','NATH':'नाथ',
+    'HARI':'हरि','OM':'ओम','HARIOM':'हरिओम','BAJRANG':'बजरंग','PITAMBARA':'पीताम्बरा','KAILADEVI':'कैलादेवी','KAILASI':'कैलासी','KAILASHI':'कैलाशी',
 
-    // Common Names & Surnames (Morena / Kailaras / MP Region)
+    // Common Names & Surnames (Morena / Kailaras / Joura / Sabalgarh / Pahadgarh / Sheopur / Gwalior)
     'ANUJ':'अनुज','YUGAL':'युगल','KISHOR':'किशोर','KISHORE':'किशोर','DEEPESH':'दीपेश','RAVINDRA':'रवीन्द्र',
     'MANISH':'मनीष','NARESH':'नरेश','SUBHAM':'शुभम','SHUBHAM':'शुभम','PAVAN':'पवन','PAWAN':'पवन',
     'KRISHAN':'कृष्ण','GYAN':'ज्ञान','TINKU':'टिंकू','MAHESH':'महेश','SHERU':'शेरू','PREETI':'प्रीति',
@@ -4961,24 +4967,34 @@
     'PRASAD':'प्रसाद','VINOD':'विनोद','KUMAR':'कुमार','NEERAJ':'नीरज','NIRAJ':'नीरज',
     'NEETESH':'नीतेश','NITESH':'नीतेश','LALA':'लाला','RAMJI':'रामजी','SUNEEL':'सुनील','SUNIL':'सुनील',
     'BAIJNATH':'बैजनाथ','HUSSAIN':'हुसैन','HUSAIN':'हुसैन','NEHA':'नेहा','POOJA':'पूजा','PUJA':'पूजा',
-    'GANESH':'गणेश','KAILASH':'कैलाश','CHANDRA':'चन्द्र','CHAND':'चंद','BRAJKISHOR':'ब्रजकिशोर','BRIJKISHOR':'ब्रजकिशोर',
+    'KAILASH':'कैलाश','CHANDRA':'चन्द्र','CHAND':'चंद','BRAJKISHOR':'ब्रजकिशोर','BRIJKISHOR':'ब्रजकिशोर',
     'ANOOP':'अनूप','ANUP':'अनूप','BASUDEV':'बासुदेव','VASUDEV':'वासुदेव','AMAN':'अमन','DILIP':'दिलीप','DILEEP':'दिलीप',
+    'KAMAL':'कमल','VINAY':'विनय','BABU':'बाबू','BABULAL':'बाबूलाल','AVINASH':'अविनाश','ABHINASH':'अविनाश',
     'RAMESH':'रमेश','SURESH':'सुरेश','RAJESH':'राजेश','MUKESH':'मुकेश','DINESH':'दिनेश','UMESH':'उमेश',
     'RAKESH':'राकेश','KAMLESH':'कमलेश','VIMLESH':'विमलेश','AKHILESH':'अखिलेश','MITHILESH':'मिथिलेश',
+    'LOKESH':'लोकेश','YOGESH':'योगेश','HITESH':'हितेश','RITESH':'रितेश','BHUPESH':'भूपेश','DURGESH':'दुर्गेश',
     'SANJAY':'संजय','VIJAY':'विजय','AJAY':'अजय','MANOJ':'मनोज','SAROJ':'सरोज','PRAMOD':'प्रमोद',
     'ASHOK':'अशोक','ALOK':'आलोक','DEEPAK':'दीपक','PRADEEP':'प्रदीप','SANDEEP':'संदीप','KULDEEP':'कुलदीप',
     'RAHUL':'राहुल','ROHIT':'रोहित','MOHIT':'मोहित','SUMIT':'सुमित','ANKIT':'अंकित','LALIT':'ललित',
-    'VIKAS':'विकास','VISHAL':'विशाल','vivek':'विवेक','VIVEK':'विवेक','GAURAV':'गौरव','SAURABH':'सौरभ',
+    'VIKAS':'विकास','VISHAL':'विशाल','VIVEK':'विवेक','GAURAV':'गौरव','SAURABH':'सौरभ',
     'ABHISHEK':'अभिषेक','ANIL':'अनिल','KAPIL':'कपिल','SACHIN':'सचिन','NITIN':'नितिन','VIPIN':'विपिन',
-    'SONU':'सोनू','MONU':'मोनू','CHHOTU':'छोटू','PAPPU':'पप्पू','BANTU':'बंटू','BANTI':'बंटी','RINKU':'रिंकू',
+    'SONU':'सोनू','MONU':'मोनू','TONU':'टोनू','CHHOTU':'छोटू','PAPPU':'पप्पू','BANTU':'बंटू','BANTI':'बंटी','RINKU':'रिंकू',
     'RAJU':'राजू','RAJA':'राजा','BABLU':'बबलू','GUDDU':'गुड्डू','MUNNA':'मुन्ना','BHAI':'भाई','BHAIYA':'भैया',
     'DEVENDRA':'देवेन्द्र','JITENDRA':'जितेन्द्र','DHARMENDRA':'धर्मेन्द्र','SURENDRA':'सुरेन्द्र','NARENDRA':'नरेन्द्र',
-    'MAHENDRA':'महेन्द्र','RAJENDRA':'राजेन्द्र','GAJENDRA':'गजेन्द्र','SATENDRA':'सतेन्द्र','UPENDRA':'उपेन्द्र',
-    'HARISH':'हरीश','GIRISH':'गिरीश','SATISH':'सतीश','JAGDISH':'जगदीश','AVDHESH':'अवधेश','BRIJESH':'बृजेश',
+    'MAHENDRA':'महेन्द्र','RAJENDRA':'राजेन्द्र','GAJENDRA':'गजेन्द्र','SATENDRA':'सतेन्द्र','UPENDRA':'उपेन्द्र','SHAILENDRA':'शैलेन्द्र','PUSHPENDRA':'पुष्पेन्द्र',
+    'HARISH':'हरीश','GIRISH':'गिरीश','SATISH':'सतीश','JAGDISH':'जगदीश','AVDHESH':'अवधेश','BRIJESH':'बृजेश','BRAJESH':'ब्रजेश',
     'GOPAL':'गोपाल','MADAN':'मदन','MOHAN':'मोहन','SOHAN':'सोहन','ROHAN':'रोहन','KISHAN':'किशन',
     'LAKHAN':'लाखन','KARAN':'करण','ARJUN':'अर्जुन','BHEEM':'भीम','NAKUL':'नकुल','SAHDEV':'सहदेव',
-    'BHARAT':'भरत','LAXMAN':'लक्ष्मण','SHATRUGHAN':'शत्रुघ्न','PAWAN':'पवन','ANKUR':'अंकुर','MAYANK':'मयंक',
+    'BHARAT':'भरत','LAXMAN':'लक्ष्मण','LAKSHMAN':'लक्ष्मण','ANKUR':'अंकुर','MAYANK':'मयंक',
     'TARUN':'तरुण','VARUN':'वरुण','ARUN':'अरुण','KIRAN':'किरण','SUMAN':'सुमन','CHAMAN':'चमन','NAMAN':'नमन',
+    'SANJU':'संजू','MANJU':'मंजू','RANJU':'रंजू','SHYAMU':'श्यामू','RAMU':'रामू','KALLI':'कल्ली','BALLU':'बल्लू','LALLU':'लल्लू',
+    'CHHOTE':'छोटे','BADE':'बड़े','BHUJBAL':'भुजबल','HAKIM':'हाकिम','SULTAN':'सुल्तान','PAPPI':'पप्पी','MONTY':'मोंटी',
+    'DEEPA':'दीपा','DEEPU':'दीपू','SONIYA':'सोनिया','PRIYA':'प्रिया','REENA':'रीना','MEENA':'मीना','SEEMA':'सीमा','GEETA':'गीता','SITA':'सीता',
+    'RAMBARAN':'रामबरन','RAMAVTAR':'रामअवतार','RAMSINGH':'रामसिंह','RAMNARESH':'रामनरेश','RAMNIWAS':'रामनिवास','RAMPAL':'रामपाल','RAMHET':'रामहेत','RAMDAYAL':'रामदयाल',
+    'SHIVRAM':'शिवराम','SHIVKUMAR':'शिवकुमार','SHIVDAYAL':'शिवदयाल','SHIVCHARAN':'शिवचरण','HARISINGH':'हरिसिंह','HARIVILAS':'हरिविलास',
+    'BANWARI':'बनवारी','GIRRAJ':'गिर्राज','GIRIRAJ':'गिरिराज','NATTHILAL':'नत्थीलाल','MANGILAL':'मांगीलाल','HEERALAL':'हीरालाल','MOTILAL':'मोतीलाल','CHHOTELAL':'छोटेलाल','PYARELAL':'प्यारेलाल','SHYAMLAL':'श्यामलाल','RAMLAL':'रामलाल','BHAGWAN':'भगवान','BHAGWANDAS':'भगवानदास',
+
+    // Surnames
     'GOYAL':'गोयल','GARG':'गर्ग','BANSAL':'बंसल','MANGAL':'मंगल','SINGHAL':'सिंघल','SINHAL':'सिंघल',
     'AGRAWAL':'अग्रवाल','AGARWAL':'अग्रवाल','GUPTA':'गुप्ता','SHARMA':'शर्मा','VERMA':'वर्मा','VARMA':'वर्मा',
     'MISHRA':'मिश्रा','TIWARI':'तिवारी','DUBEY':'दुबे','PANDEY':'पाण्डेय','CHAUBEY':'चौबे','PATHAK':'पाठक',
@@ -4990,14 +5006,17 @@
     'SAHU':'साहू','SONI':'सोनी','JAIN':'जैन','MITTAL':'मित्तल','JINDAL':'जिंदल','TAYAL':'तायल','BINDAL':'बिंदल',
     'PRAJAPATI':'प्रजापति','VISHWAKARMA':'विश्वकर्मा','SEN':'सेन','BATHAM':'बाथम','KEWAT':'केवट','PAL':'पाल','BAGHEL':'बघेल',
     'KHAN':'खान','ALI':'अली','AHMAD':'अहमद','ANSARI':'अंसारी','MANSOORI':'मंसूरी','QURESHI':'कुरैशी','SHEIKH':'शेख',
-    'SINGH':'सिंह','DEVI':'देवी','BAI':'बाई','LAL':'लाल','DAS':'दास','DASS':'दास',
+    'SINGH':'सिंह','DEVI':'देवी','BAI':'बाई','LAL':'लाल','DAS':'दास','DASS':'दास','GOSWAMI':'गोस्वामी','GIRI':'गिरि','TYAGI':'त्यागी','MEENA':'मीणा',
 
-    // Local Towns & Villages (Morena / Kailaras / Joura / Sabalgarh)
-    'KAILARAS':'कैलारस','KELARAS':'कैलारस','MORENA':'मुरैना','JOURA':'जौरा','JAURA':'जौरा',
-    'SABALGARH':'सबलगढ़','PAHADGARH':'पहाड़गढ़','VEERPUR':'वीरपुर','RAGHUNATHPUR':'रघुनाथपुर',
-    'JHUNDPURA':'झुंडपुरा','RAMPUR':'रामपुर','SAHADPUR':'शहदपुर','SHAHADPUR':'शहदपुर',
-    'MOHANPUR':'मोहनपुर','BAMSOLI':'बमसोली','KANHAR':'कन्हार','GWALIOR':'ग्वालियर',
-    'SHEOPUR':'श्योपुर','BHIND':'भिंड','AMBAH':'अम्बाह','PORSA':'पोरसा','BANMORE':'बानमोर','SUMAWALI':'सुमावली'
+    // Local Towns, Abbreviations & Villages (Kailaras, Pahadgarh, Joura, Sabalgarh, Veerpur, Morena)
+    'KLS':'कैलारस','KAILARAS':'कैलारस','KELARAS':'कैलारस','MORENA':'मुरैना','JOURA':'जौरा','JAURA':'जौरा',
+    'SABALGARH':'सबलगढ़','PAHADGARH':'पहाड़गढ़','PAHARDGARH':'पहाड़गढ़','PAHARGARH':'पहाड़गढ़','PAHARGAR':'पहाड़गढ़','PAGARGAR':'पहाड़गढ़','PAGARGARH':'पहाड़गढ़',
+    'VEERPUR':'वीरपुर','BIRPUR':'वीरपुर','RAGHUNATHPUR':'रघुनाथपुर',
+    'JHUNDPURA':'झुंडपुरा','RAMPUR':'रामपुर','RAMPURA':'रामपुरा','SAHADPUR':'शहदपुर','SHAHADPUR':'शहदपुर',
+    'MOHANPUR':'मोहनपुर','BAMSOLI':'बमसोली','BASTOLI':'बस्तोली','KANHAR':'कन्हार','GWALIOR':'ग्वालियर',
+    'SEMAI':'सेमई','SIMAI':'सेमई','NEPRI':'नेपरी','NEPari':'नेपरी','PANIHARI':'पनिहारी','DEEPERA':'डीपेरा','DIPERA':'डीपेरा',
+    'SUJARMA':'सुजर्मा','KURROLI':'कुर्रोली','KHERA':'खेड़ा','KHEDA':'खेड़ा','PURA':'पुरा','GAON':'गाँव','GANV':'गाँव',
+    'SHEOPUR':'श्योपुर','BHIND':'भिंड','AMBAH':'अम्बाह','PORSA':'पोरसा','BANMORE':'बानमोर','SUMAWALI':'सुमावली','VIJAYPUR':'विजयपुर','TENTRA':'टेंटरा','BAGCHINI':'बागचीनी','CHINNONI':'चिन्नौनी'
   };
 
   function phoneticWordToHindi(rawWord) {
@@ -5007,12 +5026,27 @@
     if (/^\d+$/.test(upper)) return upper;
     if (!/[A-Z]/.test(upper)) return rawWord;
 
-    const w = upper.toLowerCase();
+    // Normalize common Indian Roman-Hindi endings before phonetic conversion:
+    // - Word-final '-ai' (like Semai, Mithai) -> 'ई' sound
+    // - Word-final '-i' (like Bastoli, Nepri, Panihari) -> long 'ee' ('ी')
+    // - Word-final '-a' (like Deepa, Pura,era) -> long 'aa' ('ा')
+    let w = upper.toLowerCase();
+    let suffixAppend = '';
+    if (w.length >= 4 && w.endsWith('ai') && !w.endsWith('aai')) {
+      w = w.slice(0, -2);
+      suffixAppend = 'ई';
+    } else if (w.length >= 3 && w.endsWith('i') && !w.endsWith('ee') && !w.endsWith('ai') && !w.endsWith('oi') && !w.endsWith('ui')) {
+      w = w.slice(0, -1) + 'ee';
+    } else if (w.length >= 3 && w.endsWith('a') && !w.endsWith('aa') && !w.endsWith('ia') && !w.endsWith('ya')) {
+      w = w.slice(0, -1) + 'aa';
+    }
+
+    // Dental 'त / द' by default for natural Hindi names (Haldiram -> हल्दीराम, Bastoli -> बस्तोली)
     const consMap = [
       ['ksh','क्ष'],['gya','ज्ञ'],['shr','श्र'],['chh','छ'],['tch','च'],
       ['kh','ख'],['gh','घ'],['ch','च'],['jh','झ'],['th','थ'],['dh','ध'],
-      ['ph','फ'],['bh','भ'],['sh','श'],['ng','ंग'],['nk','ंक'],
-      ['k','क'],['g','ग'],['c','क'],['j','ज'],['t','ट'],['d','ड'],
+      ['ph','फ'],['bh','भ'],['sh','श'],
+      ['k','क'],['g','ग'],['c','क'],['j','ज'],['t','त'],['d','द'],
       ['n','न'],['p','प'],['f','फ'],['b','ब'],['m','म'],['y','य'],
       ['r','र'],['l','ल'],['v','व'],['w','व'],['s','स'],['h','ह'],['z','ज़'],['q','क'],['x','क्स']
     ];
@@ -5028,11 +5062,15 @@
     let out = '', i = 0, prevWasCons = false;
     while (i < w.length) {
       let matched = false;
-      // Check vowels
       const vTable = prevWasCons ? matras : fullVowels;
       for (const [k, val] of vTable) {
         if (w.startsWith(k, i)) {
-          out += val;
+          // In Hindi syllables like -ram, -nath, -raj, -lal, -das, -pal, single 'a' before final consonant is usually 'ा'
+          if (prevWasCons && k === 'a' && (i + 2 === w.length) && 'mnjlkspv'.includes(w[i + 1]) && w.length >= 4) {
+            out += 'ा';
+          } else {
+            out += val;
+          }
           i += k.length;
           prevWasCons = false;
           matched = true;
@@ -5041,18 +5079,21 @@
       }
       if (matched) continue;
 
-      // Check nasal n/m before consonant
       if ((w[i] === 'n' || w[i] === 'm') && i + 1 < w.length && !'aeiouy'.includes(w[i + 1]) && w[i + 1] !== w[i]) {
-        if (prevWasCons) { prevWasCons = false; }
+        prevWasCons = false;
         out += 'ं';
         i += 1;
         continue;
       }
 
-      // Check consonants
       for (const [k, val] of consMap) {
         if (w.startsWith(k, i)) {
-          if (prevWasCons) out += '्';
+          // Only add halant (्) for true conjunct clusters (e.g. st, pr, tr, kr, shw, ndr), not between normal Hindi compound syllables like Haldi-ram or Pan-ihari
+          if (prevWasCons) {
+            const nextCh = w[i + k.length] || '';
+            const isTrueCluster = 'rylvw'.includes(k) || out.endsWith('स') || out.endsWith('श') || !nextCh;
+            if (isTrueCluster) out += '्';
+          }
           out += val;
           i += k.length;
           prevWasCons = true;
@@ -5066,7 +5107,7 @@
         prevWasCons = false;
       }
     }
-    return out;
+    return out + suffixAppend;
   }
 
   function autoTransliterateToHindi(text) {
@@ -5974,8 +6015,8 @@
     document.getElementById('hdrCompany').textContent = `${s.company_name} — ${s.campaign_name}`;
     const bEvery = parseInt(s.bonus_every_coupons ?? 7, 10);
     const bFree = parseInt(s.bonus_free_coupons ?? 1, 10);
-    const bonusHdrTxt = (bEvery > 0 && bFree > 0) ? ` • 🎁 ${bEvery} Par +${bFree} FREE` : '';
-    document.getElementById('hdrSub').textContent = `1 Coupon / ${s.kg_per_coupon} kg (${Math.round((s.kg_per_coupon/s.kg_per_bag)*10)/10} Bags)${bonusHdrTxt} • ${s.max_coupons} Prizes`;
+    const bonusHdrTxt = (bEvery > 0 && bFree > 0) ? ` • 🎁 ${bEvery} पर +${bFree} मुफ़्त` : '';
+    document.getElementById('hdrSub').textContent = `${s.kg_per_coupon} kg (${Math.round((s.kg_per_coupon/s.kg_per_bag)*10)/10} बैग) = 1 कूपन${bonusHdrTxt} • ${s.max_coupons} इनाम`;
     if (document.getElementById('setBonusEvery')) document.getElementById('setBonusEvery').value = isNaN(bEvery) ? 7 : bEvery;
     if (document.getElementById('setBonusFree')) document.getElementById('setBonusFree').value = isNaN(bFree) ? 1 : bFree;
     if (document.getElementById('setRevealSec')) document.getElementById('setRevealSec').value = Number(s.reveal_duration_sec) || 8;
@@ -15484,6 +15525,46 @@
       border-radius: 5px !important;
       letter-spacing: 0.2px;
       line-height: 1.35;
+    }
+
+  
+    /* ==================== v37.0 2-ROW FULL-WIDTH KHATA HEADER FIX ==================== */
+    .khata-topbar-2row {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 8px !important;
+      padding: 11px 14px 12px !important;
+    }
+    .khata-tb-row1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+    .khata-tb-row2 {
+      width: 100%;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .kh-hdr-hi {
+      font-size: 19px !important;
+      font-weight: 900 !important;
+      color: #ffffff !important;
+      line-height: 1.24 !important;
+      word-break: normal !important;
+      overflow-wrap: break-word !important;
+    }
+    .kh-hdr-en {
+      font-size: 13px !important;
+      font-weight: 800 !important;
+      color: #fde047 !important;
+      letter-spacing: 0.5px !important;
+      text-transform: uppercase !important;
+      margin-top: 2px !important;
+      word-break: normal !important;
+      overflow-wrap: break-word !important;
     }
 
   </style>

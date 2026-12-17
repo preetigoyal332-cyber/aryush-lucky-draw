@@ -1,8 +1,8 @@
 {
   "name": "aryush-lucky-draw",
-  "version": "33.0.0",
+  "version": "33.1.0",
   "private": true,
-  "description": "Aryush Foods Mega Alto Lucky Draw & Mobile-Friendly Party Khata PDF ERP v33.0",
+  "description": "Aryush Foods Mega Alto Lucky Draw & Mobile-Friendly Party Khata PDF ERP v33.1",
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy"

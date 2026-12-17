@@ -2675,7 +2675,7 @@
         <div style="min-width:0;">
           <div class="brand-h1">
             <span id="hdrCompany">ARYUSH FOODS — MEGA ALTO LUCKY DRAW</span>
-            <span class="ver-tag" style="background:#fde047;color:#450a0a;">v33.0 मोबाइल PDF</span>
+            <span class="ver-tag" style="background:#fde047;color:#450a0a;">v33.1 मोबाइल PDF</span>
           </div>
           <div class="brand-sub" id="hdrSub">Aryush Rasoi Dhan • 1 Coupon / 210 kg (7 Bags) • 301 Prizes</div>
         </div>
@@ -9336,18 +9336,12 @@
 
     const body = rowsToPrint.map((r, i) => {
       const accTxt = r.acc_no > 0 ? `#${r.acc_no}` : String(i + 1);
-      const shopBlock = cleanPdfStr(r.name) + (r.area ? `
-Area: ${cleanPdfStr(r.area)}` : '') + (r.phone ? `  |  Ph: ${cleanPdfStr(r.phone)}` : '');
-      const supplyBlock = `${r.total_kg} kg
-(${r.bags_eq} Bags  |  ${r.entry_count} Bill)`;
+      const shopBlock = cleanPdfStr(r.name) + (r.area ? ('\nArea: ' + cleanPdfStr(r.area)) : '') + (r.phone ? ('  |  Ph: ' + cleanPdfStr(r.phone)) : '');
+      const supplyBlock = `${r.total_kg} kg\n(${r.bags_eq} Bags  |  ${r.entry_count} Bill)`;
       const lastEntryBlock = r.last_entry
-        ? `${fmtDate(r.last_entry.entry_date)}
-(+${r.last_entry.total_kg} kg / ${r.last_entry.bags || Math.round((r.last_entry.total_kg / bagKg)*10)/10} Bag)`
-        : 'No Entry
-(-)';
-      const cupBlock = `${r.issued} / ${r.earned}` + (r.pending > 0 ? `
-(${r.pending} Pend.)` : (r.bonus_earned > 0 ? `
-(+${r.bonus_earned} Free)` : ''));
+        ? `${fmtDate(r.last_entry.entry_date)}\n(+${r.last_entry.total_kg} kg / ${r.last_entry.bags || Math.round((r.last_entry.total_kg / bagKg)*10)/10} Bag)`
+        : 'No Entry\n(-)';
+      const cupBlock = `${r.issued} / ${r.earned}` + (r.pending > 0 ? `\n(${r.pending} Pend.)` : (r.bonus_earned > 0 ? `\n(+${r.bonus_earned} Free)` : ''));
       return [accTxt, shopBlock, supplyBlock, lastEntryBlock, cupBlock];
     });
 
@@ -9355,20 +9349,15 @@ Area: ${cleanPdfStr(r.area)}` : '') + (r.phone ? `  |  Ph: ${cleanPdfStr(r.phone
     body.push([
       'TOTAL',
       `ALL ${rowsToPrint.length} PARTIES (${activeCnt} Active)`,
-      `${totKg} kg
-(${totBags} Bags)`,
-      `Report Date:
-${fmtDate(todayISO())}`,
+      `${totKg} kg\n(${totBags} Bags)`,
+      `Report Date:\n${fmtDate(todayISO())}`,
       `${totIssued} / ${totEarned}`
     ]);
 
     doc.autoTable({
       startY: 50,
       margin: { left: 10, right: 10, bottom: 15 },
-      head: [['A/c #', 'Shop / Party & Area', 'Total Supply
-(KG & Bags)', 'Last Entry Date
-(& Last Qty)', 'Coupons
-(Iss/Earn)']],
+      head: [['A/c #', 'Shop / Party & Area', 'Total Supply\n(KG & Bags)', 'Last Entry Date\n(& Last Qty)', 'Coupons\n(Iss/Earn)']],
       body,
       theme: 'grid',
       headStyles: {
